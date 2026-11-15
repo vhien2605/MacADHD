@@ -1,0 +1,20 @@
+{
+ "tag": "nemotron35_choi_shape",
+ "n": 50,
+ "board_sentences_with_jargon": [
+  703,
+  968
+ ],
+ "clinical_sentences_with_jargon": [
+  0,
+  1164
+ ],
+ "observations_cited": [
+  194,
+  194
+ ],
+ "pass_checks": 50,
+ "source_llm": 40,
+ "repaired": 34,
+ "llm_first_try_ok": 10
+}

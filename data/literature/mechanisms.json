@@ -1,0 +1,392 @@
+{
+  "_note": "Bảng cơ chế cho phần TỔNG KẾT của báo cáo bác sĩ. Mỗi construct = một biểu hiện gom từ nhiều đặc trưng; cơ chế chỉ là DIỄN GIẢI THEO Y VĂN ở cấp nhóm, không phải chẩn đoán cơ chế cho từng trẻ. 'evidence': established (meta-analysis / nhiều nghiên cứu) | supported (có nghiên cứu ADHD trực tiếp, cỡ mẫu nhỏ) | hypothesis (suy từ lý thuyết, chưa có nghiên cứu ADHD trực tiếp) | contested (y văn mâu thuẫn -> KHÔNG nêu cơ chế). Chiều trong dữ liệu 50 trẻ: scripts/mechanism_concordance.py -> data/processed/mechanism_concordance.csv. Tài liệu đã tra lại ngày 2026-10-28 (field 'checked' ghi phần đã xác minh). Mọi DOI đã đối chiếu Crossref (tiêu đề, tác giả đầu, năm) ngày 2026-10-28. Báo cáo KHÔNG trích dẫn bài báo (người dùng yêu cầu): phần tổng kết dùng 'signs' + 'research' (lời thường, không [L#]); 'references'/'refs' giữ để truy vết trong khoá luận. blink_rate (contested) không đưa vào tổng kết.",
+  "references": {
+    "L1": {
+      "cite": "Kahneman D, Beatty J (1966). Pupil diameter and load on memory. Science 154(3756):1583-1585.",
+      "doi": "10.1126/science.154.3756.1583",
+      "checked": "bibliographic record; pupil diameter grows with the amount of material held in short-term memory"
+    },
+    "L2": {
+      "cite": "Joshi S, Li Y, Kalwani RM, Gold JI (2016). Relationships between pupil diameter and neuronal activity in the locus coeruleus, colliculi, and cingulate cortex. Neuron 89(1):221-234.",
+      "doi": "10.1016/j.neuron.2015.11.028",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4707070",
+      "checked": "abstract; pupil changes can reflect locus coeruleus activity in monkeys"
+    },
+    "L3": {
+      "cite": "Megemont M, McBurney-Lin J, Yang H (2022). Pupil diameter is not an accurate real-time readout of locus coeruleus activity. eLife 11:e70510.",
+      "doi": "10.7554/eLife.70510",
+      "url": "https://elifesciences.org/articles/70510",
+      "checked": "title/abstract; caveat that the pupil-LC link is indirect"
+    },
+    "L4": {
+      "cite": "Wainstein G, Rojas-Libano D, Crossley NA, Carrasco X, Aboitiz F, Ossandon T (2017). Pupil size tracks attentional performance in attention-deficit/hyperactivity disorder. Scientific Reports 7:8228.",
+      "doi": "10.1038/s41598-017-08246-w",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5557799",
+      "checked": "full text; SAME task and children as this dataset; off-medication ADHD had smaller maximum pupil after the probe, normalised on medication; probe pupil correlated with accuracy (rho 0.63) and inversely with RT variability (rho -0.68); no group result reported for baseline, load or distractor type"
+    },
+    "L5": {
+      "cite": "Karatekin C, Bingham C, White T (2009). Regulation of cognitive resources during an n-back task in youth-onset psychosis and attention-deficit/hyperactivity disorder (ADHD). International Journal of Psychophysiology 73(3):294-307.",
+      "doi": "10.1016/j.ijpsycho.2009.05.001",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2719677",
+      "checked": "full text; smaller dilations in ADHD only in a follow-up analysis (p = .039; main test p = .087); no disproportionate ADHD deficit at higher load; authors read it as less phasic recruitment of effort"
+    },
+    "L6": {
+      "cite": "Aston-Jones G, Cohen JD (2005). An integrative theory of locus coeruleus-norepinephrine function: adaptive gain and optimal performance. Annual Review of Neuroscience 28:403-450.",
+      "doi": "10.1146/annurev.neuro.28.061604.135709",
+      "checked": "abstract; LC has phasic (task-locked, focused) and tonic (disengaged, distractible) modes"
+    },
+    "L7": {
+      "cite": "Kofler MJ, Rapport MD, Sarver DE, Raiker JS, Orban SA, Friedman LM, Kolomeyer EG (2013). Reaction time variability in ADHD: a meta-analytic review of 319 studies. Clinical Psychology Review 33(6):795-811.",
+      "doi": "10.1016/j.cpr.2013.06.001",
+      "checked": "abstract; RT variability is a robust feature of ADHD but not specific to it (small difference vs clinical controls)"
+    },
+    "L8": {
+      "cite": "Kasper LJ, Alderson RM, Hudec KL (2012). Moderators of working memory deficits in children with ADHD: a meta-analytic review. Clinical Psychology Review 32(7):605-617.",
+      "doi": "10.1016/j.cpr.2012.07.001",
+      "checked": "abstract; large group differences in phonological and visuospatial working memory, larger with higher central-executive demand"
+    },
+    "L9": {
+      "cite": "Bradley MM, Miccoli L, Escrig MA, Lang PJ (2008). The pupil as a measure of emotional arousal and autonomic activation. Psychophysiology 45(4):602-607.",
+      "doi": "10.1111/j.1469-8986.2008.00654.x",
+      "checked": "abstract; pupil widens more to emotionally arousing pictures, tracking sympathetic activation"
+    },
+    "L10": {
+      "cite": "Shaw P, Stringaris A, Nigg J, Leibenluft E (2014). Emotion dysregulation in attention deficit hyperactivity disorder. American Journal of Psychiatry 171(3):276-293.",
+      "doi": "10.1176/appi.ajp.2013.13070966",
+      "checked": "abstract; emotion dysregulation is common in ADHD (review)"
+    },
+    "L11": {
+      "cite": "Munoz DP, Armstrong IT, Hampton KA, Moore KD (2003). Altered control of visual fixation and saccadic eye movements in attention-deficit hyperactivity disorder. Journal of Neurophysiology 90:503-514.",
+      "checked": "bibliographic record only (title claim)",
+      "doi": "10.1152/jn.00192.2003"
+    },
+    "L12": {
+      "cite": "Papanikolaou C, Sharma A, Lind PG, Lencastre P (2024). Levy flight model of gaze trajectories to assist in ADHD diagnoses. Entropy 26(5):392.",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11120544/",
+      "checked": "abstract; SAME dataset; Levy exponent of gaze steps differs in ADHD, away from the search-optimal value",
+      "doi": "10.3390/e26050392"
+    },
+    "L13": {
+      "cite": "Jongkees BJ, Colzato LS (2016). Spontaneous eye blink rate as predictor of dopamine-related cognitive function - a review. Neuroscience & Biobehavioral Reviews 71:58-82.",
+      "checked": "abstract; blink rate proposed as indirect dopamine index; later PET work did not confirm -> contested",
+      "doi": "10.1016/j.neubiorev.2016.08.020"
+    }
+  },
+  "constructs": [
+    {
+      "id": "effort_response",
+      "manifestation": {
+        "adhd": "weaker pupil widening during the task",
+        "typical": "pupil widening to the task in the usual range"
+      },
+      "features": [
+        "pupil_tepr_probe",
+        "pupil_tepr_peak",
+        "pupil_tepr_encoding",
+        "pupil_tepr_delay",
+        "pupil_tepr_distractor"
+      ],
+      "choi": [
+        [
+          "probe",
+          "level"
+        ],
+        [
+          "encoding",
+          "level"
+        ],
+        [
+          "delay",
+          "level"
+        ]
+      ],
+      "adhd_direction": "lower",
+      "process": "mental effort during the memory task",
+      "mechanism": "The pupil widens with mental effort and memory load [L1], partly reflecting the brain's noradrenaline arousal system (locus coeruleus) [L2], although the pupil is only an indirect readout of it [L3]. In this same task, children with ADHD off medication showed smaller widening at the answer, which medication brought back to typical levels [L4]; smaller widening during working memory was also reported elsewhere, less firmly [L5].",
+      "evidence": "supported",
+      "refs": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5"
+      ],
+      "short": "in research a sign of less mental effort being mobilised [L1], found in ADHD on this same task and linked to the brain's noradrenaline arousal system [L2][L4]",
+      "research": "research links weaker widening to less mental effort being mobilised and to the brain's noradrenaline arousal system, and it has been found in children with ADHD on this same task",
+      "plain": "Lower effort responses of the pupil have been seen in children with ADHD on this same test."
+    },
+    {
+      "id": "load_scaling",
+      "manifestation": {
+        "adhd": "little extra pupil widening when the task gets harder",
+        "typical": "extra pupil widening on harder turns as expected"
+      },
+      "features": [
+        "pupil_load_effect"
+      ],
+      "choi": [],
+      "adhd_direction": "lower",
+      "process": "scaling effort to memory load",
+      "mechanism": "Pupil widening normally grows with the amount held in memory [L1]; a study of ADHD did not find a load-specific shortfall [L5], so a weak load effect is not a known ADHD sign.",
+      "evidence": "hypothesis",
+      "refs": [
+        "L1",
+        "L5"
+      ],
+      "short": "pupil widening normally grows with load [L1], but a load-specific shortfall is not a known ADHD sign [L5]",
+      "research": "widening normally grows as the task gets harder, but a weak load effect is not a known ADHD sign",
+      "plain": "Not a known ADHD sign."
+    },
+    {
+      "id": "arousal_instability",
+      "manifestation": {
+        "adhd": "pupil response that swings from turn to turn",
+        "typical": "pupil response that is steady from turn to turn"
+      },
+      "features": [
+        "pupil_tepr_probe_cv",
+        "pupil_peak_probe_cv",
+        "pupil_slope_probe_cv",
+        "pupil_peak_probe_skew",
+        "pupil_tepr_probe_skew",
+        "pupil_tepr_encoding_skew",
+        "pupil_tepr_delay_skew",
+        "pupil_tepr_encoding_sd",
+        "pupil_peak_probe_sd",
+        "pupil_slope_probe_sd"
+      ],
+      "choi": [
+        [
+          "encoding",
+          "wiggle"
+        ],
+        [
+          "wait",
+          "rise"
+        ],
+        [
+          "feedback",
+          "rise"
+        ]
+      ],
+      "adhd_direction": "higher",
+      "process": "keeping arousal locked to the task",
+      "mechanism": "The arousal system is thought to switch between a focused, task-locked mode and a looser, distractible mode [L6]; in this same task the size of the pupil response tracked how steady the child's answers were [L4]. No study we found measured turn-to-turn pupil swings in ADHD directly, so this link is an inference.",
+      "evidence": "hypothesis",
+      "refs": [
+        "L6",
+        "L4"
+      ],
+      "short": "may mean arousal keeps slipping out of a task-focused state; an inference, not yet tested directly in ADHD [L6][L4]",
+      "research": "unsteady responses may mean arousal keeps slipping out of a task-focused state, a link suggested but not yet tested directly in ADHD",
+      "plain": "An uneven pupil response may mean attention keeps slipping; this is suggested, not yet proven in ADHD."
+    },
+    {
+      "id": "tonic_arousal",
+      "manifestation": {
+        "adhd": "larger resting pupil before each turn",
+        "typical": "resting pupil in the usual range"
+      },
+      "features": [
+        "pupil_tonic_baseline"
+      ],
+      "choi": [],
+      "adhd_direction": "higher",
+      "process": "background (resting) arousal",
+      "mechanism": "A high resting arousal level is linked in theory to the distractible mode of the arousal system [L6], but the study of this same task reported no resting-pupil difference [L4]; resting pupil size also depends on light and age.",
+      "evidence": "hypothesis",
+      "refs": [
+        "L6",
+        "L4"
+      ],
+      "short": "linked in theory to a distractible arousal mode [L6]; not found in the earlier study of this task [L4]",
+      "research": "a high resting level is linked in theory to a distractible arousal state, but earlier work on this task did not find it in ADHD",
+      "plain": "Not a reliable ADHD sign so far."
+    },
+    {
+      "id": "response_variability",
+      "manifestation": {
+        "adhd": "uneven answering (answer times and accuracy swing across the session)",
+        "typical": "steady answering"
+      },
+      "features": [
+        "behav_rt_cv",
+        "behav_rt_prev_cv",
+        "behav_rt_delta_sd",
+        "behav_rt_delta_iqr",
+        "behav_rt_sd",
+        "behav_rt_prev_sd",
+        "behav_rt_iqr",
+        "behav_rt_prev_iqr",
+        "behav_correct_cv",
+        "behav_correct_sd",
+        "behav_correct_skew",
+        "behav_lapse_rate",
+        "behav_slow_rate",
+        "behav_omission_rate"
+      ],
+      "choi": [],
+      "adhd_direction": "higher",
+      "process": "sustained attention from turn to turn",
+      "mechanism": "Swinging answer times are one of the most consistent findings in ADHD across hundreds of studies, though they also occur in other conditions [L7]; in this same task they went together with a smaller pupil response [L4].",
+      "evidence": "established",
+      "refs": [
+        "L7",
+        "L4"
+      ],
+      "short": "one of the most consistent findings in ADHD, though not specific to it [L7]",
+      "research": "this is one of the most consistent findings in ADHD, though not specific to it",
+      "plain": "One of the most consistent signs in ADHD, though also seen in other conditions."
+    },
+    {
+      "id": "working_memory",
+      "manifestation": {
+        "adhd": "weaker visual working memory",
+        "typical": "working memory in the usual range"
+      },
+      "features": [
+        "behav_dprime",
+        "behav_dprime_load_high",
+        "behav_dprime_load_low",
+        "behav_accuracy"
+      ],
+      "choi": [],
+      "adhd_direction": "lower",
+      "process": "holding dot positions in mind",
+      "mechanism": "Children with ADHD as a group score clearly lower on visual and verbal working-memory tasks, more so when the task demands more control [L8].",
+      "evidence": "established",
+      "refs": [
+        "L8"
+      ],
+      "short": "a large, well-replicated difference in ADHD [L8]",
+      "research": "this is a large, well-replicated difference in ADHD",
+      "plain": "A well-known difference in ADHD."
+    },
+    {
+      "id": "emotional_reactivity",
+      "manifestation": {
+        "adhd": "stronger pupil reaction to emotional pictures",
+        "typical": "usual pupil reaction to emotional pictures"
+      },
+      "features": [
+        "pupil_distractor_effect"
+      ],
+      "choi": [],
+      "adhd_direction": "higher",
+      "process": "emotional arousal to a distracting picture",
+      "mechanism": "The pupil widens more to emotionally arousing pictures, tracking the body's alarm (sympathetic) response [L9]; emotional over-reaction is common in ADHD [L10], but a stronger pupil reaction to pictures is not an established ADHD sign.",
+      "evidence": "hypothesis",
+      "refs": [
+        "L9",
+        "L10"
+      ],
+      "short": "reflects emotional (sympathetic) arousal [L9]; not an established ADHD sign [L10]",
+      "research": "this reflects emotional arousal and is not an established ADHD sign",
+      "plain": "Not an established ADHD sign."
+    },
+    {
+      "id": "gaze_control",
+      "manifestation": {
+        "adhd": "less steady gaze (eyes leave the grid and make long jumps)",
+        "typical": "steady gaze on the grid"
+      },
+      "features": [
+        "gaze_off_grid_rate",
+        "gaze_off_grid_probe",
+        "gaze_off_grid_distractor",
+        "gaze_dist_center_mean",
+        "gaze_fix_stability_probe",
+        "gaze_fix_stability_distractor",
+        "gaze_levy_alpha_pdf",
+        "gaze_levy_alpha_pdf_x",
+        "gaze_levy_alpha_pdf_y",
+        "gaze_levy_gamma_msd",
+        "gaze_levy_alpha_dfa"
+      ],
+      "feature_direction": {
+        "gaze_levy_alpha_pdf": "lower",
+        "gaze_levy_alpha_pdf_x": "lower",
+        "gaze_levy_alpha_pdf_y": "lower",
+        "gaze_levy_alpha_dfa": "lower"
+      },
+      "choi": [],
+      "adhd_direction": "higher",
+      "process": "holding the eyes on the task",
+      "mechanism": "Children with ADHD have more trouble holding a steady gaze and suppressing unwanted eye jumps [L11]; on this same dataset, the pattern of gaze jumps differed in ADHD, with more long jumps [L12].",
+      "evidence": "supported",
+      "refs": [
+        "L11",
+        "L12"
+      ],
+      "short": "reported in ADHD, including on this same dataset [L11][L12]",
+      "research": "difficulty holding a steady gaze is reported in ADHD, including on this same task",
+      "plain": "Unsteady gaze is reported in ADHD, including on this same test."
+    },
+    {
+      "id": "blink_rate",
+      "manifestation": {
+        "adhd": "more blinks per minute",
+        "typical": "blink rate in the usual range"
+      },
+      "features": [
+        "pupil_blink_rate_min"
+      ],
+      "choi": [],
+      "adhd_direction": "higher",
+      "process": "spontaneous blinking",
+      "mechanism": "",
+      "evidence": "contested",
+      "refs": [
+        "L13"
+      ],
+      "short": "its meaning (a dopamine marker) is debated [L13]",
+      "research": "",
+      "plain": ""
+    }
+  ],
+  "signs": [
+    {
+      "id": "arousal",
+      "name": "Arousal and mental-effort system (pupil)",
+      "constructs": [
+        "effort_response",
+        "arousal_instability",
+        "load_scaling",
+        "tonic_arousal"
+      ],
+      "plain_name": "Mental effort (pupil)"
+    },
+    {
+      "id": "attention",
+      "name": "Sustained attention",
+      "constructs": [
+        "response_variability"
+      ],
+      "plain_name": "Attention over time"
+    },
+    {
+      "id": "memory",
+      "name": "Working memory",
+      "constructs": [
+        "working_memory"
+      ],
+      "plain_name": "Working memory"
+    },
+    {
+      "id": "oculomotor",
+      "name": "Eye-movement control",
+      "constructs": [
+        "gaze_control"
+      ],
+      "plain_name": "Eye movements"
+    },
+    {
+      "id": "emotion",
+      "name": "Emotional arousal",
+      "constructs": [
+        "emotional_reactivity"
+      ],
+      "plain_name": "Emotional reaction"
+    }
+  ]
+}

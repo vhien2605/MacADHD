@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+*.env
+data/processed/
+dataset/
+*.mat
+*.npz
+*.log
+outputs/llm_cache/
+outputs/system_eval/

@@ -1,0 +1,17 @@
+# Python 3.12; phiên bản đã dùng khi chạy kết quả trong outputs/
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+scikit-learn==1.9.1
+h5py==3.16.0
+joblib==1.6.0
+shap==0.52.0
+statsmodels==0.15.0
+pywavelets==1.10.0
+pydantic==2.13.5
+langgraph==1.2.11
+openai==3.13.0
+python-dotenv==1.2.3
+# Pupil agent (mạng Choi) train trên Kaggle GPU — xem kaggle/README.md
+torch
+# chỉ vài script thí nghiệm cũ dùng: tsfresh, xgboost, lightgbm
