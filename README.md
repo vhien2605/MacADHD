@@ -68,7 +68,14 @@ Ví dụ báo cáo bác sĩ: `outputs/exp_mas_trace/nemotron35_choi_shape/`.
 ```
 core/      đọc .mat (MATLAB v7.3 + MCOS), cắt trial, tiền xử lý đồng tử/gaze, đặc trưng, mạng Choi
 agents/    specialist, board, critic, reporter, LangGraph workflow, client LLM
-scripts/   trích đặc trưng, đánh giá, thí nghiệm (exp_*), vẽ slide (slide_*)
+scripts/   chỉ những gì pipeline 1b dùng:
+           extract_features / extract_lit_features / extract_wisc / build_features_v2   đặc trưng
+           exp_pupil_seq (cắt trial + train) / choi_jobs                              mạng Choi
+           choi_trial_meta / choi_explain_jobs / choi_explain_eval /
+           choi_phase_signal / choi_phase_shape / choi_shape_explain / choi_shape_intervene   giải thích Choi theo pha
+           mechanism_concordance                                                       bảng cơ chế y văn
+           evaluate_system / run_assessment                                            đánh giá toàn hệ
+           exp_mas_trace / run_clinical_reports / model_inputs                         báo cáo bác sĩ (có LLM)
 kaggle/    dataset + kernel để train mạng Choi trên GPU
 outputs/   điểm Choi, giải thích theo pha, kết quả kiểm chứng, ví dụ báo cáo
 data/literature/mechanisms.json   từ điển cơ chế y văn dùng cho phần giải thích

@@ -1,3 +1,6 @@
+> Ghi chép phát triển. Các script thí nghiệm (exp_* cũ, slide_*, build_case_*...) nhắc tới bên dưới đã được gỡ khỏi repo;
+> repo chỉ giữ code của pipeline 1b (xem README).
+
 # MAS-ADHD
 
 Hệ multi-agent hỗ trợ sàng lọc ADHD từ dữ liệu đồng tử và eye-tracking, chuyển thể
