@@ -33,7 +33,7 @@ from sklearn.preprocessing import StandardScaler
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from agents.board import fit_threshold, rule_based_baseline, set_decision_threshold
+from agents.board import rule_based_baseline
 from agents.llm import LLMClient
 from agents.specialist import AGENTS, QC_COLS, RF_PARAMS, fit_agent, run_specialist
 from agents.workflow import build_graph
@@ -60,8 +60,18 @@ def flat_rf_baseline(df, y, train_idx, test_idx) -> np.ndarray:
 
 
 def train_fold_threshold(df_tr, y_tr, agents, norms) -> float:
-    """Giữ tên cũ cho các script thí nghiệm; nay là agents.board.fit_threshold (một ngưỡng duy nhất)."""
-    return fit_threshold(df_tr, y_tr, agents, norms)
+    """Ngưỡng quyết định tối ưu Youden's J, ước lượng CHỈ trên tập train của fold.
+
+    Chạy được mà không cần LLM: điểm nguy cơ hợp nhất do tầng LUẬT sinh, nên
+    hiệu chỉnh ngưỡng không tốn một lời gọi LLM nào.
+    """
+    risks = []
+    for pos in df_tr.index:
+        row = df_tr.loc[pos]
+        reports = [run_specialist(agents[name], row, norms) for name in AGENTS]
+        risks.append(rule_based_baseline(reports)["weighted_risk"])
+    fpr, tpr, thr = roc_curve(y_tr, np.asarray(risks))
+    return float(thr[int(np.argmax(tpr - fpr))])
 
 
 def run_rotation(df, y, groups, norms_all, agents_cache, graph, llm, n_buckets, seed, verbose=True):
@@ -86,8 +96,7 @@ def run_rotation(df, y, groups, norms_all, agents_cache, graph, llm, n_buckets, 
             norms = norms_all
 
         rf_risk[test_idx] = flat_rf_baseline(df, y, train_idx, test_idx)
-        threshold = fit_threshold(df_tr, y_tr, agents, norms)
-        set_decision_threshold(threshold)   # Board chốt nhãn bằng đúng ngưỡng này
+        threshold = train_fold_threshold(df_tr, y_tr, agents, norms)
 
         for pos in test_idx:
             row = df.loc[pos]
@@ -104,8 +113,8 @@ def run_rotation(df, y, groups, norms_all, agents_cache, graph, llm, n_buckets, 
             report = result["final_report"]
             final = report["board_final"]
             system_risk[pos] = final["weighted_risk"]
-            # nhãn do Board chốt (ngưỡng Youden của fold) — cùng nhãn với báo cáo bác sĩ
-            system_label[pos] = int(final["final_risk_level"] == "high_risk")
+            # nhãn theo ngưỡng đã hiệu chỉnh trên train, không phải 0,5 cứng
+            system_label[pos] = int(final["weighted_risk"] >= threshold)
             rows.append({
                 "seed": seed, "bucket": k, "subject": int(row.subject),
                 "truth_group": row.group, "label": int(row.label),

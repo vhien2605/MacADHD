@@ -44,7 +44,7 @@ from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold, train
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 warnings.filterwarnings("ignore")
 
-from agents.board import fit_threshold, rule_based_baseline, set_decision_threshold  # noqa: E402
+from agents.board import rule_based_baseline                             # noqa: E402
 from agents.critic import rule_based_checks                           # noqa: E402
 from agents.llm import LLMClient                                                   # noqa: E402
 from agents.schemas import BoardReport, SpecialistReport                           # noqa: E402
@@ -121,7 +121,6 @@ def main() -> None:
         inner = [i for i, _ in StratifiedKFold(5, shuffle=True, random_state=0).split(df_tr, y_tr)]
         agents = {n: fit_agent(df_tr, y_tr, n, inner) for n in AGENTS}
         norms = df_tr[df_tr.group == "Ctrl"]
-        set_decision_threshold(fit_threshold(df_tr, y_tr, agents, norms))
 
         def score_one(pos):
             row = df.loc[pos]

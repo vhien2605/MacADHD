@@ -21,7 +21,6 @@ from sklearn.model_selection import StratifiedKFold
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from agents.board import fit_threshold, set_decision_threshold
 from agents.llm import LLMClient
 from agents.specialist import AGENTS, fit_agent
 from agents.workflow import build_graph
@@ -100,7 +99,6 @@ def main() -> None:
         df_tr, y_tr = df[train_mask], y[train_mask.to_numpy()]
         folds = [tr for tr, _ in StratifiedKFold(5, shuffle=True, random_state=0).split(df_tr, y_tr)]
         agents = {name: fit_agent(df_tr, y_tr, name, folds) for name in AGENTS}
-        set_decision_threshold(fit_threshold(df_tr, y_tr, agents, norms))
 
         result = graph.invoke({
             "subject_id": str(subject),

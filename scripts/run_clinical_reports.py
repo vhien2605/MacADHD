@@ -94,7 +94,15 @@ def main():
         sid, row, norms, c, train = job
         reps = [SpecialistReport(**r) for r in c["specialist_reports"]]
         # train: chỉ dùng khi MASADHD_FULL_COVERAGE=1 (chiều ADHD của mục bổ sung, tính trên fold train)
+        if llm is not None:
+            llm.begin_meta()
         rep = run_reporter(BoardReport(**c["board_final"]), reps, row, norms, llm, train=train)
+        if llm is not None:   # finish_reason/usage từng lời gọi: tệp riêng, không đụng clinical_reports_<name>.json
+            with lock:
+                mp = run / f"clinical_reports_{args.name}_llm_meta.json"
+                old = json.loads(mp.read_text()) if mp.exists() else {}
+                old[sid] = llm.take_meta()
+                mp.write_text(json.dumps(dict(sorted(old.items())), ensure_ascii=False, indent=1))
         # kiểm chéo xếp hạng với Specialist
         for r in reps:
             for e in r.top_evidence:
