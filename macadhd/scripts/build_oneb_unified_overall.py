@@ -18,7 +18,7 @@ from scripts import slide_case_gaze as gaze
 from scripts import slide_case_pupil as pupil
 
 ROOT = Path(os.getenv("ONEB_ROOT", "outputs/oneb_unified_20261206"))
-DECK = Path("../reports/slide_va_baocao/slide tổng hợp overall.html")
+DECK = Path(os.getenv("ONEB_DECK", "../reports/slide_va_baocao/slide tổng hợp overall.html"))
 REPORT = "clinical_reports_oneb.json"
 VIS_MODEL = os.getenv("ONEB_VIS_MODEL", "gptoss")
 MODELS = (
@@ -26,7 +26,10 @@ MODELS = (
     ("gptoss", "GPT-OSS · 120B"),
     ("glm53flash", "GLM · 5.3 Flash"),
 )
-CHILDREN = ((3, 2), (18, 17), (30, 46))
+CHILDREN = tuple(tuple(int(x) for x in p.split(":")) for p in os.getenv("ONEB_CHILDREN", "3:2,18:17,30:46").split(","))
+SUBJECTS = {f"{sid:02d}" for sid, _ in CHILDREN}
+# ONEB_KEEP_BOARD=1: giữ nguyên slide 14 (so sánh 3 LLM trên trẻ #3) — chỉ được khi Board final #3 của run mới trùng nguyên văn
+KEEP_BOARD = os.getenv("ONEB_KEEP_BOARD") == "1"
 
 
 def field(value: object) -> str:
@@ -96,10 +99,10 @@ def main() -> None:
     run = ROOT / VIS_MODEL
     cases = json.loads((run / "cases.json").read_text())
     reports = json.loads((run / REPORT).read_text())
-    assert set(cases) == set(reports) == {"03", "18", "30"}
+    assert set(cases) == set(reports) == SUBJECTS
     baseline = {sid: (case["seed"], case["bucket"], case["label"], case["rule_risk_level"])
                 for sid, case in cases.items()}
-    for tag, _ in MODELS:
+    for tag, _ in (() if KEEP_BOARD else MODELS):
         other = json.loads((ROOT / tag / "cases.json").read_text())
         assert set(other) == set(baseline), tag
         assert {sid: (case["seed"], case["bucket"], case["label"], case["rule_risk_level"])
@@ -114,7 +117,14 @@ def main() -> None:
     deck = DECK.read_text()
     starts = list(re.finditer(r'<section class="slide', deck))
     assert len(starts) == 22, len(starts)
-    new = [board_slide()]
+    if KEEP_BOARD:
+        old14 = deck[starts[13].start():starts[14].start()]
+        b = cases["03"]["board_final"]
+        assert "Board final · Ba LLM" in old14 and field(b["integrated_rationale"]) in old14, "Board #3 của run mới khác slide 14"
+        assert all(field(v) in old14 for v in b["converging_evidence"] + b["conflicting_evidence"]), "Board #3 khác slide 14"
+        new = [old14.rstrip()]
+    else:
+        new = [board_slide()]
     for sid, index in CHILDREN:
         new.extend((visual_slide(sid, index, "gaze"), visual_slide(sid, index, "pupil")))
     head = deck[:starts[13].start()]
@@ -126,7 +136,7 @@ def main() -> None:
         targets = re.findall(r'\bdata-to="([^"]+)"', slide)
         assert targets and all(t in ids for t in targets), (targets, ids)
     DECK.write_text(updated)
-    inputs = [ROOT / tag / "cases.json" for tag, _ in MODELS] + [run / REPORT]
+    inputs = ([run / "cases.json"] if KEEP_BOARD else [ROOT / tag / "cases.json" for tag, _ in MODELS]) + [run / REPORT]
     provenance = run / "clinical_reports_oneb_provenance.json"
     if provenance.exists():
         inputs.append(provenance)
@@ -139,8 +149,9 @@ def main() -> None:
         "visual_report_model": VIS_MODEL,
         "slide_numbers": list(range(14, 21)),
         "files": {str(path): hashlib.sha256(path.read_bytes()).hexdigest() for path in inputs},
-        "gaze_replay": "macadhd/outputs/case_replay/gaze_{02,17,46}.json",
-        "pupil_replay": "macadhd/outputs/case_replay/pupil_traces.json",
+        "board_slide_kept_from_previous_deck": KEEP_BOARD,
+        "gaze_replay": "macadhd/outputs/case_replay/gaze_{" + ",".join(f"{i:02d}" for _, i in CHILDREN) + "}.json",
+        "pupil_replay": "macadhd/" + os.getenv("CASE_PUPIL_OUT", "outputs/case_replay/pupil_traces.json"),
     }
     (ROOT / "deck_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
     print("Updated slides 14–20:", DECK)

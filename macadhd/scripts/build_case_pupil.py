@@ -9,6 +9,7 @@ lúc vẽ, không tính ở đây.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -21,8 +22,8 @@ from core.features import DIST_EMOTIONAL, DIST_EMPTY, LOAD_HIGH, LOAD_LOW  # noq
 from core.loader import load_sessions  # noqa: E402
 
 MAT = "../dataset/Pupil_dataset.mat"
-OUT = Path("outputs/case_replay/pupil_traces.json")
-CHILD_IDX = [2, 17, 46]                 # trẻ #3, #18 (off-ADHD), #30 (Ctrl)
+OUT = Path(os.getenv("CASE_PUPIL_OUT", "outputs/case_replay/pupil_traces.json"))
+CHILD_IDX = [int(i) for i in os.getenv("CASE_CHILD_IDX", "2,17,46").split(",")]   # mặc định trẻ #3, #18 (off-ADHD), #30 (Ctrl)
 CTRL_IDX = list(range(45, 67))
 T0, T1, BIN = -500, 6450, 50            # ms quanh mảng chấm 1; điểm vẽ = trung bình 50 ms
 

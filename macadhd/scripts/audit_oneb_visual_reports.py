@@ -12,7 +12,7 @@ from scripts import slide_case_gaze as gaze
 from scripts import slide_case_pupil as pupil
 
 ROOT = Path(os.getenv("ONEB_AUDIT_ROOT", "outputs/oneb_unified_20261206"))
-CHILDREN = ((3, 2), (18, 17), (30, 46))
+CHILDREN = tuple(tuple(int(x) for x in p.split(":")) for p in os.getenv("ONEB_CHILDREN", "3:2,18:17,30:46").split(","))
 GOOD = {"Khớp với bảng", "Khớp với đồ thị"}
 
 

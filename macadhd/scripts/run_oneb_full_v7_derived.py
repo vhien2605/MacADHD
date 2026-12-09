@@ -22,7 +22,7 @@ def main():
     assert not args.out.exists(), f"refuse to overwrite {args.out}"
     raw = args.packs.read_bytes()
     packs = json.loads(raw)
-    assert set(packs) == {"03", "18", "30"}
+    assert set(packs) == set(os.getenv("ONEB_SUBJECTS", "03,18,30").split(","))
     os.environ.setdefault("MASADHD_FULL_COVERAGE", "1")
     os.environ.setdefault("MASADHD_ADHD_DIRECTION", "1")
     os.environ.setdefault("MASADHD_FULL_EVIDENCE", "1")

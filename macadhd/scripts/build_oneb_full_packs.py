@@ -6,6 +6,7 @@ set. This does not reuse the old v5.1 Board or its evidence pack.
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -22,7 +23,7 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     cases = json.loads((args.trace / "cases.json").read_text())
-    assert set(cases) == {"03", "18", "30"}
+    assert set(cases) == set(os.getenv("ONEB_SUBJECTS", "03,18,30").split(","))
     assert all(c["board_final_source"] == "llm" for c in cases.values())
     df, y, groups = load_features("data/processed/features_v2_nowisc.csv")
     packs = {}

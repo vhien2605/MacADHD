@@ -1,9 +1,10 @@
 """Stage verified derived-v7 reports beside their new Choi-only Board trace."""
 
 import json
+import os
 from pathlib import Path
 
-ROOT = Path("outputs/oneb_full_v7_20261206")
+ROOT = Path(os.getenv("ONEB_RUN", "outputs/oneb_full_v7_20261206"))
 RUN = ROOT / "nemotron35"
 V7 = ROOT / "v7_nemotron35"
 
@@ -13,8 +14,8 @@ def main():
     reports = json.loads((V7 / "clinical_reports_S3_r1.json").read_text())
     packs = json.loads((ROOT / "packs_nemotron35.json").read_text())
     cases = json.loads((RUN / "cases.json").read_text())
-    assert set(reports) == set(packs) == set(cases) == {"03", "18", "30"}
-    assert status["status_counts"] == {"ok": 3} and status["source_counts"] == {"llm": 3}
+    assert set(reports) == set(packs) == set(cases) == set(os.getenv("ONEB_SUBJECTS", "03,18,30").split(","))
+    assert status["status_counts"] == {"ok": len(cases)} and status["source_counts"] == {"llm": len(cases)}
     for sid, rep in reports.items():
         assert status["per_case"][sid]["status"] == "ok"
         assert rep["source"] == "llm" and rep["evidence"] == packs[sid]["pack"]

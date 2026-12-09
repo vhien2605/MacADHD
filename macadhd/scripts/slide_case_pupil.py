@@ -32,7 +32,7 @@ from scripts.slide_case_gaze import AMBER, GREEN, GREY, RED  # noqa: E402
 from scripts.slide_case_replay import TAG, vn  # noqa: E402
 
 DECK = Path("outputs/slide_gaze_cases.html")
-DATA = Path("outputs/case_replay/pupil_traces.json")
+DATA = Path(os.getenv("CASE_PUPIL_OUT", "outputs/case_replay/pupil_traces.json"))
 CHILDREN = [(2, "PUP1", "STATIC"), (17, "PUP2", "GAZE2"), (46, "PUP3", "GAZE3")]
 KID, CTL, INK = "#B5651D", "#8A949A", "#1F2A30"
 W = 820
