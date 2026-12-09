@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.*
+*.env
+.claude/
+
+# Environments / caches
+.venv/
+__pycache__/
+*.pyc
+*.log
+
+# Data and run outputs (large or licensed; not redistributed).
+# Files already tracked under outputs/ and data/literature/ stay tracked.
+data/
+/dataset/
+outputs/
+kaggle/dataset/data/
+kaggle/dataset/outputs/
+*.npz
+*.mat
+*.pkl

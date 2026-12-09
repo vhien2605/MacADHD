@@ -1,22 +1,53 @@
-# Secrets
+# Repo này mirror cây thư mục của dự án (gốc = thư mục chứa macadhd/ và pipelines/).
+# Chỉ theo dõi phần code MAC-ADHD; mọi thứ khác của dự án bị bỏ qua.
+/*
+!/.gitignore
+!/.github/
+!/macadhd/
+!/coord/
+!/reports/
+!/pipelines/
+
+/coord/*
+!/coord/R6_G2_FIX_PREREG_CODEX_20261201.md
+!/coord/R6_G2_FIX_INTERFACE_CODEX_20261201.md
+!/coord/R6_G2_FIX_INTERFACE_ADDENDUM1_CODEX_20261201.md
+!/coord/R6_G2_PASSED
+
+/reports/*
+!/reports/R6_split_dev_heldout_v3_20261201.json
+
+/pipelines/*
+!/pipelines/pipeline1b_choi_only/
+/pipelines/pipeline1b_choi_only/data/
+/pipelines/pipeline1b_choi_only/outputs/
+/pipelines/pipeline1b_choi_only/kaggle/dataset/data/
+/pipelines/pipeline1b_choi_only/kaggle/dataset/outputs/
+
+!/pipelines/xai/
+/pipelines/xai/*
+!/pipelines/xai/fas1b/
+/pipelines/xai/fas1b/*
+!/pipelines/xai/fas1b/cham_1b.py
+!/pipelines/xai/fas1b/doc_1b.py
+!/pipelines/xai/fas1b/nguon_1b.py
+!/pipelines/xai/fas1b/eraser_1b.py
+!/pipelines/xai/fas1b/r6/
+/pipelines/xai/fas1b/r6/*
+!/pipelines/xai/fas1b/r6/g2fix_contract/
+!/pipelines/xai/fas1b/r6/reporter_v7_repair/
+!/pipelines/xai/fas1b/r6/spec/
+!/pipelines/xai/fas1b/r6/evalharness_g2fix/
+/pipelines/xai/fas1b/r6/evalharness_g2fix/out_*/
+
+# Chung
+__pycache__/
+*.pyc
+.pytest_cache/
 .env
 .env.*
 *.env
-.claude/
-
-# Environments / caches
-.venv/
-__pycache__/
-*.pyc
-*.log
-
-# Data and run outputs (large or licensed; not redistributed).
-# Files already tracked under outputs/ and data/literature/ stay tracked.
-data/
-/dataset/
-outputs/
-kaggle/dataset/data/
-kaggle/dataset/outputs/
 *.npz
 *.mat
 *.pkl
+*.log
