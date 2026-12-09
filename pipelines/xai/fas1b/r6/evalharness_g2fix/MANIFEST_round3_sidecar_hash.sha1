@@ -1,0 +1,9 @@
+0a0aa1262d8ac6be1831ca4f2fb1929e9b59ba38  pipelines/xai/fas1b/r6/evalharness_g2fix/fact_sidecar.py
+8172deb554bb7fd2bde3f9739e9f09c7a7c84c2b  pipelines/xai/fas1b/r6/evalharness_g2fix/test_fact_sidecar.py
+e348e9965f7b71cc930e4e2c6d321170f4850091  pipelines/xai/fas1b/r6/evalharness_g2fix/b5_pilot_sidecar.py
+1e6f347427ee3a726ce2d4ed41243389024f1eb8  pipelines/xai/fas1b/r6/evalharness_g2fix/test_b5_pilot_sidecar.py
+7dd4b51793983ac729d3203d89d66840398af8bd  pipelines/xai/fas1b/r6/evalharness_g2fix/out_b5_sidecar_r3/fact_sidecar_S1a.json
+9a4106238eacf23bddbc71981b9a3bf926ae4f98  pipelines/xai/fas1b/r6/evalharness_g2fix/out_b5_sidecar_r3/fact_sidecar_S1.json
+1efc5bc0735f2589a18736e5b98a76fc43b0ec74  pipelines/xai/fas1b/r6/evalharness_g2fix/out_b5_sidecar_r3/fact_sidecar_S2.json
+225181d08ac89135f677b5d30af004cc91ea7cfa  pipelines/xai/fas1b/r6/evalharness_g2fix/out_b5_sidecar_r3/fact_sidecar_S3.json
+b6fb38f4ae5c2da6316f6e8a3339dea5efc05a18  pipelines/xai/fas1b/r6/evalharness_g2fix/out_b5_sidecar_r3/b5_verify_result.json

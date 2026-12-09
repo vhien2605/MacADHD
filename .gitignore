@@ -19,6 +19,11 @@
 
 /pipelines/*
 !/pipelines/pipeline1b_choi_only/
+!/pipelines/pipeline1c/
+/pipelines/pipeline1c/*
+!/pipelines/pipeline1c/agents/
+/pipelines/pipeline1c/agents/*
+!/pipelines/pipeline1c/agents/reporter.py
 /pipelines/pipeline1b_choi_only/data/
 /pipelines/pipeline1b_choi_only/outputs/
 /pipelines/pipeline1b_choi_only/kaggle/dataset/data/
@@ -32,6 +37,13 @@
 !/pipelines/xai/fas1b/doc_1b.py
 !/pipelines/xai/fas1b/nguon_1b.py
 !/pipelines/xai/fas1b/eraser_1b.py
+!/pipelines/xai/fas1b/gate3_ec/
+/pipelines/xai/fas1b/gate3_ec/*
+!/pipelines/xai/fas1b/gate3_ec/ec_score.py
+!/pipelines/xai/fas1b/gate3_iw/
+/pipelines/xai/fas1b/gate3_iw/*
+!/pipelines/xai/fas1b/gate3_iw/iw_cov.py
+!/pipelines/xai/fas1b/gate3_iw/map_check.py
 !/pipelines/xai/fas1b/r6/
 /pipelines/xai/fas1b/r6/*
 !/pipelines/xai/fas1b/r6/g2fix_contract/

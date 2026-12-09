@@ -1,0 +1,7 @@
+{
+ "addendum": 1, "to": "reporter_spec_v6_draft5.json (67fb02e4, khoá)", "written_at": "2026-12-01 17:14:35 (date)",
+ "written_after": "dev1 chuyển Reporter v6 sang draft5 và hỏi 3 điểm; trước mọi lượt API; không đổi phương pháp/metric/ngưỡng (kỹ thuật)",
+ "F3_strip": {"decision": "F3 dùng ĐÚNG hàm r6_f3.strip: chỉ bỏ cụm RANK và nội dung trong ngoặc; KHÔNG bỏ cụm mức rủi ro", "supersedes": ["semantics.direction_check_F3.strip_before_matching (mục 'cụm mức rủi ro')", "decisions_draft5.G-F (quy tắc new của M3-D)"], "reason": "mọi số tiêu chí F3 của khai trước draft5 (oracle 0/494, 491/491, 10/12, FP 0/221) đo bằng r6_f3; đổi sẽ làm số đã khoá không còn là số của luật vận hành", "risk": "câu LLM chứa 'higher/lower risk' có thể bị chặn nhầm; P4 đếm số F3 block có cụm đó và báo (mô tả)"},
+ "F3_multicode": {"decision": "câu LLM dẫn >1 mã: chặn chỉ khi f3_block = True theo MỌI mã được dẫn (thận trọng về FP, giảm công suất chặn); câu một mã như r6_f3", "reason": "spec/r6_f3 chỉ định nghĩa cho một mã; chọn hướng ít FP vì mỗi unit có cùng direction và expected_polarity nhưng khác đặc trưng", "risk": "FN ở câu nhiều mã; đo trong bộ câu đảo chiều diễn đạt tự do của dev2 (có câu nhiều mã) và báo tách một mã / nhiều mã (mô tả)"},
+ "run_record_enums": {"decision_add": ["loop_detected", "code_error"], "stage_add": ["contract_repair_k"], "note": "bổ sung cho đủ hành vi đã mô tả (dừng khi trùng băm/lỗi mã/sửa hợp đồng); không đổi phương pháp"}
+}

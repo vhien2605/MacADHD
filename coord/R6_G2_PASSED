@@ -1,0 +1,9 @@
+R6-G2 PASS (Addendum 2) — 2026-12-01 22:25:10 +0700
+Identity A2: coord/r6_g2fix_release_identity_A2_20261201.json (sha1 4d5e0f65762676a57a8ed46b02aaff7fd78f60db, ISSUED_FOR_REVIEW ở config A2)
+Manifest dev1 rev4: pipelines/xai/fas1b/r6/g2fix_tests_dev1/SHA1SUMS_A2_dev1_rev4 (kiểm OK)
+Manifest dev2 A2: pipelines/xai/fas1b/r6/g2fix_tests_dev2/SHA1SUMS_A2_RELEASE_20261201T150242Z (15/15 OK)
+Erratum drift: coord/R6_G2_ADDENDUM2_ERRATUM_DRIFT_20261201.md
+MARK researcher: reports/R6_G2_A2_MARK_researcher_20261201.md (không blocker)
+Review focus reviewer: reports/R6_G2_A2_review_reviewer_focus_20261201.md (PASS; 3 sửa tài liệu đã áp dụng)
+Ngoại lệ V1 đã công bố (phương án 1 của người dùng): coord/R6_G2_A2_V1_EXCEPTION_20261201.md
+Không sửa production; không tạo R6_HELDOUT_OK; held-out vẫn đóng.

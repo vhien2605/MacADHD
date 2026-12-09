@@ -1,0 +1,74 @@
+{
+ "dependency_pins": {
+  "path": "pipelines/xai/fas1b/r6/evalharness_g2fix/dependency_pins_v1.json",
+  "sha1": "bd82dffed902f7bf98f3094cbe7759da7ed7d76b"
+ },
+ "schema_version": "r6-g2fix-identity-v1",
+ "source_hashes": {
+  "pipelines/xai/fas1b/r6/evalharness_g2fix/__init__.py": "4fca8cf0aec9974c9a370dbf1a520152e4e7aee2",
+  "pipelines/xai/fas1b/r6/evalharness_g2fix/pin_runtime.py": "fb4323ed9d825e65d5cc4f08cb2a569da50e6d74",
+  "pipelines/xai/fas1b/r6/g2fix_contract/__init__.py": "4ebd9fa9d1d86a8faac38d16e7d90e911568cd5a",
+  "pipelines/xai/fas1b/r6/g2fix_contract/canonical.py": "01e9b15733a9a2be86c687936e878d895b48c716",
+  "pipelines/xai/fas1b/r6/g2fix_contract/errors.py": "360dd888bd1c832b3321c3b0918499b54a872c90",
+  "pipelines/xai/fas1b/r6/g2fix_contract/provenance.py": "730c6810ee2bec62cffb21d4781119b723e8422d",
+  "pipelines/xai/fas1b/r6/reporter_v7_repair/obs_v7/__init__.py": "b30dc4564e886430ec206f58f7fb32fba5d8b5b4",
+  "pipelines/xai/fas1b/r6/reporter_v7_repair/obs_v7/adapter.py": "c3163c9d70b67bb037356d25ce4ac221a430a435",
+  "pipelines/xai/fas1b/r6/reporter_v7_repair/obs_v7/api_inner.py": "39dd18c9bfe2c405d48279d4f09833a511d01ea7",
+  "pipelines/xai/fas1b/r6/reporter_v7_repair/obs_v7/live_client.py": "0d715462dd96d2d85b6aee7885fb9bb142bf700f",
+  "pipelines/xai/fas1b/r6/reporter_v7_repair/obs_v7/runrec.py": "79d1b7b2665b0bf5b9a4107495380cb2ccd379e8",
+  "pipelines/xai/fas1b/r6/reporter_v7_repair/reporter_v7/__init__.py": "a0b7f00907120184b2d606c1875c3fa5f7d3634d",
+  "pipelines/xai/fas1b/r6/reporter_v7_repair/reporter_v7/f3.py": "1589f59fda23f315970843d6c00ccb34c8e00408",
+  "pipelines/xai/fas1b/r6/reporter_v7_repair/reporter_v7/pack.py": "7ce6e10ee2a4f4bbd8397183290ce81c42ec3e49",
+  "pipelines/xai/fas1b/r6/reporter_v7_repair/reporter_v7/pipeline.py": "343bc7ac217b6d8f58f4eaab806c63f9950675f7",
+  "pipelines/xai/fas1b/r6/reporter_v7_repair/reporter_v7/prompt.py": "1aaf92d5ea8f2c79989d0dab47b9b0028e9b2dfa",
+  "pipelines/xai/fas1b/r6/reporter_v7_repair/reporter_v7/render.py": "7f87a2e18a1a6f65433b4aeaa3b6f014c94f1b16",
+  "pipelines/xai/fas1b/r6/reporter_v7_repair/reporter_v7/resources.py": "2c801a9cfaf42eb12e8c879c7d48fc06d98a1ec1",
+  "pipelines/xai/fas1b/r6/reporter_v7_repair/reporter_v7/runrecord.py": "4a0c88a92381ebd159ba0b2634b37ae04b5a93d4",
+  "pipelines/xai/fas1b/r6/reporter_v7_repair/reporter_v7/spec_loader.py": "9138b0e104fc7aef2b2610c145068eb6c5f4c60f",
+  "pipelines/xai/fas1b/r6/reporter_v7_repair/reporter_v7/validator.py": "c1842f97504755c6c3ad1f25ca0d90782deda9b8",
+  "pipelines/xai/fas1b/r6/reporter_v7_repair/run/run_v7.py": "425fe3f9c393a07b2251935f5c3da81dc6449d40"
+ },
+ "spec": {
+  "addenda": [
+   {
+    "path": "pipelines/xai/fas1b/r6/spec/reporter_spec_v6_draft5_addendum1.json",
+    "sha1": "6a4f776e4d1983aed79066889ca216f46b056f14"
+   },
+   {
+    "path": "pipelines/xai/fas1b/r6/spec/reporter_spec_v6_draft5_addendum2.json",
+    "sha1": "6fb27fe6d2b4d808d5b7dc1802d1da47c44b004f"
+   },
+   {
+    "path": "pipelines/xai/fas1b/r6/spec/reporter_spec_v6_draft5_addendum3.json",
+    "sha1": "7de9ed8c7d06b51828197072b55d15318f5537be"
+   },
+   {
+    "path": "pipelines/xai/fas1b/r6/spec/reporter_spec_v6_draft5_addendum4.json",
+    "sha1": "88229a9b1b941cc58fd7bc4fe1b8cec4b61c3359"
+   },
+   {
+    "path": "pipelines/xai/fas1b/r6/spec/reporter_spec_v6_draft5_addendum5.json",
+    "sha1": "3555da6578ff596105e7fdef9958c43efaa4ea97"
+   }
+  ],
+  "base": {
+   "path": "pipelines/xai/fas1b/r6/spec/reporter_spec_v6_draft5.json",
+   "sha1": "67fb02e450ed93386b170f13b2ad4a1fadb31f23"
+  },
+  "effective_sha1": "671dbc507ce0c51d3a096992e8ddf16e95b844c2",
+  "fix_docs": [
+   {
+    "path": "coord/R6_G2_FIX_PREREG_CODEX_20261201.md",
+    "sha1": "b5b337a2ab26224146774b357fa2c5c287561be4"
+   },
+   {
+    "path": "coord/R6_G2_FIX_INTERFACE_CODEX_20261201.md",
+    "sha1": "2417f5b1fd2e0a1d6a916ab63b41529b5e08cea0"
+   },
+   {
+    "path": "coord/R6_G2_FIX_INTERFACE_ADDENDUM1_CODEX_20261201.md",
+    "sha1": "563f362e54629cd1640e13ad22ac214e8536e71d"
+   }
+  ]
+ }
+}

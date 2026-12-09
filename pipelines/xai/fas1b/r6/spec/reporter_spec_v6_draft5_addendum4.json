@@ -1,0 +1,12 @@
+{"addendum": 4, "to": "reporter_spec_v6_draft5.json (khoá) + addendum1..3", "written_at": "2026-12-01 18:02:55 (date)",
+ "written_after": "harness P4 của dev2 chạy đầu-cuối với client giả (p4_run.py 5fb13a8d); trước mọi lượt API; kỹ thuật, không đổi metric/ngưỡng/phương pháp",
+ "loop_detected_decision": {"status": "ĐÃ có từ addendum1 (run_record_enums.decision_add = loop_detected, code_error); runrec.DECISIONS thêm loop_detected là đúng spec", "meaning": "retry dừng khi khoá cache của lời nhắc sửa trùng khoá đã dùng trong cùng phạm vi (retry.cache của spec gốc)"},
+ "loop_scope": {"decision": "phạm vi khoá trùng cho LoopDetected = MỘT CA (reset_scope ở đầu mỗi ca), thay cho 'cùng run' của retry.cache", "supersedes": "retry.cache.'lời gọi có khoá trùng trong CÙNG run là lỗi LoopDetected'",
+   "reason": "lời nhắc sửa chung chung có thể trùng giữa hai ca khác nhau mà không phải vòng lặp; vòng lặp thật (điểm bất động) là cùng một ca gửi lại đúng prompt",
+   "kept": "mọi vòng lặp TRONG ca vẫn bị phát hiện: prompt sửa chứa lời cũ của unit, hàng bằng chứng và danh sách lỗi (addendum/spec retry.request), nên cùng khoá trong một ca nghĩa là cùng nội dung → vòng lặp thật; điểm bất động c4 (121/285, 127/287 vòng) đều nằm TRONG ca",
+   "lost": "khoá trùng GIỮA ca không còn bị chặn; đó không phải vòng lặp; nếu lời gọi giữa hai ca trùng khoá thì cache của llm.py trả lại phản hồi đã có (cached=true trong run record, tính vào token/latency như lời gọi cache) và ghi nhận ở M-F",
+   "baseline_K3": "KHÔNG ảnh hưởng: LoopDetected chỉ áp cho v6; B0/B1/B2 giữ ngữ nghĩa cache gốc của llm.py (hit = phát lại) trong từng (arm, lần lặp)",
+   "tests": ["unit test: trong một ca, hai lần gửi cùng prompt sửa → LoopDetected; giữa hai ca có prompt trùng → KHÔNG LoopDetected", "reset_scope được gọi đầu mỗi ca; run record ghi loop_detected kèm case_id"],
+   "report": "tần suất loop_detected theo ca báo ở M-D(iv) (số lời gọi prompt trùng băm trong cùng ca, kỳ vọng 0 ở v6)"},
+ "AC3_note": "M-D(iv) trong khai trước đo 'trong cùng run'; nay đo theo ca (đồng nhất với phạm vi LoopDetected); báo thêm số khoá trùng giữa ca (mô tả)",
+ "technical": true}

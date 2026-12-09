@@ -1,0 +1,540 @@
+{
+  "schema_version": "r6-g2fix-dependency-v1",
+  "local_files": {
+    "agents": {
+      "path": "pipelines/pipeline1b_choi_only/agents/__init__.py",
+      "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+    },
+    "agents.schemas": {
+      "path": "pipelines/pipeline1b_choi_only/agents/schemas.py",
+      "sha1": "9840ab94d8da68bdf13fa5c8bfbec06d824a725b"
+    },
+    "agents.mechanism": {
+      "path": "pipelines/pipeline1b_choi_only/agents/mechanism.py",
+      "sha1": "0c28db2b2f2edad89c1e27dd40c76bf2147d3782"
+    },
+    "agents.specialist": {
+      "path": "pipelines/pipeline1b_choi_only/agents/specialist.py",
+      "sha1": "be42c512231e87bf9937203d41d8c45949fa13eb"
+    },
+    "agents.reporter": {
+      "path": "pipelines/pipeline1c/agents/reporter.py",
+      "sha1": "c67e7e1f67a04bfd704aa9e4bba372382f12d95f"
+    },
+    "scripts": {
+      "path": "pipelines/pipeline1b_choi_only/scripts/__init__.py",
+      "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+    },
+    "scripts._bench": {
+      "path": "pipelines/pipeline1b_choi_only/scripts/_bench.py",
+      "sha1": "026f272860212fa205a2c2e85dd48db4b53c0194"
+    },
+    "doc_1b": {
+      "path": "pipelines/xai/fas1b/doc_1b.py",
+      "sha1": "0326be895879f6a6925f3f044c97e49bcd40bdef"
+    },
+    "nguon_1b": {
+      "path": "pipelines/xai/fas1b/nguon_1b.py",
+      "sha1": "a902804cde2e3a8b3ef160655352fb7645e741bb"
+    },
+    "cham_1b": {
+      "path": "pipelines/xai/fas1b/cham_1b.py",
+      "sha1": "f9e9cd7d36b9a8133815d529405256d85f49c9a3"
+    },
+    "eraser_1b": {
+      "path": "pipelines/xai/fas1b/eraser_1b.py",
+      "sha1": "30fff6a01bf13091b1260e7dc796e957f0f5f952"
+    },
+    "ec_score": {
+      "path": "pipelines/xai/fas1b/gate3_ec/ec_score.py",
+      "sha1": "8a06f55080b1b0e539d0b118cd5bc90963a6fa67"
+    },
+    "iw_cov": {
+      "path": "pipelines/xai/fas1b/gate3_iw/iw_cov.py",
+      "sha1": "39ae3f0e8e38807d236b3d0f96a79314b05dad25"
+    },
+    "map_check": {
+      "path": "pipelines/xai/fas1b/gate3_iw/map_check.py",
+      "sha1": "582ff0e810de1f88870e2d1f1778b2613e7fb306"
+    }
+  },
+  "external_distributions": {
+    "annotated-types": {
+      "version": "0.8.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "9f4a4af24c230c3e14e1ab4b0a91a0f42026b5a4"
+    },
+    "anyio": {
+      "version": "4.15.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "319a5a146117d09da093d58a784f19f212a8251e"
+    },
+    "brotli": {
+      "version": "1.2.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "e469e11791234af2e528edc84b81081b2ecf3b50"
+    },
+    "certifi": {
+      "version": "2026.7.22",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "c9632acf9c1257edf392a9f598bcd38d38d1c9aa"
+    },
+    "cffi": {
+      "version": "2.1.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "0c96c0b0c5b0dfb29dcf95cde96995f509f2c69a"
+    },
+    "charset-normalizer": {
+      "version": "3.5.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "515cd83d06a9587be81ede299682d6bbd85688e3"
+    },
+    "cloudpickle": {
+      "version": "3.1.2",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "2586837b45ab80e7a38cfb4ffee57ace80e167cb"
+    },
+    "cssselect2": {
+      "version": "0.10.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "ce22334da61f48e40b36434d040c9d8975eae851"
+    },
+    "distro": {
+      "version": "1.9.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "ce14620cf14e15a64d2ff574796543f99619e7f3"
+    },
+    "fonttools": {
+      "version": "4.65.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "f9169fa6f5d10d13802919efc3888a8a437ca5b9"
+    },
+    "formulaic": {
+      "version": "1.2.2",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "d8ffa205967203a30420d33bc9955382a79c4b00"
+    },
+    "h11": {
+      "version": "0.16.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "5d41eddffefef5f6e8ff383a2537e81a38a37807"
+    },
+    "h5py": {
+      "version": "3.16.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "4129652459e01530d2f336bf425b62a9e5aa2023"
+    },
+    "httpcore": {
+      "version": "1.0.9",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "2981d359ae33f31d339189a9680db85785339a56"
+    },
+    "httpcore2": {
+      "version": "2.13.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "2b5a8692cc9223bac66f54cc2f9ecdacfcd4a66a"
+    },
+    "httpx": {
+      "version": "0.28.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "537da7e4f29438278e124e10e02d1a500fe33bcc"
+    },
+    "httpx2": {
+      "version": "2.13.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "9a9cd78a658d8cd35b03880979cff98d7d902d63"
+    },
+    "idna": {
+      "version": "3.19",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "1549054272328931b545a0f9c4582eee3e28b1f8"
+    },
+    "interface_meta": {
+      "version": "2.0.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "f6edecafc65d994ef0c02d40138394c5875d2d42"
+    },
+    "jiter": {
+      "version": "0.17.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "6fefe60875a0278be8f25a7a7dc7217462bff37a"
+    },
+    "joblib": {
+      "version": "1.6.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "0245bb4744097b9f3602e30a25295b0f17326ea5"
+    },
+    "jsonpatch": {
+      "version": "1.33",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "131ae6bbcffa5e8851b1005b1bfb7ef3d4b75453"
+    },
+    "jsonpointer": {
+      "version": "3.1.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "c42c15e28365a40174604c0a50a7af1268f1e067"
+    },
+    "langchain-core": {
+      "version": "1.6.3",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "b66faee565b52e533fa8011f185d8f8cced59764"
+    },
+    "langchain-protocol": {
+      "version": "0.0.19",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "1e16bfefdd92cf8355a3d7718cbb86f537c756a6"
+    },
+    "langgraph": {
+      "version": "1.2.11",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "bb679944b2666f716e15a00bc72fea2d01128359"
+    },
+    "langgraph-checkpoint": {
+      "version": "4.2.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "d1de3e3399fee86772340415da720aadb4113d44"
+    },
+    "langgraph-prebuilt": {
+      "version": "1.1.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "6f0223b4450a61833979e85fd4dd97f10b15bd4c"
+    },
+    "langgraph-sdk": {
+      "version": "0.4.4",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "2297a0b4adaa5e5da93bb49934c720b65e557167"
+    },
+    "langsmith": {
+      "version": "0.12.4",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "9b59c253c8cbd309306b5a8c0c31c2e047d5e062"
+    },
+    "lightgbm": {
+      "version": "4.7.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "6c74a4e4cdec2e2666462d69c150cf5d281a4976"
+    },
+    "llvmlite": {
+      "version": "0.49.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "ea8d09244919eaf11b6afba036793a74be05c72a"
+    },
+    "narwhals": {
+      "version": "2.26.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "29b677b1ad53b408155772a2a45f997001307ddb"
+    },
+    "numba": {
+      "version": "0.67.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "2b458b5d0bf47977c13ca009f599f5ff63b54252"
+    },
+    "numpy": {
+      "version": "2.5.3",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "0adec79dfce7363cc418c798fb99f3fad1ed7000"
+    },
+    "nvidia-nccl-cu13": {
+      "version": "2.31.2",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "21140edc2fd4e317facb062b0769c07f59820e75"
+    },
+    "openai": {
+      "version": "3.13.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "9366393eb2a24c2a5eb01908603b70f7e5ebe2db"
+    },
+    "orjson": {
+      "version": "3.12.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "a510566492d967516c4b0e5e9fc1a6d12ba6af31"
+    },
+    "ormsgpack": {
+      "version": "1.12.2",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "00719ea528ade2b1952152974593f38cf8b5a447"
+    },
+    "packaging": {
+      "version": "26.3",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "bfab4082ca00cad0a8dee224dc23ea675d4abbb6"
+    },
+    "pandas": {
+      "version": "3.0.5",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "979498a4b4375bbd840410cda3d8bd9d2e5b7f7f"
+    },
+    "patsy": {
+      "version": "1.0.3",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "70d593469df15c3a56b0792e545c6fa32204abe5"
+    },
+    "pillow": {
+      "version": "12.3.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "d570eb48531bd76488b5c82acd97891d285c20b2"
+    },
+    "pip": {
+      "version": "25.1.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "09b606885861bc42ef728f0ee459c2e3cf58cd33"
+    },
+    "pycparser": {
+      "version": "3.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "ec46323dcd4dd2f7742b74b09cc0b030e330e46f"
+    },
+    "pydantic": {
+      "version": "2.13.5",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "dc2c421cf15ed61e959956917810c4b9531b35b1"
+    },
+    "pydantic_core": {
+      "version": "2.46.5",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "fc71c7f1ff4743326c3fbb3144071fef667afae5"
+    },
+    "pydyf": {
+      "version": "0.12.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "022ad55213aaf49016c2dc782e224d220e6cb787"
+    },
+    "pyphen": {
+      "version": "0.18.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "7e2cbd48b7c86c0d14fb77aa00e216e67cef0355"
+    },
+    "python-dateutil": {
+      "version": "2.9.0.post0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "7a3c35abd86cd96034d5afb0d4b241dc9e13e6f8"
+    },
+    "python-dotenv": {
+      "version": "1.2.3",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "8e51bc600791eb312cf731f56b38a8850ec34e85"
+    },
+    "PyWavelets": {
+      "version": "1.10.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "e457de838a8b4f5eeb4714cb02cac091f54ea5f6"
+    },
+    "PyYAML": {
+      "version": "6.0.3",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "3be76483e6df5a4f8f8be5eaedfb8d7f40678c48"
+    },
+    "requests": {
+      "version": "2.34.2",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "abbc8d33a3bfeb767d3208566b9a0e217062f8aa"
+    },
+    "requests-toolbelt": {
+      "version": "1.0.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "171fbbc84e8b7216e237b702f3fda539ffb1e487"
+    },
+    "scikit-learn": {
+      "version": "1.9.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "a26f7d951a7fb1e20684d87d323fe46a28648de0"
+    },
+    "scipy": {
+      "version": "1.18.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "d971a33e1143f470e77200a1f3c944ff61d15748"
+    },
+    "shap": {
+      "version": "0.52.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "d0266509c1f0fa1b99b0e3cb2df39b1613acf0f4"
+    },
+    "six": {
+      "version": "1.17.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "483a26554261f6c839703c0e1183f3ef33ff97f1"
+    },
+    "slicer": {
+      "version": "0.0.8",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "b660ef1d0464689d62565df5c1e985b620e26796"
+    },
+    "sniffio": {
+      "version": "1.3.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "c0145418435e6beb4613e0dbc246a719e4687662"
+    },
+    "statsmodels": {
+      "version": "0.15.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "b05dbcdef1d2e093aefa204ef4fffe4ed36e677a"
+    },
+    "stumpy": {
+      "version": "1.14.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "ef11a291a3b28032cff8c4e888f2062f3629ea07"
+    },
+    "tenacity": {
+      "version": "9.1.4",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "1f9898c58d26d3b8efca9f628a4455bbd2a2cc6b"
+    },
+    "threadpoolctl": {
+      "version": "3.6.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "3f2e15aac693e8731bbf01c6548f24e3f19d7275"
+    },
+    "tinycss2": {
+      "version": "1.5.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "d2dbe794c8b5d68655ad91348f60d2bf7124fb79"
+    },
+    "tinyhtml5": {
+      "version": "2.1.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "e091cb5a1eea8298873946c07c65375e2a6f2bd0"
+    },
+    "tqdm": {
+      "version": "4.70.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "ffb89f671e373e6492871d55be07ae226362bfa6"
+    },
+    "truststore": {
+      "version": "0.10.4",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "b7fe404bc73ddf8360b54f60ec3d22fcba92ab39"
+    },
+    "tsfresh": {
+      "version": "0.21.2",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "7f44801718ce047a73c5c52fe0f5722ec2fda9aa"
+    },
+    "typing-inspection": {
+      "version": "0.4.4",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "bb0b7d117c0f03650a4cdd1035e7c8a74a959994"
+    },
+    "typing_extensions": {
+      "version": "4.16.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "510f2798ee23c416b9c396ef607b3da53555e29a"
+    },
+    "urllib3": {
+      "version": "2.7.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "d20520d0598c114ced8d55ed14209a2a3bbee22c"
+    },
+    "uuid_utils": {
+      "version": "0.17.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "e89a4186d5059a712089b84e917f8e4ae293498a"
+    },
+    "weasyprint": {
+      "version": "70.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "2d6a402dcdb8795bc0dc706ac1384319417494e8"
+    },
+    "webencodings": {
+      "version": "0.6.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "42cdf39d0615261cab42756e8f0197669488de0d"
+    },
+    "websockets": {
+      "version": "16.1.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "c0b095407c1845ff1dea91ec9632ea123c40081f"
+    },
+    "wrapt": {
+      "version": "2.5.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "fb176fa1844725a692f24c6be9e17dfaf86b1b72"
+    },
+    "xgboost": {
+      "version": "3.4.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "3cefde2b6cf65bb9005254d42fbf054c1bd94ac4"
+    },
+    "xxhash": {
+      "version": "4.0.1",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "7ba51c36f42f97026f70b0c61bc66bc3bc568b73"
+    },
+    "zopfli": {
+      "version": "0.4.3",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "8979bea7b118dff2a7ccebfa70fa758947293243"
+    },
+    "zstandard": {
+      "version": "0.25.0",
+      "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+      "metadata_sha1": "484dc99729e86de90d5f1d973e5a55d2feee32be"
+    }
+  },
+  "bindings": {
+    "agents.reporter": {
+      "SEQ_PHASE_TEXT": "agents.specialist:SEQ_PHASE_TEXT",
+      "SEQ_SHAPE_TEXT": "agents.specialist:SEQ_SHAPE_TEXT",
+      "SEQ_SIGNAL_FEATURE": "agents.specialist:SEQ_SIGNAL_FEATURE",
+      "seq_direction": "agents.specialist:seq_direction",
+      "seq_reason": "agents.specialist:seq_reason",
+      "BoardReport": "agents.schemas:BoardReport",
+      "ClinicalIntervention": "agents.schemas:ClinicalIntervention",
+      "ClinicalObservation": "agents.schemas:ClinicalObservation",
+      "ClinicalReport": "agents.schemas:ClinicalReport",
+      "EvidenceRef": "agents.schemas:EvidenceRef",
+      "SpecialistReport": "agents.schemas:SpecialistReport",
+      "build_profile": "agents.mechanism:build_profile",
+      "summary_lines": "agents.mechanism:summary_lines"
+    },
+    "nguon_1b": {
+      "evidence_pack": "agents.reporter:evidence_pack",
+      "fmt_value": "agents.reporter:fmt_value",
+      "meaning_of": "agents.reporter:meaning_of",
+      "DIRECTION": "agents.reporter:DIRECTION",
+      "SpecialistReport": "agents.schemas:SpecialistReport",
+      "load_features": "scripts._bench:load_features"
+    },
+    "eraser_1b": {
+      "D": "doc_1b:__module__",
+      "N": "nguon_1b:__module__",
+      "AGENTS": "agents.specialist:AGENTS",
+      "fit_agent": "agents.specialist:fit_agent",
+      "load_features": "scripts._bench:load_features"
+    },
+    "cham_1b": {
+      "D": "doc_1b:__module__",
+      "N": "nguon_1b:__module__"
+    },
+    "scripts._bench": {
+      "AGENTS": "agents.specialist:AGENTS",
+      "QC_COLS": "agents.specialist:QC_COLS",
+      "feature_columns": "agents.specialist:feature_columns"
+    },
+    "ec_score": {
+      "D": "doc_1b:__module__"
+    },
+    "iw_cov": {
+      "E": "eraser_1b:__module__",
+      "EC": "ec_score:__module__"
+    },
+    "map_check": {
+      "E": "eraser_1b:__module__"
+    },
+    "agents.specialist": {
+      "AgentName": "agents.schemas:AgentName",
+      "EvidenceItem": "agents.schemas:EvidenceItem",
+      "LocalizedFinding": "agents.schemas:LocalizedFinding",
+      "SeqPhaseFinding": "agents.schemas:SeqPhaseFinding",
+      "SpecialistReport": "agents.schemas:SpecialistReport"
+    }
+  },
+  "python": {
+    "version": "3.14.4",
+    "executable": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/bin/python"
+  },
+  "environment": {
+    "MASADHD_FULL_COVERAGE": "1",
+    "MASADHD_PUPIL_SEQ": ""
+  },
+  "inventory_note": "Historical mixed closure by static import audit, all installed distribution metadata pinned before any operation; no dataset read."
+}

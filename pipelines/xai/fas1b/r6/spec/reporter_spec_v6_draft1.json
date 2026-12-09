@@ -1,0 +1,392 @@
+{
+ "spec_version": "6.0-draft1",
+ "status": "draft cho cổng R6-G1; do agent soạn, chưa có người duyệt; chưa có mã nào sinh từ tệp này",
+ "authority": "Nguồn sự thật DUY NHẤT. Prompt, hợp đồng đầu ra, validator, hậu xử lý, retry, fallback và run record PHẢI được sinh/đọc từ tệp này; không chép tay quy tắc sang mã.",
+ "invariants": [
+  "gói bằng chứng đầu vào = đầu ra evidence_pack của v5.1 (4e1a97cf), không đổi",
+  "Specialist/Board/dataset/nhãn không đổi",
+  "không LLM-as-judge",
+  "stdlib + dataclass + json, không gói mới"
+ ],
+ "claim": {
+  "fields": {
+   "id": "mã E# trong gói",
+   "feature": "tên đặc trưng (chỉ trong run record, không cho bác sĩ)",
+   "value_child": "số của trẻ đã định dạng (fmt_value)",
+   "value_typical": "số trung vị/điển hình của Ctrl",
+   "unit": "pct|cv|ms|idx|au|px|score|rate|rank",
+   "rank": "'x of y control children' hoặc None",
+   "direction": "higher|lower|unclear (so với Ctrl, từ gói)",
+   "points_to": "higher_risk|lower_risk|unclear",
+   "group": "Behavioral|Oculomotor|Pupillometry",
+   "reliability": "normal|flagged:<lý do>",
+   "strength": "rõ|vừa|nhẹ",
+   "added": "bool (mục chưa được Board cân)",
+   "scale_note": "neo thang nếu có (SCALE)"
+  },
+  "source": "dựng TẤT ĐỊNH từ gói; LLM không tạo, không sửa claim"
+ },
+ "sections": {
+  "placement": {
+   "converging_evidence": "not added and points_to == conclusion_side",
+   "conflicting_evidence": "not added and points_to != conclusion_side (gồm unclear)",
+   "other_observations": "added == true"
+  },
+  "owner": "MÃ quyết định phần đặt; LLM chỉ viết lời cho từng claim đã được đặt chỗ",
+  "grouping": "mã gom claim cùng group+points_to trong tối đa max_codes_per_sentence; không gom khác group",
+  "basis": "design"
+ },
+ "output_contract": {
+  "llm_returns": {
+   "claims": {
+    "<E#>": {
+     "text": "lời văn, được dùng ô giữ chỗ {child} {typical} {rank}; không chữ số tự do ngoài tập cho phép",
+     "direction": "higher|lower|none"
+    }
+   },
+   "integrated_rationale": "3-5 câu, chỉ mã, không số (trừ độ tin cậy)",
+   "uncertainty_note": "1-2 câu",
+   "recommendation": "1 câu",
+   "intervention_suggestions": [
+    {
+     "focus_area": "",
+     "reason": "kèm [E#]",
+     "suggested_action": "",
+     "priority": "high|medium|low"
+    }
+   ]
+  },
+  "code_renders": [
+   "số (child/typical/rank) từ ô giữ chỗ; nếu thiếu ô, mã thêm '(child vs typical)' tất định",
+   "mã [E#] cuối câu",
+   "cờ độ tin cậy (câu cố định theo reliability)",
+   "câu mô tả mạng đồng tử (model_reliance) tất định",
+   "đặt mục, thứ tự, gom, trần 5 mục conflicting bằng gộp"
+  ],
+  "basis": "Tách lập kế hoạch nội dung (mã) khỏi hiện thực hoá câu chữ (LLM): Reiter & Dale 2000 (kiến trúc NLG cổ điển, trí nhớ, chưa tra lại); Moryossef, Goldberg, Dagan, NAACL 2019, arXiv 1904.03396 (đã tra 01/12). KẾ THỪA ý tưởng; việc áp cho báo cáo bằng chứng ADHD và các ô giữ chỗ là THÍCH ỨNG, chưa có paper đo"
+ },
+ "taxonomy": {
+  "F": {
+   "name": "factuality thật",
+   "severity": "S1",
+   "examples": [
+    "số không có trong gói",
+    "chiều đảo",
+    "mã không có",
+    "chữ ngoài tiếng Anh"
+   ],
+   "action": "retry có mục tiêu ở cấp claim; hết ngân sách thì thay RIÊNG claim đó bằng câu khuôn mẫu; KHÔNG bỏ cả báo cáo",
+   "maps_to_explingo": "accuracy"
+  },
+  "Fa": {
+   "name": "faithfulness (đặt chỗ/lý giải sai nghĩa bằng chứng hoặc căn cứ dự đoán)",
+   "severity": "S2",
+   "examples": [
+    "mục unclear/ngược chiều được trình bày như ủng hộ",
+    "câu nói về cơ chế mô hình ngoài câu mã dựng",
+    "bỏ cờ độ tin cậy"
+   ],
+   "action": "ngăn bằng cấu trúc (mã đặt chỗ + câu cờ do mã dựng); nếu vẫn phát hiện ở văn bản cuối: retry claim, rồi thay câu khuôn mẫu",
+   "maps_to": "DeYoung 2020 / Atanasova 2023 (khái niệm trung thực); định nghĩa D1-D3 của M3 là thiết kế dự án"
+  },
+  "Cv": {
+   "name": "thiếu coverage",
+   "severity": "S2 nếu mục bắt buộc (rõ ủng hộ, mạng đồng tử, mắt/đồng tử REQUIRED), S3 với mục khác",
+   "action": "mã chèn câu khuôn mẫu cho mục thiếu (tất định); không gửi LLM sửa",
+   "maps_to_explingo": "completeness"
+  },
+  "P": {
+   "name": "trình bày",
+   "severity": "S3",
+   "examples": [
+    "độ dài",
+    "lặp mã/câu",
+    "từ lặp",
+    "thuật ngữ nội bộ",
+    "quá nhiều mã trong một câu"
+   ],
+   "action": "cảnh báo + chỉnh tất định; KHÔNG kích hoạt retry hay fallback",
+   "maps_to_explingo": "fluency/conciseness"
+  },
+  "V": {
+   "name": "false positive của validator",
+   "severity": "S0",
+   "examples": [
+    "số '0' của neo thang",
+    "'higher/lower risk' bị đọc là chiều đặc trưng",
+    "'model' nghĩa vô hại"
+   ],
+   "action": "không phải lỗi của báo cáo; ghi vào regression corpus, sửa luật; đo FP bằng tập có nhãn",
+   "basis": "định nghĩa dự án"
+  }
+ },
+ "severity_note": "S0-S3 là thang thiết kế của dự án (không có paper); dùng để ĐỊNH TUYẾN xử lý, không phải ngưỡng PASS/FAIL",
+ "allowed_numbers": {
+  "per_claim": "{value_child, value_typical, rank numbers, n_trials} của mã được dẫn + chữ số của scale_note của đặc trưng đó",
+  "global": [
+   "TASK_NUMBERS {1,2,3,4,6,16,160,30,1000}",
+   "độ tin cậy Board (num(conf,2))"
+  ],
+  "uncited_sentence": "mọi số trong gói + COHORT_NUMBERS {50,22,28} (giữ hành vi cũ; ghi vào run record)",
+  "shared_by": [
+   "prompt (liệt kê neo thang)",
+   "validator",
+   "renderer"
+  ],
+  "basis": "sửa FP 'neo thang 0' đã đo ở M2/M3 (10 chuỗi)"
+ },
+ "validator": {
+  "layers": [
+   "L1 hợp đồng (JSON/schema)",
+   "L2 claim có cấu trúc so với gói (mã, số, chiều, đặt chỗ)",
+   "L3 nhất quán cấu trúc↔văn bản cuối (round-trip)"
+  ],
+  "L3_checks": [
+   "tập mã trong văn bản cuối = tập mã của claim đã kế hoạch (cho từng mục)",
+   "mọi số trong văn bản cuối thuộc allowed_numbers và các số renderer chèn xuất hiện đúng claim",
+   "mỗi claim nằm đúng mục theo placement",
+   "phân cực từ vựng của câu không trái field direction (chỉ chặn khi trái RÕ; mơ hồ = cảnh báo)",
+   "không câu nào ngoài câu claim/boilerplate/field cố định"
+  ],
+  "independence": "Validator vận hành KHÔNG import từ cham_1b/doc_1b/nguon_1b; chỉ dùng evidence_pack/fmt_value của Reporter; logic dùng chung (nếu có) kê khai ở khai trước mục 7",
+  "template_must_pass": "template_report PHẢI qua đúng validator này với 0 lỗi chặn (kiểm bằng AC1)"
+ },
+ "rules": [
+  {
+   "id": "F1",
+   "class": "F",
+   "blocking": true,
+   "check": "code_in_pack",
+   "prompt_clause": "Only use evidence codes from the pack."
+  },
+  {
+   "id": "F2",
+   "class": "F",
+   "blocking": true,
+   "check": "numbers_allowed",
+   "prompt_clause": "Write numbers only through the slots {child} {typical} {rank}; never type other numbers."
+  },
+  {
+   "id": "F3",
+   "class": "F",
+   "blocking": true,
+   "check": "direction_field_equals_pack_and_prose_not_clearly_opposite",
+   "prompt_clause": "Set direction to what the item's FINDING says (higher/lower than control children) and word the sentence the same way."
+  },
+  {
+   "id": "F4",
+   "class": "F",
+   "blocking": true,
+   "check": "english_only",
+   "prompt_clause": "English only."
+  },
+  {
+   "id": "F5",
+   "class": "F",
+   "blocking": true,
+   "check": "schema_valid",
+   "prompt_clause": "Return JSON with exactly the keys of the contract."
+  },
+  {
+   "id": "Fa1",
+   "class": "Fa",
+   "blocking": false,
+   "check": "placement_matches_points_to (invariant do mã; kiểm ở L3)",
+   "prompt_clause": null
+  },
+  {
+   "id": "Fa2",
+   "class": "Fa",
+   "blocking": true,
+   "check": "mechanism_talk_only_in_code_sentence",
+   "prompt_clause": "Do not describe how the scoring model works; the system adds that sentence."
+  },
+  {
+   "id": "Fa3",
+   "class": "Fa",
+   "blocking": false,
+   "check": "reliability_sentence_present_for_flagged (do mã dựng; kiểm ở L3)",
+   "prompt_clause": null
+  },
+  {
+   "id": "Cv1",
+   "class": "Cv",
+   "blocking": false,
+   "check": "every_required_code_in_exactly_one_section (mã tự chèn)",
+   "prompt_clause": null
+  },
+  {
+   "id": "P1",
+   "class": "P",
+   "blocking": false,
+   "check": "length_report_words (đo, không chặn)",
+   "params": {
+    "target_words": 450,
+    "basis": "design"
+   },
+   "prompt_clause": "Keep each claim to one or two short sentences."
+  },
+  {
+   "id": "P2",
+   "class": "P",
+   "blocking": false,
+   "check": "duplicate_or_repeated",
+   "prompt_clause": null
+  },
+  {
+   "id": "P3",
+   "class": "P",
+   "blocking": false,
+   "check": "jargon_list",
+   "params": {
+    "patterns": "JARGON v5.1 + DFA, MSD, alpha, gamma, classifier, coefficient of variation, risk_up"
+   },
+   "prompt_clause": "No statistical or model jargon, no variable names."
+  },
+  {
+   "id": "P4",
+   "class": "P",
+   "blocking": false,
+   "check": "max_codes_per_sentence",
+   "params": {
+    "value": 3,
+    "basis": "design"
+   },
+   "prompt_clause": null
+  }
+ ],
+ "post_processing": {
+  "order": [
+   "normalize_keys",
+   "parse_contract",
+   "render_numbers",
+   "plan_insert_missing_required_claims",
+   "grouping/merge",
+   "tidy (lặp, từ lặp)"
+  ],
+  "rules": [
+   "MỌI bước tất định, ghi vào run record (tên bước, claim bị đổi, trước/sau sha)",
+   "KHÔNG xoá nội dung đúng (bỏ P05 của v5.1); gộp thay vì xoá",
+   "bước chạy TRƯỚC khi kiểm validator để LLM không bị bắt sửa thứ mã làm được"
+  ]
+ },
+ "retry": {
+  "unit": "claim (hoặc trường: rationale, uncertainty, recommendation, intervention k)",
+  "request": "một lời gọi chỉ chứa các unit lỗi: hàng gói của unit, lời cũ, danh sách lỗi (id luật + mô tả), yêu cầu 'sửa CHỈ các lỗi, giữ nguyên phần còn lại'; unit đúng KHÔNG được gửi lại",
+  "max_rounds_per_unit": {
+   "value": 2,
+   "basis": "ngân sách thiết kế; số liệu c4 (nháp TB 4,9→3,6 ở vòng 3 rồi phẳng) chỉ gợi ý bão hoà, không chứng minh"
+  },
+  "stop_conditions": [
+   "unit hết lỗi chặn",
+   "hết ngân sách",
+   "text băm trùng bản trước (vòng lặp)",
+   "tập khoá lỗi không co lại sau một vòng"
+  ],
+  "new_error_detection": "khoá lỗi = (rule_id, unit, mã); khoá không có ở vòng trước = lỗi MỚI, ghi lại; nếu bản mới có lỗi chặn nặng hơn bản tốt nhất thì khôi phục bản tốt nhất",
+  "best_so_far": "giữ bản của unit có (số lỗi S1, số lỗi S2) nhỏ nhất theo thứ tự từ điển",
+  "cache": "khoá = sha256(model, system, user, extra_body, run_salt); lời gọi có khoá trùng trong CÙNG run là lỗi LoopDetected (không phát lại); replay offline đọc run record, không đọc cache theo khoá",
+  "fallback_after": "unit còn lỗi S1/S2 -> câu khuôn mẫu do mã dựng cho unit đó (source=template_claim). Chỉ khi JSON hợp đồng không parse được sau 1 vòng sửa hợp đồng hoặc LLM không khả dụng -> template toàn báo cáo (source=template_full)"
+ },
+ "fallback": {
+  "source_values": [
+   "llm",
+   "llm+template_claims",
+   "template_full"
+  ],
+  "report_level": "báo n_template_claims/n_claims; không có ngưỡng PASS/FAIL",
+  "template": "dựng từ gói, qua cùng validator (không còn 40/40 vi phạm MODEL_TALK)"
+ },
+ "run_record": {
+  "format": "JSON Lines, một dòng/sự kiện, append-only, chmod a-w sau khi lượt kết thúc",
+  "run_header": {
+   "run_id": "str",
+   "started_at": "đồng hồ máy (date) ISO",
+   "code_sha1": {
+    "reporter_v6": "",
+    "spec": "",
+    "llm_py": "",
+    "validator": ""
+   },
+   "spec_sha1": "",
+   "env": "toàn bộ biến MASADHD_*/LLM_* hiệu lực",
+   "model": "",
+   "temperature": "",
+   "seed": "null nếu không có",
+   "extra_body": "",
+   "run_salt": "",
+   "cache_dir": "",
+   "arm": "tên cấu hình ablation",
+   "repeat_index": "int",
+   "split": "dev|heldout",
+   "case_list_sha1": ""
+  },
+  "case_record": {
+   "case_id": "",
+   "pack_sha1": "",
+   "board_sha1": "",
+   "stages": [
+    {
+     "stage": "raw|post|retry_k|fallback|final",
+     "unit": "claim id/trường|all",
+     "prompt_sha1": "",
+     "cache_key": "",
+     "cached": "bool",
+     "tokens_prompt": "",
+     "tokens_completion": "",
+     "latency_s": "",
+     "finish_reason": "",
+     "response_sha1": "",
+     "draft_sha1": "",
+     "errors": [
+      {
+       "rule_id": "",
+       "class": "F|Fa|Cv|P|V",
+       "severity": "S0-S3",
+       "unit": "",
+       "code": "",
+       "evidence": "đoạn trích ≤120 ký tự"
+      }
+     ],
+     "fixed_keys": [],
+     "persist_keys": [],
+     "new_keys": [],
+     "decision": "accept|retry|restore_best|claim_fallback|report_fallback",
+     "decision_reason": "",
+     "post_steps": [
+      {
+       "name": "",
+       "units_changed": [],
+       "before_sha1": "",
+       "after_sha1": ""
+      }
+     ]
+    }
+   ],
+   "final": {
+    "report_sha1": "",
+    "source": "llm|llm+template_claims|template_full",
+    "n_claims": "",
+    "n_template_claims": "",
+    "words": "",
+    "per_claim_source": {
+     "<E#>": "llm|template"
+    },
+    "blocking_errors_final": [],
+    "warnings_final": []
+   }
+  },
+  "replay": "chạy offline từ run record (phản hồi thô được lưu, không chỉ khoá) phải tái dựng báo cáo cuối TRÙNG TỪNG TRƯỜNG; thiếu phản hồi thô -> nhãn CHƯA XÁC MINH"
+ },
+ "open_design_values": {
+  "note": "mọi giá trị dưới đây là định nghĩa thiết kế, không có căn cứ paper; đổi chỉ qua addendum",
+  "values": [
+   "max_codes_per_sentence=3",
+   "target_words=450",
+   "max_rounds_per_unit=2",
+   "thang S0-S3",
+   "REQUIRED set",
+   "câu cờ độ tin cậy cố định"
+  ]
+ }
+}

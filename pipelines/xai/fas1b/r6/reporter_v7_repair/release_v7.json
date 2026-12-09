@@ -1,0 +1,1596 @@
+{
+ "change": "R6 v7 repair (DEV): schema move-only repair (1 call, exact check) + targeted slot-removal repair (1 call per unit with unavailable placeholders, exact check); reporter_v7_repair identity v7",
+ "dependency_manifest": {
+  "bindings": {
+   "agents.reporter": {
+    "BoardReport": "agents.schemas:BoardReport",
+    "ClinicalIntervention": "agents.schemas:ClinicalIntervention",
+    "ClinicalObservation": "agents.schemas:ClinicalObservation",
+    "ClinicalReport": "agents.schemas:ClinicalReport",
+    "EvidenceRef": "agents.schemas:EvidenceRef",
+    "SEQ_PHASE_TEXT": "agents.specialist:SEQ_PHASE_TEXT",
+    "SEQ_SHAPE_TEXT": "agents.specialist:SEQ_SHAPE_TEXT",
+    "SEQ_SIGNAL_FEATURE": "agents.specialist:SEQ_SIGNAL_FEATURE",
+    "SpecialistReport": "agents.schemas:SpecialistReport",
+    "build_profile": "agents.mechanism:build_profile",
+    "seq_direction": "agents.specialist:seq_direction",
+    "seq_reason": "agents.specialist:seq_reason",
+    "summary_lines": "agents.mechanism:summary_lines"
+   },
+   "agents.specialist": {
+    "AgentName": "agents.schemas:AgentName",
+    "EvidenceItem": "agents.schemas:EvidenceItem",
+    "LocalizedFinding": "agents.schemas:LocalizedFinding",
+    "SeqPhaseFinding": "agents.schemas:SeqPhaseFinding",
+    "SpecialistReport": "agents.schemas:SpecialistReport"
+   },
+   "cham_1b": {
+    "D": "doc_1b:__module__",
+    "N": "nguon_1b:__module__"
+   },
+   "ec_score": {
+    "D": "doc_1b:__module__"
+   },
+   "eraser_1b": {
+    "AGENTS": "agents.specialist:AGENTS",
+    "D": "doc_1b:__module__",
+    "N": "nguon_1b:__module__",
+    "fit_agent": "agents.specialist:fit_agent",
+    "load_features": "scripts._bench:load_features"
+   },
+   "iw_cov": {
+    "E": "eraser_1b:__module__",
+    "EC": "ec_score:__module__"
+   },
+   "map_check": {
+    "E": "eraser_1b:__module__"
+   },
+   "nguon_1b": {
+    "DIRECTION": "agents.reporter:DIRECTION",
+    "SpecialistReport": "agents.schemas:SpecialistReport",
+    "evidence_pack": "agents.reporter:evidence_pack",
+    "fmt_value": "agents.reporter:fmt_value",
+    "load_features": "scripts._bench:load_features",
+    "meaning_of": "agents.reporter:meaning_of"
+   },
+   "scripts._bench": {
+    "AGENTS": "agents.specialist:AGENTS",
+    "QC_COLS": "agents.specialist:QC_COLS",
+    "feature_columns": "agents.specialist:feature_columns"
+   }
+  },
+  "environment": {
+   "MASADHD_FULL_COVERAGE": "1",
+   "MASADHD_PUPIL_SEQ": ""
+  },
+  "external_distributions": {
+   "PyWavelets": {
+    "metadata_sha1": "e457de838a8b4f5eeb4714cb02cac091f54ea5f6",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.10.0"
+   },
+   "PyYAML": {
+    "metadata_sha1": "3be76483e6df5a4f8f8be5eaedfb8d7f40678c48",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "6.0.3"
+   },
+   "annotated-types": {
+    "metadata_sha1": "9f4a4af24c230c3e14e1ab4b0a91a0f42026b5a4",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.8.0"
+   },
+   "anyio": {
+    "metadata_sha1": "319a5a146117d09da093d58a784f19f212a8251e",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "4.15.1"
+   },
+   "brotli": {
+    "metadata_sha1": "e469e11791234af2e528edc84b81081b2ecf3b50",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.2.0"
+   },
+   "certifi": {
+    "metadata_sha1": "c9632acf9c1257edf392a9f598bcd38d38d1c9aa",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "2026.7.22"
+   },
+   "cffi": {
+    "metadata_sha1": "0c96c0b0c5b0dfb29dcf95cde96995f509f2c69a",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "2.1.1"
+   },
+   "charset-normalizer": {
+    "metadata_sha1": "515cd83d06a9587be81ede299682d6bbd85688e3",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "3.5.1"
+   },
+   "cloudpickle": {
+    "metadata_sha1": "2586837b45ab80e7a38cfb4ffee57ace80e167cb",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "3.1.2"
+   },
+   "cssselect2": {
+    "metadata_sha1": "ce22334da61f48e40b36434d040c9d8975eae851",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.10.1"
+   },
+   "distro": {
+    "metadata_sha1": "ce14620cf14e15a64d2ff574796543f99619e7f3",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.9.0"
+   },
+   "fonttools": {
+    "metadata_sha1": "f9169fa6f5d10d13802919efc3888a8a437ca5b9",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "4.65.0"
+   },
+   "formulaic": {
+    "metadata_sha1": "d8ffa205967203a30420d33bc9955382a79c4b00",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.2.2"
+   },
+   "h11": {
+    "metadata_sha1": "5d41eddffefef5f6e8ff383a2537e81a38a37807",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.16.0"
+   },
+   "h5py": {
+    "metadata_sha1": "4129652459e01530d2f336bf425b62a9e5aa2023",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "3.16.0"
+   },
+   "httpcore": {
+    "metadata_sha1": "2981d359ae33f31d339189a9680db85785339a56",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.0.9"
+   },
+   "httpcore2": {
+    "metadata_sha1": "2b5a8692cc9223bac66f54cc2f9ecdacfcd4a66a",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "2.13.0"
+   },
+   "httpx": {
+    "metadata_sha1": "537da7e4f29438278e124e10e02d1a500fe33bcc",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.28.1"
+   },
+   "httpx2": {
+    "metadata_sha1": "9a9cd78a658d8cd35b03880979cff98d7d902d63",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "2.13.0"
+   },
+   "idna": {
+    "metadata_sha1": "1549054272328931b545a0f9c4582eee3e28b1f8",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "3.19"
+   },
+   "interface_meta": {
+    "metadata_sha1": "f6edecafc65d994ef0c02d40138394c5875d2d42",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "2.0.1"
+   },
+   "jiter": {
+    "metadata_sha1": "6fefe60875a0278be8f25a7a7dc7217462bff37a",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.17.0"
+   },
+   "joblib": {
+    "metadata_sha1": "0245bb4744097b9f3602e30a25295b0f17326ea5",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.6.0"
+   },
+   "jsonpatch": {
+    "metadata_sha1": "131ae6bbcffa5e8851b1005b1bfb7ef3d4b75453",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.33"
+   },
+   "jsonpointer": {
+    "metadata_sha1": "c42c15e28365a40174604c0a50a7af1268f1e067",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "3.1.1"
+   },
+   "langchain-core": {
+    "metadata_sha1": "b66faee565b52e533fa8011f185d8f8cced59764",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.6.3"
+   },
+   "langchain-protocol": {
+    "metadata_sha1": "1e16bfefdd92cf8355a3d7718cbb86f537c756a6",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.0.19"
+   },
+   "langgraph": {
+    "metadata_sha1": "bb679944b2666f716e15a00bc72fea2d01128359",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.2.11"
+   },
+   "langgraph-checkpoint": {
+    "metadata_sha1": "d1de3e3399fee86772340415da720aadb4113d44",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "4.2.0"
+   },
+   "langgraph-prebuilt": {
+    "metadata_sha1": "6f0223b4450a61833979e85fd4dd97f10b15bd4c",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.1.0"
+   },
+   "langgraph-sdk": {
+    "metadata_sha1": "2297a0b4adaa5e5da93bb49934c720b65e557167",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.4.4"
+   },
+   "langsmith": {
+    "metadata_sha1": "9b59c253c8cbd309306b5a8c0c31c2e047d5e062",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.12.4"
+   },
+   "lightgbm": {
+    "metadata_sha1": "6c74a4e4cdec2e2666462d69c150cf5d281a4976",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "4.7.0"
+   },
+   "llvmlite": {
+    "metadata_sha1": "ea8d09244919eaf11b6afba036793a74be05c72a",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.49.0"
+   },
+   "narwhals": {
+    "metadata_sha1": "29b677b1ad53b408155772a2a45f997001307ddb",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "2.26.0"
+   },
+   "numba": {
+    "metadata_sha1": "2b458b5d0bf47977c13ca009f599f5ff63b54252",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.67.0"
+   },
+   "numpy": {
+    "metadata_sha1": "0adec79dfce7363cc418c798fb99f3fad1ed7000",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "2.5.3"
+   },
+   "nvidia-nccl-cu13": {
+    "metadata_sha1": "21140edc2fd4e317facb062b0769c07f59820e75",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "2.31.2"
+   },
+   "openai": {
+    "metadata_sha1": "9366393eb2a24c2a5eb01908603b70f7e5ebe2db",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "3.13.0"
+   },
+   "orjson": {
+    "metadata_sha1": "a510566492d967516c4b0e5e9fc1a6d12ba6af31",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "3.12.0"
+   },
+   "ormsgpack": {
+    "metadata_sha1": "00719ea528ade2b1952152974593f38cf8b5a447",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.12.2"
+   },
+   "packaging": {
+    "metadata_sha1": "bfab4082ca00cad0a8dee224dc23ea675d4abbb6",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "26.3"
+   },
+   "pandas": {
+    "metadata_sha1": "979498a4b4375bbd840410cda3d8bd9d2e5b7f7f",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "3.0.5"
+   },
+   "patsy": {
+    "metadata_sha1": "70d593469df15c3a56b0792e545c6fa32204abe5",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.0.3"
+   },
+   "pillow": {
+    "metadata_sha1": "d570eb48531bd76488b5c82acd97891d285c20b2",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "12.3.0"
+   },
+   "pip": {
+    "metadata_sha1": "09b606885861bc42ef728f0ee459c2e3cf58cd33",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "25.1.1"
+   },
+   "pycparser": {
+    "metadata_sha1": "ec46323dcd4dd2f7742b74b09cc0b030e330e46f",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "3.0"
+   },
+   "pydantic": {
+    "metadata_sha1": "dc2c421cf15ed61e959956917810c4b9531b35b1",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "2.13.5"
+   },
+   "pydantic_core": {
+    "metadata_sha1": "fc71c7f1ff4743326c3fbb3144071fef667afae5",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "2.46.5"
+   },
+   "pydyf": {
+    "metadata_sha1": "022ad55213aaf49016c2dc782e224d220e6cb787",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.12.1"
+   },
+   "pyphen": {
+    "metadata_sha1": "7e2cbd48b7c86c0d14fb77aa00e216e67cef0355",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.18.1"
+   },
+   "python-dateutil": {
+    "metadata_sha1": "7a3c35abd86cd96034d5afb0d4b241dc9e13e6f8",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "2.9.0.post0"
+   },
+   "python-dotenv": {
+    "metadata_sha1": "8e51bc600791eb312cf731f56b38a8850ec34e85",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.2.3"
+   },
+   "requests": {
+    "metadata_sha1": "abbc8d33a3bfeb767d3208566b9a0e217062f8aa",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "2.34.2"
+   },
+   "requests-toolbelt": {
+    "metadata_sha1": "171fbbc84e8b7216e237b702f3fda539ffb1e487",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.0.0"
+   },
+   "scikit-learn": {
+    "metadata_sha1": "a26f7d951a7fb1e20684d87d323fe46a28648de0",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.9.1"
+   },
+   "scipy": {
+    "metadata_sha1": "d971a33e1143f470e77200a1f3c944ff61d15748",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.18.1"
+   },
+   "shap": {
+    "metadata_sha1": "d0266509c1f0fa1b99b0e3cb2df39b1613acf0f4",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.52.0"
+   },
+   "six": {
+    "metadata_sha1": "483a26554261f6c839703c0e1183f3ef33ff97f1",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.17.0"
+   },
+   "slicer": {
+    "metadata_sha1": "b660ef1d0464689d62565df5c1e985b620e26796",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.0.8"
+   },
+   "sniffio": {
+    "metadata_sha1": "c0145418435e6beb4613e0dbc246a719e4687662",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.3.1"
+   },
+   "statsmodels": {
+    "metadata_sha1": "b05dbcdef1d2e093aefa204ef4fffe4ed36e677a",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.15.0"
+   },
+   "stumpy": {
+    "metadata_sha1": "ef11a291a3b28032cff8c4e888f2062f3629ea07",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.14.1"
+   },
+   "tenacity": {
+    "metadata_sha1": "1f9898c58d26d3b8efca9f628a4455bbd2a2cc6b",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "9.1.4"
+   },
+   "threadpoolctl": {
+    "metadata_sha1": "3f2e15aac693e8731bbf01c6548f24e3f19d7275",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "3.6.0"
+   },
+   "tinycss2": {
+    "metadata_sha1": "d2dbe794c8b5d68655ad91348f60d2bf7124fb79",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "1.5.1"
+   },
+   "tinyhtml5": {
+    "metadata_sha1": "e091cb5a1eea8298873946c07c65375e2a6f2bd0",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "2.1.0"
+   },
+   "tqdm": {
+    "metadata_sha1": "ffb89f671e373e6492871d55be07ae226362bfa6",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "4.70.1"
+   },
+   "truststore": {
+    "metadata_sha1": "b7fe404bc73ddf8360b54f60ec3d22fcba92ab39",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.10.4"
+   },
+   "tsfresh": {
+    "metadata_sha1": "7f44801718ce047a73c5c52fe0f5722ec2fda9aa",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.21.2"
+   },
+   "typing-inspection": {
+    "metadata_sha1": "bb0b7d117c0f03650a4cdd1035e7c8a74a959994",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.4.4"
+   },
+   "typing_extensions": {
+    "metadata_sha1": "510f2798ee23c416b9c396ef607b3da53555e29a",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "4.16.0"
+   },
+   "urllib3": {
+    "metadata_sha1": "d20520d0598c114ced8d55ed14209a2a3bbee22c",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "2.7.0"
+   },
+   "uuid_utils": {
+    "metadata_sha1": "e89a4186d5059a712089b84e917f8e4ae293498a",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.17.1"
+   },
+   "weasyprint": {
+    "metadata_sha1": "2d6a402dcdb8795bc0dc706ac1384319417494e8",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "70.0"
+   },
+   "webencodings": {
+    "metadata_sha1": "42cdf39d0615261cab42756e8f0197669488de0d",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.6.1"
+   },
+   "websockets": {
+    "metadata_sha1": "c0b095407c1845ff1dea91ec9632ea123c40081f",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "16.1.1"
+   },
+   "wrapt": {
+    "metadata_sha1": "fb176fa1844725a692f24c6be9e17dfaf86b1b72",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "2.5.0"
+   },
+   "xgboost": {
+    "metadata_sha1": "3cefde2b6cf65bb9005254d42fbf054c1bd94ac4",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "3.4.1"
+   },
+   "xxhash": {
+    "metadata_sha1": "7ba51c36f42f97026f70b0c61bc66bc3bc568b73",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "4.0.1"
+   },
+   "zopfli": {
+    "metadata_sha1": "8979bea7b118dff2a7ccebfa70fa758947293243",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.4.3"
+   },
+   "zstandard": {
+    "metadata_sha1": "484dc99729e86de90d5f1d973e5a55d2feee32be",
+    "origin": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/lib/python3.14/site-packages",
+    "version": "0.25.0"
+   }
+  },
+  "inventory_note": "Historical mixed closure by static import audit, all installed distribution metadata pinned before any operation; no dataset read.",
+  "local_files": {
+   "agents": {
+    "path": "pipelines/pipeline1b_choi_only/agents/__init__.py",
+    "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+   },
+   "agents.mechanism": {
+    "path": "pipelines/pipeline1b_choi_only/agents/mechanism.py",
+    "sha1": "0c28db2b2f2edad89c1e27dd40c76bf2147d3782"
+   },
+   "agents.reporter": {
+    "path": "pipelines/pipeline1c/agents/reporter.py",
+    "sha1": "c67e7e1f67a04bfd704aa9e4bba372382f12d95f"
+   },
+   "agents.schemas": {
+    "path": "pipelines/pipeline1b_choi_only/agents/schemas.py",
+    "sha1": "9840ab94d8da68bdf13fa5c8bfbec06d824a725b"
+   },
+   "agents.specialist": {
+    "path": "pipelines/pipeline1b_choi_only/agents/specialist.py",
+    "sha1": "be42c512231e87bf9937203d41d8c45949fa13eb"
+   },
+   "cham_1b": {
+    "path": "pipelines/xai/fas1b/cham_1b.py",
+    "sha1": "f9e9cd7d36b9a8133815d529405256d85f49c9a3"
+   },
+   "doc_1b": {
+    "path": "pipelines/xai/fas1b/doc_1b.py",
+    "sha1": "0326be895879f6a6925f3f044c97e49bcd40bdef"
+   },
+   "ec_score": {
+    "path": "pipelines/xai/fas1b/gate3_ec/ec_score.py",
+    "sha1": "8a06f55080b1b0e539d0b118cd5bc90963a6fa67"
+   },
+   "eraser_1b": {
+    "path": "pipelines/xai/fas1b/eraser_1b.py",
+    "sha1": "30fff6a01bf13091b1260e7dc796e957f0f5f952"
+   },
+   "iw_cov": {
+    "path": "pipelines/xai/fas1b/gate3_iw/iw_cov.py",
+    "sha1": "39ae3f0e8e38807d236b3d0f96a79314b05dad25"
+   },
+   "map_check": {
+    "path": "pipelines/xai/fas1b/gate3_iw/map_check.py",
+    "sha1": "582ff0e810de1f88870e2d1f1778b2613e7fb306"
+   },
+   "nguon_1b": {
+    "path": "pipelines/xai/fas1b/nguon_1b.py",
+    "sha1": "a902804cde2e3a8b3ef160655352fb7645e741bb"
+   },
+   "scripts": {
+    "path": "pipelines/pipeline1b_choi_only/scripts/__init__.py",
+    "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+   },
+   "scripts._bench": {
+    "path": "pipelines/pipeline1b_choi_only/scripts/_bench.py",
+    "sha1": "026f272860212fa205a2c2e85dd48db4b53c0194"
+   }
+  },
+  "python": {
+   "executable": "/home/hvu6582/khoa_luan_tot_nghiep/macadhd/.venv/bin/python",
+   "version": "3.14.4"
+  },
+  "schema_version": "r6-g2fix-dependency-v1"
+ },
+ "effective_spec": {
+  "addenda": [
+   {
+    "F3_multicode": {
+     "decision": "câu LLM dẫn >1 mã: chặn chỉ khi f3_block = True theo MỌI mã được dẫn (thận trọng về FP, giảm công suất chặn); câu một mã như r6_f3",
+     "reason": "spec/r6_f3 chỉ định nghĩa cho một mã; chọn hướng ít FP vì mỗi unit có cùng direction và expected_polarity nhưng khác đặc trưng",
+     "risk": "FN ở câu nhiều mã; đo trong bộ câu đảo chiều diễn đạt tự do của dev2 (có câu nhiều mã) và báo tách một mã / nhiều mã (mô tả)"
+    },
+    "F3_strip": {
+     "decision": "F3 dùng ĐÚNG hàm r6_f3.strip: chỉ bỏ cụm RANK và nội dung trong ngoặc; KHÔNG bỏ cụm mức rủi ro",
+     "reason": "mọi số tiêu chí F3 của khai trước draft5 (oracle 0/494, 491/491, 10/12, FP 0/221) đo bằng r6_f3; đổi sẽ làm số đã khoá không còn là số của luật vận hành",
+     "risk": "câu LLM chứa 'higher/lower risk' có thể bị chặn nhầm; P4 đếm số F3 block có cụm đó và báo (mô tả)",
+     "supersedes": [
+      "semantics.direction_check_F3.strip_before_matching (mục 'cụm mức rủi ro')",
+      "decisions_draft5.G-F (quy tắc new của M3-D)"
+     ]
+    },
+    "addendum": 1,
+    "run_record_enums": {
+     "decision_add": [
+      "loop_detected",
+      "code_error"
+     ],
+     "note": "bổ sung cho đủ hành vi đã mô tả (dừng khi trùng băm/lỗi mã/sửa hợp đồng); không đổi phương pháp",
+     "stage_add": [
+      "contract_repair_k"
+     ]
+    },
+    "to": "reporter_spec_v6_draft5.json (67fb02e4, khoá)",
+    "written_after": "dev1 chuyển Reporter v6 sang draft5 và hỏi 3 điểm; trước mọi lượt API; không đổi phương pháp/metric/ngưỡng (kỹ thuật)",
+    "written_at": "2026-12-01 17:14:35 (date)"
+   },
+   {
+    "F3_status": "F3 giữ NGUYÊN như khoá (r6_f3.f3_block); kết quả bộ câu niêm phong là phép đo mô tả của F3 vận hành, xem R6_P3_F3_addendum2_researcher",
+    "addendum": 2,
+    "null_vs_absent": {
+     "decision": "stage KHÔNG gọi LLM (post, fallback, final, strip...) vẫn có đủ khoá cached, tokens_prompt, tokens_completion, latency_s, finish_reason, prompt_sha1, prompt_blob, response_sha1, response_blob, cache_key, max_tokens với giá trị null (khoá hiện diện, giá trị null)",
+     "reason": "schema ổn định cho replay và harness; vắng khoá gây phân nhánh đọc",
+     "technical": true
+    },
+    "p4_additional_measures": [
+     "số unit bị F3 chặn, theo một mã / nhiều mã",
+     "tỉ lệ unit F3-chặn được retry sửa; tỉ lệ rơi về câu khuôn mẫu do F3 (tách khỏi lỗi khác)",
+     "số F3 block chứa cụm risk-phrase (addendum1)",
+     "tỉ lệ câu LLM dùng cụm khoá của FINDING chiều mình (mô tả: LLM có chép từ FINDING không)"
+    ],
+    "to": "reporter_spec_v6_draft5.json (67fb02e4, khoá) + addendum1 (6a4f776e)",
+    "written_after": "kết quả bộ câu F3 niêm phong của dev2 (a8b315ca, 775e81c6); KHÔNG đổi luật F3, không đổi metric/ngưỡng",
+    "written_at": "2026-12-01 17:18:13 (date)"
+   },
+   {
+    "addendum": 3,
+    "evaluator_pin": {
+     "applies_to_modules": [
+      "nguon_1b (Gate 1; import evidence_pack, DIRECTION, fmt_value, meaning_of)",
+      "eraser_1b (Gate 2; import nguon_1b và agents.specialist)",
+      "gate3_ec/ec_score.py, gate3_iw/iw_cov.py, gate3_iw/map_check.py (Gate 3; import doc_1b, eraser_1b, nguon_1b)"
+     ],
+     "mismatch_report": "kê khai là phụ thuộc evaluator↔reporter (khai trước §7, A-4): với mỗi arm báo tỉ lệ fact link ở trạng thái UK và bảng khác biệt giữa gói C ghim (c67e7e1f) và gói v5.1 mà Reporter v6 nhận (chữ LINK, mục lọc theo model_input_columns, choiphase_) để thấy trôi",
+     "rule": "MỌI lượt Gate 1/2/3 cho MỌI arm (B0,B1,B2,S1a,S1,S2,S3, R0a/R0b) dùng gói C và hàm evidence_pack/fmt_value/meaning_of/DIRECTION từ bản ĐÓNG BĂNG của reporter có sha c67e7e1f (harness dev2 gate1_harness.py, bytecheck 2298/2298); evaluator KHÔNG được import mã reporter đang sửa được (pipelines/pipeline1b_choi_only/agents/reporter.py, macadhd/agents/reporter.py, reporter_v6/*)",
+     "specialist": "agents.specialist (pipeline1b_choi_only, be42c512, 11/11) cũng được ghim theo sha trong manifest; Specialist là bất biến của R6",
+     "tests": [
+      "gói C ghim tái hiện Gate 1 25b56f1a = 0,9291 (đã tái hiện 2298/2298 theo dev2)",
+      "gate2/gate3 bytecheck trên 25b56f1a (dev2)"
+     ]
+    },
+    "technical": true,
+    "to": "reporter_spec_v6_draft5.json (khoá) + addendum1 (6a4f776e) + addendum2",
+    "written_after": "phát hiện của dev2 (R6-P6): nguon_1b import agents.reporter từ pipelines/pipeline1b_choi_only (tệp đổi 30/11 ~03:20) làm doc_1b.link_class không nhận chữ LINK → link fact thành UK; cham_1b nguyên bản trên 25b56f1a 0,9291 → 0,8894 (74 link S→UK). Không đổi metric/ngưỡng; sửa điều kiện chạy evaluator (kỹ thuật)",
+    "written_at": "2026-12-01 17:23:21 (date)"
+   },
+   {
+    "AC3_note": "M-D(iv) trong khai trước đo 'trong cùng run'; nay đo theo ca (đồng nhất với phạm vi LoopDetected); báo thêm số khoá trùng giữa ca (mô tả)",
+    "addendum": 4,
+    "loop_detected_decision": {
+     "meaning": "retry dừng khi khoá cache của lời nhắc sửa trùng khoá đã dùng trong cùng phạm vi (retry.cache của spec gốc)",
+     "status": "ĐÃ có từ addendum1 (run_record_enums.decision_add = loop_detected, code_error); runrec.DECISIONS thêm loop_detected là đúng spec"
+    },
+    "loop_scope": {
+     "baseline_K3": "KHÔNG ảnh hưởng: LoopDetected chỉ áp cho v6; B0/B1/B2 giữ ngữ nghĩa cache gốc của llm.py (hit = phát lại) trong từng (arm, lần lặp)",
+     "decision": "phạm vi khoá trùng cho LoopDetected = MỘT CA (reset_scope ở đầu mỗi ca), thay cho 'cùng run' của retry.cache",
+     "kept": "mọi vòng lặp TRONG ca vẫn bị phát hiện: prompt sửa chứa lời cũ của unit, hàng bằng chứng và danh sách lỗi (addendum/spec retry.request), nên cùng khoá trong một ca nghĩa là cùng nội dung → vòng lặp thật; điểm bất động c4 (121/285, 127/287 vòng) đều nằm TRONG ca",
+     "lost": "khoá trùng GIỮA ca không còn bị chặn; đó không phải vòng lặp; nếu lời gọi giữa hai ca trùng khoá thì cache của llm.py trả lại phản hồi đã có (cached=true trong run record, tính vào token/latency như lời gọi cache) và ghi nhận ở M-F",
+     "reason": "lời nhắc sửa chung chung có thể trùng giữa hai ca khác nhau mà không phải vòng lặp; vòng lặp thật (điểm bất động) là cùng một ca gửi lại đúng prompt",
+     "report": "tần suất loop_detected theo ca báo ở M-D(iv) (số lời gọi prompt trùng băm trong cùng ca, kỳ vọng 0 ở v6)",
+     "supersedes": "retry.cache.'lời gọi có khoá trùng trong CÙNG run là lỗi LoopDetected'",
+     "tests": [
+      "unit test: trong một ca, hai lần gửi cùng prompt sửa → LoopDetected; giữa hai ca có prompt trùng → KHÔNG LoopDetected",
+      "reset_scope được gọi đầu mỗi ca; run record ghi loop_detected kèm case_id"
+     ]
+    },
+    "technical": true,
+    "to": "reporter_spec_v6_draft5.json (khoá) + addendum1..3",
+    "written_after": "harness P4 của dev2 chạy đầu-cuối với client giả (p4_run.py 5fb13a8d); trước mọi lượt API; kỹ thuật, không đổi metric/ngưỡng/phương pháp",
+    "written_at": "2026-12-01 18:02:55 (date)"
+   },
+   {
+    "addendum": 5,
+    "code_error_delivery": {
+     "decision": "code_error = DỪNG CA, KHÔNG giao báo cáo (report=None); KHÔNG tự động dùng template thay thế",
+     "metrics": {
+      "E1": "báo HAI cách: (a) theo ITT: ca không giao tính LLM-share = 0; (b) theo protocol: chỉ ca giao được; kèm n_code_error; hai cách phải cùng chiều mới được diễn giải",
+      "E2_E3": "E2/E2b chỉ trên ca giao được (báo n); E3 replay áp cho cả ca code_error (record vẫn ghi)",
+      "M-A": "thêm cột n_code_error cạnh llm / llm+template_claims / template_full",
+      "M-F": "token/latency của ca code_error vẫn tính",
+      "definition": "một ca có status=code_error là 'KHÔNG GIAO' (n_code_error); báo riêng, KHÔNG gộp vào fallback/template"
+     },
+     "not_code_error": "các trường hợp bình thường vẫn LUÔN giao báo cáo qua cùng validator: JSON hợp đồng hỏng sau 1 vòng sửa, LLM không khả dụng → template_full; claim hết ngân sách retry hoặc LoopDetected TRONG retry → câu khuôn mẫu cấp claim (llm+template_claims)",
+     "reason": "(i) code_error nghĩa là báo cáo dựng ra không nhất quán với kế hoạch của mã (L3) hoặc harness vi phạm phạm vi khoá: giao văn bản chưa được xác minh là sai (routing.owner_code_violation của spec); (ii) LoopDetected ở lời gọi đầu/sửa hợp đồng KHÔNG thể xảy ra khi phạm vi khoá = một ca và reset_scope được gọi đầu mỗi ca (addendum4) nên là lỗi vận hành của harness, không phải hành vi bình thường cần che bằng fallback",
+     "validity_rule": "bất kỳ code_error nào ở lượt DEV (P4/P5) = lỗi mã hoặc harness phải sửa qua addendum trước khi đóng băng; AC1 chỉ được tuyên bố khi n_code_error = 0 trên dev; ở lượt held-out (MỘT lần) code_error được báo nguyên trạng, không chạy lại ca đó"
+    },
+    "force_repeat_retry_guard": {
+     "decision": "hook force_repeat_retry là CHỈ cho test; lượt thật không được bật",
+     "mark_check": "MARK đọc pipeline.py và mọi runner để xác nhận chốt; không chạy hook trong lượt thật",
+     "requirements": [
+      "CaseRunner từ chối (raise) nếu Config.force_repeat_retry=True mà llm không là LLM giả được khai (thuộc tính is_fake hoặc tương đương)",
+      "run_header ghi force_repeat_retry; MARK/harness kiểm giá trị false ở mọi header của lượt thật",
+      "p4_run.py đã từ chối ở lượt thật (dòng 94–99); runner P5 (B0/B1/B2/S*) phải có cùng chốt hoặc dùng cùng CaseRunner guard"
+     ]
+    },
+    "technical": true,
+    "to": "reporter_spec_v6_draft5.json (khoá) + addendum1..4",
+    "written_after": "câu hỏi MARK về pipeline.py 3dda2549: LoopDetected ở raw/contract_repair → status=code_error, report=None; kỹ thuật + khai cách đếm, không đổi phương pháp/ngưỡng",
+    "written_at": "2026-12-01 18:17:50 (date)"
+   }
+  ],
+  "base": {
+   "allowed_numbers": {
+    "basis": "sửa FP 'neo thang 0' đã đo ở M2/M3 (10 chuỗi)",
+    "global": [
+     "TASK_NUMBERS {1,2,3,4,6,16,160,30,1000}",
+     "độ tin cậy Board (num(conf,2))"
+    ],
+    "note": "ĐỊNH NGHĨA DUY NHẤT của luật số nằm ở semantics.number_rule_N; mục này chỉ liệt kê nguồn dữ liệu",
+    "per_claim": "{value_child, value_typical, rank numbers, n_trials} của mã được dẫn + chữ số của scale_note của đặc trưng đó",
+    "shared_by": [
+     "prompt (liệt kê neo thang)",
+     "validator",
+     "renderer"
+    ]
+   },
+   "analysis_labels": {
+    "V": "false positive của validator: nhãn phân tích OFFLINE (không nhận biết được lúc chạy); không phải lớp định tuyến",
+    "basis": "design"
+   },
+   "authority": "Nguồn sự thật DUY NHẤT. Prompt, hợp đồng đầu ra, validator, hậu xử lý, retry, fallback và run record PHẢI được sinh/đọc từ tệp này; không chép tay quy tắc sang mã.",
+   "claim": {
+    "direction_vs_points_to": "direction = hướng của đặc trưng so với Ctrl (từ comparison); points_to = phía rủi ro mà đặc trưng ủng hộ; hai thứ ĐỘC LẬP (224/794 mục ở 50 gói thật có points_to và direction ngược nhau)",
+    "fields": {
+     "added": "bool (mục chưa được Board cân)",
+     "direction": "higher|lower|none; suy từ gói: (1) từ đầu của EvidenceRef.comparison ('higher than ...' / 'lower than ...') (2) nếu không có thì none. EvidenceRef không có trường direction (schemas.py:170-191)",
+     "expected_polarity": "up|down|ambiguous|none: cực từ vựng của chính câu FINDING của mục (áp UP/DOWN lên FINDING): đúng một cực -> up/down; cả hai -> ambiguous; không có -> none. Mã tính tất định. FINDING đã mô tả đúng nghĩa (vd gaze_levy_alpha: giá trị cao = 'steadier')",
+     "feature": "tên đặc trưng (chỉ trong run record, không cho bác sĩ)",
+     "group": "Behavioral|Oculomotor|Pupillometry",
+     "id": "mã E# trong gói",
+     "points_to": "higher_risk|lower_risk|unclear",
+     "rank": "'x of y control children' hoặc None",
+     "reliability": "normal|flagged:<lý do>",
+     "scale_note": "neo thang nếu có (SCALE)",
+     "strength": "rõ|vừa|nhẹ",
+     "unit": "pct|cv|ms|idx|au|px|score|rate|rank",
+     "unit_of_text": "claim unit = 1-3 mã CÙNG unit_key; do đó mỗi unit có đúng một direction và một expected_polarity",
+     "value_child": "số của trẻ đã định dạng (fmt_value)",
+     "value_typical": "số trung vị/điển hình của Ctrl"
+    },
+    "inversion_kinds": {
+     "finding_vs_value": "cực của FINDING ngược direction (giá trị cao nhưng FINDING nói 'steadier'): 42/794 mục, tất cả gaze_levy_alpha_pdf* (23 + 14 + 5), 23/50 ca; khác với risk_vs_value",
+     "other_families": "đã rà 794 mục: không có họ đặc trưng nào khác có FINDING ngược direction; 151 mục FINDING mơ hồ, 60 mục không có cực",
+     "risk_vs_value": "points_to ngược direction: 224/794 mục"
+    },
+    "source": "dựng TẤT ĐỊNH từ gói; LLM không tạo, không sửa claim",
+    "unit_key": [
+     "section",
+     "group",
+     "points_to",
+     "direction",
+     "expected_polarity"
+    ]
+   },
+   "decisions_draft5": {
+    "F3_policy": "policy F3 = hàm f3_block của r6_f3.py (draft5); policy 'comparison' (draft3) và 'finding' draft4 bị loại; dev1 cài tương đương và test so với r6_f3.py",
+    "G-F": "dải lọc RISK của F3 = quy tắc `new` của M3-D (m3_policy direction_errors rule=new) cộng strip RANK và ngoặc",
+    "G-H": "ClinicalReport.source hai mức: 'template' iff template_full, ngược lại 'llm'; final_source ba mức (llm|llm+template_claims|template_full) ở trường phụ cộng thêm và run_record.final.source; harness (dev2) kiểm Gate 1-3 đọc được báo cáo có trường phụ; per-claim source là nguồn của E1/E2",
+    "G-I": "slot child/typical/rank của mục không có giá trị = '-' trong hàng gói; dùng ô đó = lỗi F2 (LLM phải bỏ ô); L3 nói rõ",
+    "G-J": "(i) câu do mã/template dựng KHÔNG bị chặn ở dạng retry nhưng vẫn CHẠY F1, F2, F3, F4 như KIỂM HỒI QUY MÃ: vi phạm = code_error (owner=code); Fa2 chạy trên mọi câu mã TRỪ câu mô tả mạng đồng tử (nơi duy nhất được nói về cơ chế); cảnh báo (không chặn): 'model' trần, F3 mơ hồ",
+    "G-K": "intervention_suggestions không qua F3 (không có sự kiện hướng); F1, F2/G3, F4, Fa2, Fa4 áp; fallback intervention = bỏ mục (v5.1 template để rỗng); số intervention báo ở mô tả",
+    "G-L": "mỗi câu cờ độ tin cậy kết thúc bằng [E#] của mục",
+    "G-M": "mã có trong gói nhưng ngoài unit trong câu LLM: bước hậu xử lý tất định `strip_foreign_code` (ghi vào run record, đếm như cảnh báo L2); mã ngoài gói = F1 chặn",
+    "S1a_L3": "arm S1a dùng resources.arm_overrides.S1a.L3 thay cho L3 (LLM tự chép số)"
+   },
+   "evaluator_notes": {
+    "E2_direction": "chỉ tính fact `direction` mà Gate 1 xét BẰNG TỪ SO SÁNH của câu (cụm RANK không nằm trong cửa sổ doc_1b._direction, doc_1b.py:282-291); fact xét theo RANK báo riêng và gắn nguồn code ở v6; Gate 1 gán UK cho steady/even/better (AMBIG) nên các từ đó ngoài E2; áp như nhau cho cả hai arm; harness ghi nhánh xét (word|rank|unknown) cho từng fact; không sửa doc_1b đóng băng (nếu phải sửa: ghi mục thay đổi mã evaluator G-3 + test trùng byte)"
+   },
+   "fallback": {
+    "report_level": "báo n_template_claims/n_claims; không có ngưỡng PASS/FAIL",
+    "source_values": [
+     "llm",
+     "llm+template_claims",
+     "template_full"
+    ],
+    "template": "dựng từ gói, qua cùng validator (không còn 40/40 vi phạm MODEL_TALK)"
+   },
+   "invariants": [
+    "gói bằng chứng đầu vào = đầu ra evidence_pack của v5.1 (4e1a97cf), không đổi",
+    "Specialist/Board/dataset/nhãn không đổi",
+    "không LLM-as-judge",
+    "stdlib + dataclass + json, không gói mới",
+    "báo cáo cuối v6 GIỮ schema ClinicalReport hiện tại (observations/against/other_observations/...) để Gate 1-3 đọc được (G-3)"
+   ],
+   "open_design_values": {
+    "note": "mọi giá trị dưới đây là định nghĩa thiết kế, không có căn cứ paper; đổi chỉ qua addendum",
+    "values": [
+     "max_codes_per_sentence=3",
+     "target_words=450",
+     "max_rounds_per_unit=2",
+     "thang S0-S3",
+     "REQUIRED set",
+     "câu cờ độ tin cậy cố định",
+     "board_text_policy",
+     "rule_priority",
+     "N rule (uncited chặt hơn v5.1)",
+     "mechanism patterns"
+    ]
+   },
+   "oracle_tests_AC1c": [
+    "đảo nghĩa: mục points_to=higher_risk có direction=lower → oracle tuân thủ L4 phải qua F3",
+    "unit không bao giờ trộn hai direction (kiểm trên 50 gói thật)",
+    "văn bản Board THẬT của các ca dev đưa vào prompt: oracle tuân thủ L9/L12 phải qua G3/Fa2",
+    "đảo nghĩa FINDING-vs-value: oracle viết đúng câu FINDING trên 42 mục gaze_levy_alpha* (28 mục ở dev, 14 held-out CHƯA chạy) phải qua F3 và E-CONF(c); luật cũ (so direction của giá trị) phải chặn đúng các mục đó (test tái hiện)",
+    "độ nhạy: câu đảo cực so với FINDING phải bị chặn ở mọi mục expected_polarity up/down (dev)",
+    "draft5: oracle chép FINDING chiều mình = 0 chặn trên 494 mục dev; phép thử đảo chiều bằng FINDING ngược chặn >= số mà luật cũ chặn, liệt kê mọi mục luật cũ chặn mà draft5 không (kỳ vọng rỗng); 12 phản ví dụ của reviewer: báo từng câu; FP trên câu LLM-viết đã được chấp nhận (dev, c4 v4/v5.1, 1 mã, ngoài mechanism)"
+   ],
+   "output_contract": {
+    "basis": "Tách lập kế hoạch nội dung (mã) khỏi hiện thực hoá câu chữ (LLM): Reiter & Dale 2000 (kiến trúc NLG cổ điển, trí nhớ, chưa tra lại); Moryossef, Goldberg, Dagan, NAACL 2019, arXiv 1904.03396 (đã tra 01/12). KẾ THỪA ý tưởng; việc áp cho báo cáo bằng chứng ADHD và các ô giữ chỗ là THÍCH ỨNG, chưa có paper đo",
+    "code_renders": [
+     "số (child/typical/rank) từ ô giữ chỗ; nếu thiếu ô, mã thêm '(child vs typical)' tất định",
+     "mã [E#] cuối câu",
+     "cờ độ tin cậy (câu cố định theo reliability)",
+     "câu mô tả mạng đồng tử (model_reliance) tất định",
+     "đặt mục, thứ tự, gom theo unit_key; trần 5 mục conflicting KHÔNG được thực hiện bằng gộp: trần là luật P thấp nhất, nhường và chỉ ghi cảnh báo (39/50 gói chạm)"
+    ],
+    "llm_returns": {
+     "claims": {
+      "<unit_id>": {
+       "direction": "higher|lower|none",
+       "text": "có ô giữ chỗ {E#.child} {E#.typical} {E#.rank}; gồm [E#] của các mã trong unit"
+      }
+     },
+     "integrated_rationale": "3-5 câu, chỉ mã, không số (trừ độ tin cậy)",
+     "intervention_suggestions": [
+      {
+       "focus_area": "",
+       "priority": "high|medium|low",
+       "reason": "kèm [E#]",
+       "suggested_action": ""
+      }
+     ],
+     "recommendation": "1 câu",
+     "uncertainty_note": "1-2 câu"
+    }
+   },
+   "post_processing": {
+    "order": [
+     "normalize_keys",
+     "parse_contract",
+     "render_numbers",
+     "plan_insert_missing_required_claims",
+     "grouping/merge",
+     "tidy (lặp, từ lặp)"
+    ],
+    "rules": [
+     "MỌI bước tất định, ghi vào run record (tên bước, claim bị đổi, trước/sau sha)",
+     "KHÔNG xoá nội dung đúng (bỏ P05 của v5.1); gộp thay vì xoá",
+     "bước chạy TRƯỚC khi kiểm validator để LLM không bị bắt sửa thứ mã làm được"
+    ]
+   },
+   "prompt": {
+    "board_text_policy": {
+     "basis": "design",
+     "exclude": [
+      "converging_evidence",
+      "conflicting_evidence"
+     ],
+     "include": [
+      "integrated_rationale",
+      "intervention_suggestions",
+      "uncertainty_note",
+      "recommendation"
+     ],
+     "reason": "đặt mục do mã quyết định theo points_to; không bảo LLM 'diễn đạt lại từng mục Board theo thứ tự' (mâu thuẫn NN1 với V11/V12). Phần giới hạn Board nêu qua câu cờ độ tin cậy do mã dựng và uncertainty_note",
+     "risk": "mất nội dung 'limitations' của Board trong hai danh sách bị loại; đo bằng ablation S1a vs B1 (không có paper)"
+    },
+    "covers_note": {
+     "Cv1": "mã tự chèn",
+     "Fa1": "invariant do mã, LLM không thể vi phạm",
+     "Fa3": "invariant do mã",
+     "P1": "đo, không phải mệnh lệnh",
+     "P2": "tidy tất định",
+     "P4": "mã gom"
+    },
+    "example_json": "ví dụ tối thiểu với mã giả, sinh từ cùng hàm render; ví dụ KHÔNG được chứa số thật của ca nào",
+    "fixed_conclusion_line": "FIXED CONCLUSION (copy, do not argue): {LEVEL}; system confidence {conf}; agreement {agreement}.",
+    "lines": [
+     {
+      "covers": [
+       "F3",
+       "Fa2"
+      ],
+      "id": "L1",
+      "text": "Write ONE text for each CLAIM UNIT listed below, 1-2 short sentences, describing what the child did in the words of the FINDING column. Do not add details the FINDING does not state."
+     },
+     {
+      "covers": [
+       "F1"
+      ],
+      "id": "L2",
+      "text": "Cite the unit's codes inside its text, like [E3][E5]. Use only codes of that unit."
+     },
+     {
+      "covers": [
+       "F2"
+      ],
+      "id": "L3",
+      "text": "Write numbers only through slots such as {E3.child} {E3.typical} {E3.rank}; never type any other number. A slot marked '-' in the pack row does not exist; do not use it."
+     },
+     {
+      "covers": [
+       "F3"
+      ],
+      "id": "L4",
+      "text": "The direction field is about the MEASURED VALUE against control children: copy the unit's column 'vs control children' (higher, lower or none). The sentence itself must be worded as the FINDING column words it, even when the FINDING sounds opposite to the value (for example a higher value can mean steadier eyes)."
+     },
+     {
+      "covers": [
+       "Fa2",
+       "P3"
+      ],
+      "id": "L5",
+      "text": "Do not describe how the scoring system works and do not mention models, model scores, or statistics; the system adds those sentences. (The confidence figure may be stated as written in the conclusion line.)"
+     },
+     {
+      "covers": [
+       "F4",
+       "P3"
+      ],
+      "id": "L6",
+      "text": "English only. No variable names, no z-scores, percentiles, AUC, SHAP, DFA, MSD, alpha, gamma, 'feature'."
+     },
+     {
+      "covers": [
+       "F2",
+       "F1",
+       "G2",
+       "G3"
+      ],
+      "id": "L7",
+      "text": "integrated_rationale: 3-5 sentences saying WHY the conclusion was reached, citing codes, no numbers except the confidence."
+     },
+     {
+      "covers": [
+       "F2",
+       "G3"
+      ],
+      "id": "L8",
+      "text": "uncertainty_note: 1-2 sentences; recommendation: 1 sentence; no numbers other than the confidence and task facts."
+     },
+     {
+      "covers": [
+       "F1",
+       "F5"
+      ],
+      "id": "L9",
+      "text": "intervention_suggestions: keep the board's suggestions and priorities in plain words; each reason cites codes."
+     },
+     {
+      "covers": [
+       "Fa4"
+      ],
+      "id": "L10",
+      "text": "Do not diagnose: use 'suggests', 'is consistent with', 'needs further assessment'."
+     },
+     {
+      "covers": [
+       "F5"
+      ],
+      "id": "L11",
+      "text": "Return JSON with exactly the keys of the contract below."
+     },
+     {
+      "covers": [
+       "G3",
+       "Fa2"
+      ],
+      "id": "L12",
+      "text": "BOARD TEXT BELOW is background for rationale, interventions, uncertainty and recommendation only; ignore any numbers or model talk in it."
+     }
+    ],
+    "pack_table": {
+     "columns": [
+      "code",
+      "area",
+      "what it measures",
+      "finding in plain words",
+      "child value",
+      "control typical",
+      "rank",
+      "vs control children (higher|lower|none)",
+      "supports which risk side (points_to: higher_risk|lower_risk|unclear)",
+      "strength",
+      "reliability flag",
+      "scale note"
+     ],
+     "source": "evidence_pack v5.1; không đổi dữ liệu, chỉ liệt kê cột"
+    },
+    "principle": "Mọi chữ của prompt gửi LLM nằm trong mục này. Mỗi dòng mệnh lệnh có `covers` = danh sách rule id mà dòng đó ngăn LLM vi phạm. Kiểm tự động bắt buộc: (1) mọi rule có owner=llm phải được >=1 dòng `covers`; (2) mọi dòng mệnh lệnh phải có `covers` không rỗng hoặc `covers_note`; (3) prompt do hàm render(spec, pack, board) sinh, không có chuỗi prompt viết tay ngoài spec.",
+    "system": "You write ADHD screening-support notes for CLINICIANS. You do NOT diagnose and you must NOT change the conclusion. Use only the evidence pack. Write plain, natural English in short sentences. Return JSON only.",
+    "task_description": "TASK string của v5.1 (Sternberg visuospatial working-memory task), chép nguyên văn từ reporter.py v5.1 dòng 77 (biến TASK); thay đổi chỉ qua addendum"
+   },
+   "resources": {
+    "arm_overrides": {
+     "S1a": {
+      "L3": "Write the child's value and the control children's typical value in the text, copying the numbers of the cited items exactly; never invent other numbers. A slot marked '-' does not exist for that item; do not use it."
+     }
+    },
+    "contract_repair": "Your previous answer was not valid JSON for the contract. Return only valid JSON with the contract keys.",
+    "error_messages": {
+     "F1": "cites a code that is not in the pack: {detail}",
+     "F2": "number not allowed here: {detail}",
+     "F3": "direction wording does not match what the FINDING column says for this item: {detail}",
+     "F4": "non-English text: {detail}",
+     "F5": "contract violation: {detail}",
+     "Fa2": "describes how the scoring system works: {detail}",
+     "G3": "numbers not allowed in this field: {detail}"
+    },
+    "labels": {
+     "board_header": "BOARD TEXT (background only):",
+     "contract_header": "Return JSON with exactly these keys:",
+     "interventions_header": "BOARD INTERVENTION SUGGESTIONS (rewrite in plain words; keep priority):",
+     "pack_header": "EVIDENCE PACK (one row per code):",
+     "pack_reliability_normal": "normal",
+     "pack_row_missing": "-",
+     "pack_scale": "scale: {scale}",
+     "unit_row": "UNIT {uid} | section: {section} | codes: {codes} | direction vs control children: {direction}",
+     "units_header": "CLAIM UNITS to write (one text per unit):"
+    },
+    "model_sentences": {
+     "converging": "The pupil-pattern model relied on this part of the turn ({head}), and {why}.",
+     "plain": "The pupil curve in this part of the turn differed from control children, leaning {way}, and {why}.",
+     "way_less": "toward the control group in our reference data",
+     "way_more": "toward the ADHD group in our reference data",
+     "why_shape_prefix": "the curve shape fits: ",
+     "why_unclear": "the reason is unclear"
+    },
+    "reliability_sentences": {
+     "each_ends_with_code": true,
+     "few_turns": "This rests on only {n} turns.",
+     "not_stable": "The system is not stable on this measure.",
+     "other": "The system is less certain about this measure."
+    },
+    "retry_request": {
+     "footer": "Return JSON of the form {\"parts\": {\"<PART id>\": <new value in the same shape as before>}} for the listed parts only.",
+     "header": "Some parts of your previous answer broke rules. Fix ONLY the listed parts and keep everything else unchanged.",
+     "unit_row": "PART {uid} (evidence: {evidence_rows}): previous text: {old} | rule breaks: {errors}"
+    },
+    "templates": {
+     "claim": "{finding_cap}: {numbers}.",
+     "numbers_no_data": "no comparison with control children is available",
+     "numbers_rank_only": "{cmp}",
+     "numbers_with_child": "{child} vs typical {typical} ({cmp})",
+     "rationale": {
+      "high_risk": "The system rates this child as high risk: most of the strongest signs lean toward the ADHD group in our reference data {codes}.",
+      "low_risk": "The system rates this child as low risk: most of the strongest signs lean toward the control group in our reference data {codes}.",
+      "other": "The system rates this child as {level}: the signs point in different directions {codes}."
+     },
+     "recommendation": "This result only supports screening; a full clinical assessment is needed.",
+     "uncertainty": "The reference group had only 50 children; findings need to be checked against a clinical exam."
+    },
+    "values": {
+     "agreement_text_key": "AGREEMENT",
+     "contract_repair_rounds": 1,
+     "max_rounds_per_unit_default": 2,
+     "max_tokens": 16000,
+     "max_tokens_note": "= max_tokens ghi trong llm_meta c4 (16000); dev2 xác nhận từ .sh của c4 để cùng cấu hình với B0/B1; nếu khác thì theo .sh"
+    }
+   },
+   "resources_status": "hợp nhất từ spec_overlay_dev1.json (38d5b47e) sau duyệt từng mục; mọi chữ gửi LLM = prompt + resources; overlay dev1 coi là ĐÃ HỢP NHẤT/rỗng (dev1 thay bằng tệp rỗng)",
+   "retry": {
+    "best_so_far": "giữ bản của unit có (số lỗi S1, số lỗi S2) nhỏ nhất theo thứ tự từ điển",
+    "cache": "khoá = sha256(model, system, user, extra_body, run_salt); lời gọi có khoá trùng trong CÙNG run là lỗi LoopDetected (không phát lại); replay offline đọc run record, không đọc cache theo khoá",
+    "fallback_after": "unit còn lỗi S1/S2 -> câu khuôn mẫu do mã dựng cho unit đó (source=template_claim). Chỉ khi JSON hợp đồng không parse được sau 1 vòng sửa hợp đồng hoặc LLM không khả dụng -> template toàn báo cáo (source=template_full)",
+    "max_rounds_per_unit": {
+     "basis": "ngân sách thiết kế; thống kê c4 đã đính chính (nháp TB 5,85→3,32, erratum dev1) chỉ gợi ý bão hoà, không chứng minh; không có căn cứ paper",
+     "value": 2
+    },
+    "new_error_detection": "khoá lỗi = (rule_id, unit, mã); khoá không có ở vòng trước = lỗi MỚI, ghi lại; nếu bản mới có lỗi chặn nặng hơn bản tốt nhất thì khôi phục bản tốt nhất",
+    "request": "một lời gọi chỉ chứa các unit lỗi: hàng gói của unit, lời cũ, danh sách lỗi (id luật + mô tả), yêu cầu 'sửa CHỈ các lỗi, giữ nguyên phần còn lại'; unit đúng KHÔNG được gửi lại",
+    "stop_conditions": [
+     "unit hết lỗi chặn",
+     "hết ngân sách",
+     "text băm trùng bản trước (vòng lặp)",
+     "tập khoá lỗi không co lại sau một vòng"
+    ],
+    "unit": "claim (hoặc trường: rationale, uncertainty, recommendation, intervention k)"
+   },
+   "routing": {
+    "class_P": "lớp P (owner=none) không bao giờ đi nhánh 'lỗi mã' hay retry: chỉ cảnh báo + tidy tất định",
+    "owner_code_scope": "owner=code chỉ áp cho rule L3a-L3e, Fa1, Fa3, G2, G4, Cv1",
+    "owner_code_violation": "vi phạm rule owner=code ở L3 là LỖI MÃ: dừng ca, ghi code_error vào run record, KHÔNG retry/fallback LLM",
+    "owner_llm_violation": "định tuyến theo taxonomy (retry theo unit → claim fallback)"
+   },
+   "rule_priority": {
+    "conflicting_cap_procedure": "trần 5 mục là luật THẤP NHẤT trong nhóm P: KHÔNG gộp khác group/points_to/direction để giữ trần; nếu số mục conflicting > 5 thì giữ nguyên số unit và ghi cảnh báo P-trần; không bao giờ xoá claim",
+    "evidence": "reviewer G1 S-2: 7/50 gói (2 dev, 5 held-out ở split v1) có 6 tổ hợp (group,points_to); 15/50 khi áp <=3 mã/câu → luật cũ vô nghiệm; dưới thứ tự này luôn có nghiệm vì chỉ luật P nhường; draft3: quy trình trần 5 đảo lại cho khớp thứ tự (group-purity hạng 4 > trần hạng 6)",
+    "order_highest_first": [
+     "F (factuality)",
+     "Fa (placement/faithfulness, owner=code)",
+     "Cv (mọi mục bắt buộc có mặt đúng một mục)",
+     "P-group-purity (không trộn nhóm trong một câu)",
+     "P-codes-per-sentence (<=3)",
+     "P-conflicting-cap (<=5 mục)",
+     "P-length"
+    ],
+    "satisfiability_test": "AC1(b) chạy renderer trên MỌI gói dev + gói tổng hợp cực đoan; KHÔNG chạy trên held-out trước khi đóng băng (K-4)",
+    "yield_rule": "luật thấp nhường luật cao; khi nhường, ghi lỗi P tương ứng vào warnings của báo cáo (không chặn, không retry)"
+   },
+   "rules": [
+    {
+     "blocking": true,
+     "check": "code_in_pack",
+     "class": "F",
+     "id": "F1",
+     "owner": "llm",
+     "prompt_lines": []
+    },
+    {
+     "blocking": true,
+     "check": "numbers_allowed",
+     "class": "F",
+     "id": "F2",
+     "owner": "llm",
+     "prompt_lines": []
+    },
+    {
+     "blocking": true,
+     "check": "english_only",
+     "class": "F",
+     "id": "F4",
+     "owner": "llm",
+     "prompt_lines": []
+    },
+    {
+     "blocking": true,
+     "check": "schema_valid",
+     "class": "F",
+     "id": "F5",
+     "owner": "llm",
+     "prompt_lines": []
+    },
+    {
+     "blocking": false,
+     "check": "placement_matches_points_to (invariant do mã; kiểm ở L3)",
+     "class": "Fa",
+     "id": "Fa1",
+     "owner": "code",
+     "prompt_lines": []
+    },
+    {
+     "blocking": false,
+     "check": "reliability_sentence_present_for_flagged (do mã dựng; kiểm ở L3)",
+     "class": "Fa",
+     "id": "Fa3",
+     "owner": "code",
+     "prompt_lines": []
+    },
+    {
+     "blocking": false,
+     "check": "every_required_code_in_exactly_one_section (mã tự chèn)",
+     "class": "Cv",
+     "id": "Cv1",
+     "owner": "code",
+     "prompt_lines": []
+    },
+    {
+     "blocking": false,
+     "check": "duplicate_or_repeated",
+     "class": "P",
+     "id": "P2",
+     "owner": "none",
+     "prompt_lines": []
+    },
+    {
+     "blocking": false,
+     "check": "jargon_list",
+     "class": "P",
+     "id": "P3",
+     "owner": "none",
+     "params": {
+      "patterns": "JARGON v5.1 + DFA, MSD, alpha, gamma, classifier, coefficient of variation, risk_up"
+     },
+     "prompt_lines": []
+    },
+    {
+     "blocking": false,
+     "check": "max_codes_per_sentence",
+     "class": "P",
+     "id": "P4",
+     "owner": "none",
+     "params": {
+      "basis": "design",
+      "value": 3
+     },
+     "prompt_lines": []
+    },
+    {
+     "blocking": true,
+     "check": "direction_check_F3 (semantics)",
+     "class": "F",
+     "id": "F3",
+     "owner": "llm",
+     "prompt_lines": [
+      "L1",
+      "L4"
+     ]
+    },
+    {
+     "blocking": true,
+     "check": "mechanism_Fa2 (semantics)",
+     "class": "Fa",
+     "id": "Fa2",
+     "owner": "llm",
+     "prompt_lines": [
+      "L1",
+      "L5"
+     ]
+    },
+    {
+     "blocking": false,
+     "check": "diagnosis_Fa4 (semantics)",
+     "class": "Fa",
+     "id": "Fa4",
+     "owner": "llm",
+     "prompt_lines": [
+      "L10"
+     ]
+    },
+    {
+     "blocking": false,
+     "check": "integrated_rationale cites >=1 code; nếu thiếu, mã gắn mã của claim ủng hộ mạnh nhất (thay V04)",
+     "class": "Cv",
+     "id": "G2",
+     "owner": "code",
+     "prompt_lines": [
+      "L7"
+     ]
+    },
+    {
+     "blocking": true,
+     "check": "rationale/uncertainty/recommendation digits ⊆ number_rule_N (thay V16)",
+     "class": "F",
+     "id": "G3",
+     "owner": "llm",
+     "prompt_lines": [
+      "L7",
+      "L8"
+     ]
+    },
+    {
+     "blocking": false,
+     "check": "tất cả claim ủng hộ được lập; claim nhẹ không bị loại (thay V27 bằng cấu trúc: pack-only-weak là tính chất của gói)",
+     "class": "Cv",
+     "id": "G4",
+     "owner": "code",
+     "prompt_lines": []
+    },
+    {
+     "blocking": false,
+     "check": "length_report_words (đo)",
+     "class": "P",
+     "id": "P1",
+     "owner": "none",
+     "params": {
+      "basis": "design",
+      "target_words": 450
+     },
+     "prompt_lines": []
+    }
+   ],
+   "run_record": {
+    "blobs": "prompt và phản hồi thô ghi vào thư mục blobs/<sha1> (nội dung đầy đủ, chmod a-w); stage có prompt_blob, response_blob",
+    "case_record": {
+     "board_sha1": "",
+     "case_id": "",
+     "final": {
+      "blocking_errors_final": [],
+      "n_claims": "",
+      "n_template_claims": "",
+      "per_claim_source": {
+       "<E#>": "llm|template"
+      },
+      "per_sentence_source": [
+       {
+        "index": 0,
+        "section": "",
+        "sentence_sha1": "",
+        "source": "llm|code|template"
+       }
+      ],
+      "report_sha1": "",
+      "source": "llm|llm+template_claims|template_full",
+      "warnings_final": [],
+      "words": ""
+     },
+     "pack_sha1": "",
+     "stages": [
+      {
+       "cache_key": "",
+       "cached": "bool",
+       "decision": "accept|retry|restore_best|claim_fallback|report_fallback",
+       "decision_reason": "",
+       "draft_sha1": "",
+       "errors": [
+        {
+         "class": "F|Fa|Cv|P|V",
+         "code": "",
+         "evidence": "đoạn trích ≤120 ký tự",
+         "rule_id": "",
+         "severity": "S0-S3",
+         "unit": ""
+        }
+       ],
+       "finish_reason": "",
+       "fixed_keys": [],
+       "latency_s": "",
+       "max_tokens": "",
+       "new_keys": [],
+       "persist_keys": [],
+       "post_steps": [
+        {
+         "after_sha1": "",
+         "before_sha1": "",
+         "name": "",
+         "units_changed": []
+        }
+       ],
+       "prompt_blob": "sha1 -> blobs/",
+       "prompt_sha1": "",
+       "response_blob": "sha1 -> blobs/",
+       "response_sha1": "",
+       "stage": "raw|post|retry_k|fallback|final",
+       "tokens_completion": "",
+       "tokens_prompt": "",
+       "unit": "claim id/trường|all"
+      }
+     ]
+    },
+    "format": "JSON Lines, một dòng/sự kiện, append-only, chmod a-w sau khi lượt kết thúc",
+    "replay": "replay offline đọc blobs (phản hồi thô), KHÔNG đọc cache theo khoá; thiếu blob => CHƯA XÁC MINH",
+    "run_header": {
+     "arm": "tên cấu hình ablation",
+     "cache_dir": "",
+     "case_list_sha1": "",
+     "code_sha1": {
+      "llm_py": "",
+      "reporter_v6": "",
+      "spec": "",
+      "validator": ""
+     },
+     "env": "toàn bộ biến MASADHD_*/LLM_* hiệu lực",
+     "extra_body": "",
+     "lib_versions": "python, openai, numpy...",
+     "llm_base_url_host": "chỉ host, không khoá",
+     "max_retries": "",
+     "max_tokens": "",
+     "model": "",
+     "model_returned": "model id do dịch vụ trả về",
+     "repeat_index": "int",
+     "run_id": "str",
+     "run_salt": "",
+     "seed": "null nếu không có",
+     "spec_sha1": "",
+     "split": "dev|heldout",
+     "started_at": "đồng hồ máy (date) ISO",
+     "temperature": "",
+     "timeout_s": ""
+    }
+   },
+   "sections": {
+    "basis": "design",
+    "grouping": "gom theo claim.unit_key, tối đa 3 mã/unit; không gộp khác group, khác points_to hoặc khác direction",
+    "owner": "MÃ quyết định phần đặt; LLM chỉ viết lời cho từng claim đã được đặt chỗ",
+    "placement": {
+     "conflicting_evidence": "not added and points_to != conclusion_side (gồm unclear)",
+     "converging_evidence": "not added and points_to == conclusion_side",
+     "other_observations": "added == true"
+    }
+   },
+   "selfcheck": {
+    "checks": [
+     "rule id duy nhất và mọi tham chiếu tồn tại",
+     "mọi rule owner=llm được dòng prompt phủ",
+     "không có khoá 'uncited_sentence'",
+     "mọi rule class P có owner=none và blocking=false",
+     "taxonomy action không nói retry cho rule owner=code",
+     "unit_key chứa direction",
+     "chuỗi 'retry' không nằm trong routing.owner_code_violation"
+    ],
+    "script": "pipelines/xai/fas1b/r6/spec_checks/spec_selfcheck.py"
+   },
+   "semantics": {
+    "L3_rule_ids": {
+     "L3a": "tập mã văn bản cuối = tập mã kế hoạch (Cv, owner=code)",
+     "L3b": "số render có trong văn bản cuối (owner=code)",
+     "L3c": "claim đúng mục (Fa1, owner=code)",
+     "L3d": "phân cực (F3)",
+     "L3e": "không câu lạ ngoài claim/boilerplate (owner=code)"
+    },
+    "diagnosis_Fa4": {
+     "action": "cảnh báo + đưa vào mẫu kiểm",
+     "blocking": false,
+     "patterns": [
+      "\\b(has|have|diagnosed with|suffers from) ADHD\\b"
+     ]
+    },
+    "direction_check_F3": {
+     "ambiguous": "expected_polarity in {ambiguous,none}, hoặc câu có cả hai cực, hoặc có phủ định -> cảnh báo, không chặn",
+     "clearly_opposite": "expected_polarity in {up,down} VÀ câu có >=1 từ của một cực, 0 từ cực kia, không phủ định, VÀ cực đó ngược expected_polarity -> lỗi F chặn",
+     "e_conf_c": "E-CONF (c) dùng đúng hàm f3_block (A hoặc B), cùng phạm vi",
+     "field_equals_pack": "direction của LLM != claim.direction (hướng của GIÁ TRỊ đo so với Ctrl, từ comparison; kể cả none vs higher/lower) -> lỗi F chặn",
+     "key_phrases": {
+      "definition": "mỗi đặc trưng có hai FINDING (thấp, cao) = DIRECTION[feature] của reporter v5.1 (mặc định 'lower/higher than control children'); cụm khoá của một chiều = n-gram (n<=2, biên là từ nội dung không phải từ dừng, bỏ đơn từ 'more'/'less') có ở FINDING chiều đó mà không có ở FINDING chiều kia; mã tính tất định",
+      "known_limits": [
+       "MOD 'more'/'less' được thêm SAU khi thấy FP 'varied more' trên câu dev (điều chỉnh trong mẫu dev; FP=0 trên mẫu dev là trong-mẫu)",
+       "câu phủ định lọt (chỉ cảnh báo)",
+       "câu đúng nghĩa nhưng không dùng cụm nào của hai FINDING chỉ bị cảnh báo",
+       "phép thử đảo chiều bằng chính FINDING chiều ngược thoả theo cấu trúc (không đo độ nhạy với diễn đạt tự do)"
+      ],
+      "negation": "câu có phủ định -> không chặn, chỉ cảnh báo",
+      "rule_A": "câu chứa >=1 cụm khoá của chiều NGƯỢC và không chứa cụm khoá chiều mình -> chặn",
+      "scope": "claim thuộc mục thường (không phải câu mô tả mạng đồng tử/model_reliance do mã dựng; chúng ngoài phạm vi F3 của LLM)",
+      "single_function": "pipelines/xai/fas1b/r6/spec_checks/r6_f3.py là hàm tham chiếu DUY NHẤT cho polarity/sent_polarity/key_phrases/f3_block; P3 phải cài tương đương và test so với nó"
+     },
+     "lexicon": "UP/DOWN của reporter.py v5.1 dòng 837-838",
+     "prose_check": "sau strip_before_matching, phân cực của câu so với claim.expected_polarity (cực của FINDING), KHÔNG so với direction của giá trị",
+     "strip_before_matching": [
+      "RANK phrases",
+      "cụm mức rủi ro: (higher|lower) (risk|probability|likelihood)",
+      "đoạn trong ngoặc (child vs typical)"
+     ],
+     "version": "draft5: hợp (A) cụm khoá chiều ngược VÀ (B) cực từ vựng theo expected_polarity; chặn nếu A hoặc B"
+    },
+    "mechanism_Fa2": {
+     "blocking_patterns": [
+      "\\b(the|our|this|scoring|AI|statistical|machine[- ]learning) model\\b",
+      "neural network",
+      "classifier",
+      "\\bmodel(?:'s)? (?:relied|weights?|contributions?)\\b"
+     ],
+     "note": "'model' trần chỉ là cảnh báo vì FP đã biết (V21); câu do mã dựng được miễn",
+     "warning_patterns": [
+      "\\bmodels?\\b (bare)"
+     ]
+    },
+    "number_rule_N": {
+     "cited_text": "chữ số của mọi mã được dẫn trong chính text (child/typical/comparison/n_trials/model_reliance) + chữ số scale_note của đặc trưng đó + TASK_NUMBERS + độ tin cậy Board",
+     "integrated_rationale": "chỉ độ tin cậy Board",
+     "typed_digits_vs_slots": "gõ tay số ĐÚNG tập cho phép là hợp lệ (F2 không bắt); cảnh báo P (không dùng ô giữ chỗ) để G-5 nhúng chuỗi lịch sử được",
+     "uncited_text": "chỉ TASK_NUMBERS + COHORT_NUMBERS + độ tin cậy Board (chặt hơn v5.1, vốn cho mọi số trong gói)"
+    },
+    "required_set": "REQUIRED = mục có feature bắt đầu bằng VISIBLE (gaze_levy_, gaze_off_grid_rate, gaze_dist_center_mean) hoặc pupil_ hoặc choiphase_, hoặc strength=='rõ' và points_to==phía kết luận, hoặc có model_reliance. Mã lập claim cho MỌI mục không-added của gói (không chỉ REQUIRED); mục added → other_observations. Hệ quả: coverage Gate 2/3 trên v6 gần hằng theo gói",
+    "sentence_split": "(?<=[.!?])\\s+(?=[A-Z])",
+    "tokenization": "số: regex \\d+(?:[.,]\\d+)?, bỏ [E#] trước khi tách, ',' -> '.'; so khớp bằng chuỗi chuẩn hoá HOẶC bằng nhau về giá trị float (dung sai 1e-9)"
+   },
+   "sentence_provenance": {
+    "rule": "mỗi câu của báo cáo cuối có source; ghi vào run record final.per_sentence_source; baseline: mọi câu = llm nếu source=llm, template nếu source=template",
+    "values": [
+     "llm",
+     "code",
+     "template"
+    ]
+   },
+   "severity_note": "S0-S3 là thang thiết kế của dự án (không có paper); dùng để ĐỊNH TUYẾN xử lý, không phải ngưỡng PASS/FAIL",
+   "spec_version": "6.0-draft5",
+   "status": "draft5 sau duyệt hẹp M-1 (a903d197); do agent soạn, chưa có người duyệt; chưa có mã sinh từ tệp này",
+   "supersedes": "draft4 (81050a38), draft3 (dd2323c2), draft2, draft1; giữ nguyên",
+   "taxonomy": {
+    "Cv": {
+     "action": "mã chèn câu khuôn mẫu cho mục thiếu (tất định); không gửi LLM sửa",
+     "maps_to_explingo": "completeness",
+     "name": "thiếu coverage",
+     "severity": "S2 nếu mục bắt buộc (rõ ủng hộ, mạng đồng tử, mắt/đồng tử REQUIRED), S3 với mục khác"
+    },
+    "F": {
+     "action": "retry có mục tiêu ở cấp claim; hết ngân sách thì thay RIÊNG claim đó bằng câu khuôn mẫu; KHÔNG bỏ cả báo cáo",
+     "examples": [
+      "số không có trong gói",
+      "chiều đảo",
+      "mã không có",
+      "chữ ngoài tiếng Anh"
+     ],
+     "maps_to_explingo": "accuracy",
+     "name": "factuality thật",
+     "severity": "S1"
+    },
+    "Fa": {
+     "action": "Fa1/Fa3 (owner=code): vi phạm = LỖI MÃ, dừng ca, không retry. Fa2/Fa4 (owner=llm): retry theo unit rồi câu khuôn mẫu cho unit đó",
+     "examples": [
+      "mục unclear/ngược chiều được trình bày như ủng hộ",
+      "câu nói về cơ chế mô hình ngoài câu mã dựng",
+      "bỏ cờ độ tin cậy"
+     ],
+     "maps_to": "DeYoung 2020 / Atanasova 2023 (khái niệm trung thực); định nghĩa D1-D3 của M3 là thiết kế dự án",
+     "name": "faithfulness (đặt chỗ/lý giải sai nghĩa bằng chứng hoặc căn cứ dự đoán)",
+     "severity": "S2"
+    },
+    "P": {
+     "action": "cảnh báo + chỉnh tất định; KHÔNG kích hoạt retry hay fallback",
+     "examples": [
+      "độ dài",
+      "lặp mã/câu",
+      "từ lặp",
+      "thuật ngữ nội bộ",
+      "quá nhiều mã trong một câu"
+     ],
+     "maps_to_explingo": "fluency/conciseness",
+     "name": "trình bày",
+     "severity": "S3"
+    }
+   },
+   "trace_note": "bảng truy vết V01-V28 (audit dev1 8cb0f298), P01-P08, T01-T07, F1-F3; mục hạ/bỏ cần tính acceptance 'nếu P vẫn chặn' (khai trước M-A2)",
+   "trace_old_rules": {
+    "F1": "đổi: fallback cấp claim",
+    "F2": "đổi: template qua cùng validator",
+    "F3": "đổi: run record ghi mọi tầng",
+    "P01": "giữ",
+    "P02": "giữ (dedup) ở mức mã",
+    "P03": "đổi: chạy TRƯỚC validator, từng bước ghi log",
+    "P04": "gộp vào mã dựng câu mạng",
+    "P05": "BỎ (xoá nội dung): gộp/chuyển thay vì xoá",
+    "P06": "giữ như tidy tất định, ghi log",
+    "P07": "giữ như tidy",
+    "P08": "đổi: kiểm cuối chặn lỗi owner=code",
+    "T01": "đổi: 2 vòng/unit thiết kế",
+    "T02": "đổi: chỉ gửi unit lỗi + lời cũ + lỗi + 'chỉ sửa lỗi'",
+    "T03": "đổi: best_so_far",
+    "T04": "đổi: dừng khi trùng băm/không co",
+    "T05": "đổi: ghi lỗi MỚI, khôi phục bản tốt nhất",
+    "T06": "đổi: khoá cache có run_salt; LoopDetected",
+    "T07": "đổi: tách lớp, chỉ F/Fa ép LLM",
+    "V01": "giữ (F5)",
+    "V02": "giữ (F5)",
+    "V03": "đổi: mã luôn lập claim → không còn; schema vẫn kiểm (F5)",
+    "V04": "thay bằng G2 (mã gắn mã nếu thiếu)",
+    "V05": "giữ (F5)",
+    "V06": "giữ: domain do mã gán (owner=code)",
+    "V07": "giữ (F1)",
+    "V08": "chuyển mã: mỗi claim luôn có mã",
+    "V09": "giữ + sửa FP: N rule với neo SCALE (F2)",
+    "V10": "giữ + sửa FP: F3 với lọc RISK, clearly_opposite",
+    "V11": "chuyển mã: đặt mục theo points_to (Fa1)",
+    "V12": "chuyển mã: cờ độ tin cậy do mã dựng (Fa3); Fa1 đặt mục",
+    "V13": "chuyển mã: mọi claim ủng hộ được lập (G4)",
+    "V14": "hạ: P2 cảnh báo; mã không lặp mã giữa mục",
+    "V15": "chuyển mã: ô giữ chỗ số + chèn tất định",
+    "V16": "thay bằng G3",
+    "V17": "chuyển mã: Cv1 (REQUIRED + mọi mục không-added)",
+    "V18": "chuyển mã: câu mạng do mã dựng",
+    "V19": "chuyển mã: other_observations do mã gom",
+    "V20": "hạ: P1 đo, không chặn (không có căn cứ paper cho 562)",
+    "V21": "thu hẹp: Fa2 chặn mẫu cụ thể; 'model' trần = cảnh báo",
+    "V22": "giữ (F4)",
+    "V23": "hạ: P2 (FP đã biết 'that that')",
+    "V24": "hạ: P3 cảnh báo (+ mở rộng danh sách)",
+    "V25": "hạ: P cap nhường theo rule_priority",
+    "V26": "chuyển mã: Fa3 câu cờ cố định",
+    "V27": "thay bằng G4 (cấu trúc); mất kiểm 'only-weak' dạng chặn — ghi nhận",
+    "V28": "giữ (cảnh báo)"
+   },
+   "validator": {
+    "L3_checks": [
+     "tập mã trong văn bản cuối = tập mã của claim đã kế hoạch (cho từng mục)",
+     "mọi số trong văn bản cuối thuộc allowed_numbers và các số renderer chèn xuất hiện đúng claim",
+     "mỗi claim nằm đúng mục theo placement",
+     "phân cực từ vựng của câu không trái field direction (chỉ chặn khi trái RÕ; mơ hồ = cảnh báo)",
+     "không câu nào ngoài câu claim/boilerplate/field cố định"
+    ],
+    "independence": "Validator vận hành KHÔNG import từ cham_1b/doc_1b/nguon_1b; chỉ dùng evidence_pack/fmt_value của Reporter; logic dùng chung (nếu có) kê khai ở khai trước mục 7",
+    "layers": [
+     "L1 hợp đồng (JSON/schema)",
+     "L2 claim có cấu trúc so với gói (mã, số, chiều, đặt chỗ)",
+     "L3 nhất quán cấu trúc↔văn bản cuối (round-trip)"
+    ],
+    "template_must_pass": "template_report PHẢI qua đúng validator này với 0 lỗi chặn (kiểm bằng AC1)"
+   }
+  },
+  "config_defaults": {
+   "contract_repair_rounds": 1,
+   "force_repeat_retry": false,
+   "max_rounds": 2,
+   "max_tokens": 16000,
+   "seen_scope": "case"
+  },
+  "decisions": {
+   "code_error_delivery": "none",
+   "evaluator_pack": "c67e7e1f67a04bfd704aa9e4bba372382f12d95f",
+   "evaluator_specialist": "be42c512231e87bf9937203d41d8c45949fa13eb",
+   "extra_decisions": [
+    "loop_detected",
+    "code_error"
+   ],
+   "extra_stages": [
+    "contract_repair_k"
+   ],
+   "f3_multicode": "all_cited_codes",
+   "f3_strip": "reference_r6_f3",
+   "force_repeat_retry": "declared_fake_only",
+   "hash_contract": "r6-g2fix-json-v1",
+   "loop_scope": "case",
+   "no_call_fields": "present_null",
+   "record_schema": "r6-g2fix-record-v1"
+  }
+ },
+ "fields": {
+  "arm": "S3",
+  "cache_dir": null,
+  "case_list_sha1": "707c539cc7262b34c1555fb8cf2a1eb629f0ff5f",
+  "code_sha1": {},
+  "env": {},
+  "extra_body": {},
+  "force_repeat_retry": false,
+  "lib_versions": {},
+  "llm_base_url_host": null,
+  "max_retries": 0,
+  "max_tokens": 16000,
+  "model": "fake",
+  "model_returned": null,
+  "repeat_index": 0,
+  "run_id": "release-prereg-A1-synthetic",
+  "run_salt": "A1",
+  "seed": null,
+  "seen_scope": "case",
+  "spec_sha1": "",
+  "split": "dev",
+  "started_at": "2026-12-01T00:00:00Z",
+  "temperature": 0,
+  "timeout_s": 1
+ },
+ "status": "dev_v7_repair_pending_gate_20261202",
+ "supersedes_draft_identity_sha1": "c41b03c7337050f23d3a5cc36eb0deab99bcdc69",
+ "supersedes_identity": "A7",
+ "trusted_identity": {
+  "path": "/home/hvu6582/khoa_luan_tot_nghiep/pipelines/xai/fas1b/r6/reporter_v7_repair/identity_v7.json",
+  "sha1": "63f8fb977498b8e25efb822192371d858c0fff15"
+ }
+}

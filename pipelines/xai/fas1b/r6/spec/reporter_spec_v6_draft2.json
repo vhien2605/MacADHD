@@ -1,0 +1,717 @@
+{
+ "spec_version": "6.0-draft2",
+ "status": "draft2 sau G1 BLOCK (c8beebdc); do agent soạn, chưa có người duyệt; chưa có mã sinh từ tệp này",
+ "authority": "Nguồn sự thật DUY NHẤT. Prompt, hợp đồng đầu ra, validator, hậu xử lý, retry, fallback và run record PHẢI được sinh/đọc từ tệp này; không chép tay quy tắc sang mã.",
+ "invariants": [
+  "gói bằng chứng đầu vào = đầu ra evidence_pack của v5.1 (4e1a97cf), không đổi",
+  "Specialist/Board/dataset/nhãn không đổi",
+  "không LLM-as-judge",
+  "stdlib + dataclass + json, không gói mới",
+  "báo cáo cuối v6 GIỮ schema ClinicalReport hiện tại (observations/against/other_observations/...) để Gate 1-3 đọc được (G-3)"
+ ],
+ "claim": {
+  "fields": {
+   "id": "mã E# trong gói",
+   "feature": "tên đặc trưng (chỉ trong run record, không cho bác sĩ)",
+   "value_child": "số của trẻ đã định dạng (fmt_value)",
+   "value_typical": "số trung vị/điển hình của Ctrl",
+   "unit": "pct|cv|ms|idx|au|px|score|rate|rank",
+   "rank": "'x of y control children' hoặc None",
+   "direction": "higher|lower|none; suy từ gói: (1) từ đầu của EvidenceRef.comparison ('higher than ...' / 'lower than ...') (2) nếu không có thì none. EvidenceRef không có trường direction (schemas.py:170-191)",
+   "points_to": "higher_risk|lower_risk|unclear",
+   "group": "Behavioral|Oculomotor|Pupillometry",
+   "reliability": "normal|flagged:<lý do>",
+   "strength": "rõ|vừa|nhẹ",
+   "added": "bool (mục chưa được Board cân)",
+   "scale_note": "neo thang nếu có (SCALE)",
+   "unit_of_text": "claim unit = 1-3 mã cùng group và cùng points_to; LLM viết MỘT text/unit"
+  },
+  "source": "dựng TẤT ĐỊNH từ gói; LLM không tạo, không sửa claim"
+ },
+ "sections": {
+  "placement": {
+   "converging_evidence": "not added and points_to == conclusion_side",
+   "conflicting_evidence": "not added and points_to != conclusion_side (gồm unclear)",
+   "other_observations": "added == true"
+  },
+  "owner": "MÃ quyết định phần đặt; LLM chỉ viết lời cho từng claim đã được đặt chỗ",
+  "grouping": "mã gom claim cùng group+points_to trong tối đa max_codes_per_sentence; không gom khác group",
+  "basis": "design"
+ },
+ "output_contract": {
+  "llm_returns": {
+   "claims": {
+    "<unit_id>": {
+     "text": "có ô giữ chỗ {E#.child} {E#.typical} {E#.rank}; gồm [E#] của các mã trong unit",
+     "direction": "higher|lower|none"
+    }
+   },
+   "integrated_rationale": "3-5 câu, chỉ mã, không số (trừ độ tin cậy)",
+   "uncertainty_note": "1-2 câu",
+   "recommendation": "1 câu",
+   "intervention_suggestions": [
+    {
+     "focus_area": "",
+     "reason": "kèm [E#]",
+     "suggested_action": "",
+     "priority": "high|medium|low"
+    }
+   ]
+  },
+  "code_renders": [
+   "số (child/typical/rank) từ ô giữ chỗ; nếu thiếu ô, mã thêm '(child vs typical)' tất định",
+   "mã [E#] cuối câu",
+   "cờ độ tin cậy (câu cố định theo reliability)",
+   "câu mô tả mạng đồng tử (model_reliance) tất định",
+   "đặt mục, thứ tự, gom, trần 5 mục conflicting bằng gộp"
+  ],
+  "basis": "Tách lập kế hoạch nội dung (mã) khỏi hiện thực hoá câu chữ (LLM): Reiter & Dale 2000 (kiến trúc NLG cổ điển, trí nhớ, chưa tra lại); Moryossef, Goldberg, Dagan, NAACL 2019, arXiv 1904.03396 (đã tra 01/12). KẾ THỪA ý tưởng; việc áp cho báo cáo bằng chứng ADHD và các ô giữ chỗ là THÍCH ỨNG, chưa có paper đo"
+ },
+ "taxonomy": {
+  "F": {
+   "name": "factuality thật",
+   "severity": "S1",
+   "examples": [
+    "số không có trong gói",
+    "chiều đảo",
+    "mã không có",
+    "chữ ngoài tiếng Anh"
+   ],
+   "action": "retry có mục tiêu ở cấp claim; hết ngân sách thì thay RIÊNG claim đó bằng câu khuôn mẫu; KHÔNG bỏ cả báo cáo",
+   "maps_to_explingo": "accuracy"
+  },
+  "Fa": {
+   "name": "faithfulness (đặt chỗ/lý giải sai nghĩa bằng chứng hoặc căn cứ dự đoán)",
+   "severity": "S2",
+   "examples": [
+    "mục unclear/ngược chiều được trình bày như ủng hộ",
+    "câu nói về cơ chế mô hình ngoài câu mã dựng",
+    "bỏ cờ độ tin cậy"
+   ],
+   "action": "ngăn bằng cấu trúc (mã đặt chỗ + câu cờ do mã dựng); nếu vẫn phát hiện ở văn bản cuối: retry claim, rồi thay câu khuôn mẫu",
+   "maps_to": "DeYoung 2020 / Atanasova 2023 (khái niệm trung thực); định nghĩa D1-D3 của M3 là thiết kế dự án"
+  },
+  "Cv": {
+   "name": "thiếu coverage",
+   "severity": "S2 nếu mục bắt buộc (rõ ủng hộ, mạng đồng tử, mắt/đồng tử REQUIRED), S3 với mục khác",
+   "action": "mã chèn câu khuôn mẫu cho mục thiếu (tất định); không gửi LLM sửa",
+   "maps_to_explingo": "completeness"
+  },
+  "P": {
+   "name": "trình bày",
+   "severity": "S3",
+   "examples": [
+    "độ dài",
+    "lặp mã/câu",
+    "từ lặp",
+    "thuật ngữ nội bộ",
+    "quá nhiều mã trong một câu"
+   ],
+   "action": "cảnh báo + chỉnh tất định; KHÔNG kích hoạt retry hay fallback",
+   "maps_to_explingo": "fluency/conciseness"
+  }
+ },
+ "severity_note": "S0-S3 là thang thiết kế của dự án (không có paper); dùng để ĐỊNH TUYẾN xử lý, không phải ngưỡng PASS/FAIL",
+ "allowed_numbers": {
+  "per_claim": "{value_child, value_typical, rank numbers, n_trials} của mã được dẫn + chữ số của scale_note của đặc trưng đó",
+  "global": [
+   "TASK_NUMBERS {1,2,3,4,6,16,160,30,1000}",
+   "độ tin cậy Board (num(conf,2))"
+  ],
+  "uncited_sentence": "mọi số trong gói + COHORT_NUMBERS {50,22,28} (giữ hành vi cũ; ghi vào run record)",
+  "shared_by": [
+   "prompt (liệt kê neo thang)",
+   "validator",
+   "renderer"
+  ],
+  "basis": "sửa FP 'neo thang 0' đã đo ở M2/M3 (10 chuỗi)"
+ },
+ "validator": {
+  "layers": [
+   "L1 hợp đồng (JSON/schema)",
+   "L2 claim có cấu trúc so với gói (mã, số, chiều, đặt chỗ)",
+   "L3 nhất quán cấu trúc↔văn bản cuối (round-trip)"
+  ],
+  "L3_checks": [
+   "tập mã trong văn bản cuối = tập mã của claim đã kế hoạch (cho từng mục)",
+   "mọi số trong văn bản cuối thuộc allowed_numbers và các số renderer chèn xuất hiện đúng claim",
+   "mỗi claim nằm đúng mục theo placement",
+   "phân cực từ vựng của câu không trái field direction (chỉ chặn khi trái RÕ; mơ hồ = cảnh báo)",
+   "không câu nào ngoài câu claim/boilerplate/field cố định"
+  ],
+  "independence": "Validator vận hành KHÔNG import từ cham_1b/doc_1b/nguon_1b; chỉ dùng evidence_pack/fmt_value của Reporter; logic dùng chung (nếu có) kê khai ở khai trước mục 7",
+  "template_must_pass": "template_report PHẢI qua đúng validator này với 0 lỗi chặn (kiểm bằng AC1)"
+ },
+ "rules": [
+  {
+   "id": "F1",
+   "class": "F",
+   "blocking": true,
+   "check": "code_in_pack",
+   "owner": "llm",
+   "prompt_lines": []
+  },
+  {
+   "id": "F2",
+   "class": "F",
+   "blocking": true,
+   "check": "numbers_allowed",
+   "owner": "llm",
+   "prompt_lines": []
+  },
+  {
+   "id": "F4",
+   "class": "F",
+   "blocking": true,
+   "check": "english_only",
+   "owner": "llm",
+   "prompt_lines": []
+  },
+  {
+   "id": "F5",
+   "class": "F",
+   "blocking": true,
+   "check": "schema_valid",
+   "owner": "llm",
+   "prompt_lines": []
+  },
+  {
+   "id": "Fa1",
+   "class": "Fa",
+   "blocking": false,
+   "check": "placement_matches_points_to (invariant do mã; kiểm ở L3)",
+   "owner": "code",
+   "prompt_lines": []
+  },
+  {
+   "id": "Fa3",
+   "class": "Fa",
+   "blocking": false,
+   "check": "reliability_sentence_present_for_flagged (do mã dựng; kiểm ở L3)",
+   "owner": "code",
+   "prompt_lines": []
+  },
+  {
+   "id": "Cv1",
+   "class": "Cv",
+   "blocking": false,
+   "check": "every_required_code_in_exactly_one_section (mã tự chèn)",
+   "owner": "code",
+   "prompt_lines": []
+  },
+  {
+   "id": "P2",
+   "class": "P",
+   "blocking": false,
+   "check": "duplicate_or_repeated",
+   "owner": "code",
+   "prompt_lines": []
+  },
+  {
+   "id": "P3",
+   "class": "P",
+   "blocking": false,
+   "check": "jargon_list",
+   "params": {
+    "patterns": "JARGON v5.1 + DFA, MSD, alpha, gamma, classifier, coefficient of variation, risk_up"
+   },
+   "owner": "code",
+   "prompt_lines": []
+  },
+  {
+   "id": "P4",
+   "class": "P",
+   "blocking": false,
+   "check": "max_codes_per_sentence",
+   "params": {
+    "value": 3,
+    "basis": "design"
+   },
+   "owner": "code",
+   "prompt_lines": []
+  },
+  {
+   "id": "F3",
+   "class": "F",
+   "owner": "llm",
+   "blocking": true,
+   "check": "direction_check_F3 (semantics)",
+   "prompt_lines": [
+    "L1",
+    "L4"
+   ]
+  },
+  {
+   "id": "Fa2",
+   "class": "Fa",
+   "owner": "llm",
+   "blocking": true,
+   "check": "mechanism_Fa2 (semantics)",
+   "prompt_lines": [
+    "L1",
+    "L5"
+   ]
+  },
+  {
+   "id": "Fa4",
+   "class": "Fa",
+   "owner": "llm",
+   "blocking": false,
+   "check": "diagnosis_Fa4 (semantics)",
+   "prompt_lines": [
+    "L10"
+   ]
+  },
+  {
+   "id": "G2",
+   "class": "Cv",
+   "owner": "code",
+   "blocking": false,
+   "check": "integrated_rationale cites >=1 code; nếu thiếu, mã gắn mã của claim ủng hộ mạnh nhất (thay V04)",
+   "prompt_lines": [
+    "L7"
+   ]
+  },
+  {
+   "id": "G3",
+   "class": "F",
+   "owner": "llm",
+   "blocking": true,
+   "check": "rationale/uncertainty/recommendation digits ⊆ number_rule_N (thay V16)",
+   "prompt_lines": [
+    "L7",
+    "L8"
+   ]
+  },
+  {
+   "id": "G4",
+   "class": "Cv",
+   "owner": "code",
+   "blocking": false,
+   "check": "tất cả claim ủng hộ được lập; claim nhẹ không bị loại (thay V27 bằng cấu trúc: pack-only-weak là tính chất của gói)",
+   "prompt_lines": []
+  },
+  {
+   "id": "P1",
+   "class": "P",
+   "owner": "code",
+   "blocking": false,
+   "check": "length_report_words (đo)",
+   "params": {
+    "target_words": 450,
+    "basis": "design"
+   },
+   "prompt_lines": []
+  }
+ ],
+ "post_processing": {
+  "order": [
+   "normalize_keys",
+   "parse_contract",
+   "render_numbers",
+   "plan_insert_missing_required_claims",
+   "grouping/merge",
+   "tidy (lặp, từ lặp)"
+  ],
+  "rules": [
+   "MỌI bước tất định, ghi vào run record (tên bước, claim bị đổi, trước/sau sha)",
+   "KHÔNG xoá nội dung đúng (bỏ P05 của v5.1); gộp thay vì xoá",
+   "bước chạy TRƯỚC khi kiểm validator để LLM không bị bắt sửa thứ mã làm được"
+  ]
+ },
+ "retry": {
+  "unit": "claim (hoặc trường: rationale, uncertainty, recommendation, intervention k)",
+  "request": "một lời gọi chỉ chứa các unit lỗi: hàng gói của unit, lời cũ, danh sách lỗi (id luật + mô tả), yêu cầu 'sửa CHỈ các lỗi, giữ nguyên phần còn lại'; unit đúng KHÔNG được gửi lại",
+  "max_rounds_per_unit": {
+   "value": 2,
+   "basis": "ngân sách thiết kế; số liệu c4 (nháp TB 4,9→3,6 ở vòng 3 rồi phẳng) chỉ gợi ý bão hoà, không chứng minh"
+  },
+  "stop_conditions": [
+   "unit hết lỗi chặn",
+   "hết ngân sách",
+   "text băm trùng bản trước (vòng lặp)",
+   "tập khoá lỗi không co lại sau một vòng"
+  ],
+  "new_error_detection": "khoá lỗi = (rule_id, unit, mã); khoá không có ở vòng trước = lỗi MỚI, ghi lại; nếu bản mới có lỗi chặn nặng hơn bản tốt nhất thì khôi phục bản tốt nhất",
+  "best_so_far": "giữ bản của unit có (số lỗi S1, số lỗi S2) nhỏ nhất theo thứ tự từ điển",
+  "cache": "khoá = sha256(model, system, user, extra_body, run_salt); lời gọi có khoá trùng trong CÙNG run là lỗi LoopDetected (không phát lại); replay offline đọc run record, không đọc cache theo khoá",
+  "fallback_after": "unit còn lỗi S1/S2 -> câu khuôn mẫu do mã dựng cho unit đó (source=template_claim). Chỉ khi JSON hợp đồng không parse được sau 1 vòng sửa hợp đồng hoặc LLM không khả dụng -> template toàn báo cáo (source=template_full)"
+ },
+ "fallback": {
+  "source_values": [
+   "llm",
+   "llm+template_claims",
+   "template_full"
+  ],
+  "report_level": "báo n_template_claims/n_claims; không có ngưỡng PASS/FAIL",
+  "template": "dựng từ gói, qua cùng validator (không còn 40/40 vi phạm MODEL_TALK)"
+ },
+ "run_record": {
+  "format": "JSON Lines, một dòng/sự kiện, append-only, chmod a-w sau khi lượt kết thúc",
+  "run_header": {
+   "run_id": "str",
+   "started_at": "đồng hồ máy (date) ISO",
+   "code_sha1": {
+    "reporter_v6": "",
+    "spec": "",
+    "llm_py": "",
+    "validator": ""
+   },
+   "spec_sha1": "",
+   "env": "toàn bộ biến MASADHD_*/LLM_* hiệu lực",
+   "model": "",
+   "temperature": "",
+   "seed": "null nếu không có",
+   "extra_body": "",
+   "run_salt": "",
+   "cache_dir": "",
+   "arm": "tên cấu hình ablation",
+   "repeat_index": "int",
+   "split": "dev|heldout",
+   "case_list_sha1": "",
+   "max_tokens": "",
+   "timeout_s": "",
+   "max_retries": "",
+   "model_returned": "model id do dịch vụ trả về",
+   "llm_base_url_host": "chỉ host, không khoá",
+   "lib_versions": "python, openai, numpy..."
+  },
+  "case_record": {
+   "case_id": "",
+   "pack_sha1": "",
+   "board_sha1": "",
+   "stages": [
+    {
+     "stage": "raw|post|retry_k|fallback|final",
+     "unit": "claim id/trường|all",
+     "prompt_sha1": "",
+     "cache_key": "",
+     "cached": "bool",
+     "tokens_prompt": "",
+     "tokens_completion": "",
+     "latency_s": "",
+     "finish_reason": "",
+     "response_sha1": "",
+     "draft_sha1": "",
+     "errors": [
+      {
+       "rule_id": "",
+       "class": "F|Fa|Cv|P|V",
+       "severity": "S0-S3",
+       "unit": "",
+       "code": "",
+       "evidence": "đoạn trích ≤120 ký tự"
+      }
+     ],
+     "fixed_keys": [],
+     "persist_keys": [],
+     "new_keys": [],
+     "decision": "accept|retry|restore_best|claim_fallback|report_fallback",
+     "decision_reason": "",
+     "post_steps": [
+      {
+       "name": "",
+       "units_changed": [],
+       "before_sha1": "",
+       "after_sha1": ""
+      }
+     ],
+     "prompt_blob": "sha1 -> blobs/",
+     "response_blob": "sha1 -> blobs/",
+     "max_tokens": ""
+    }
+   ],
+   "final": {
+    "report_sha1": "",
+    "source": "llm|llm+template_claims|template_full",
+    "n_claims": "",
+    "n_template_claims": "",
+    "words": "",
+    "per_claim_source": {
+     "<E#>": "llm|template"
+    },
+    "blocking_errors_final": [],
+    "warnings_final": []
+   }
+  },
+  "replay": "replay offline đọc blobs (phản hồi thô), KHÔNG đọc cache theo khoá; thiếu blob => CHƯA XÁC MINH",
+  "blobs": "prompt và phản hồi thô ghi vào thư mục blobs/<sha1> (nội dung đầy đủ, chmod a-w); stage có prompt_blob, response_blob"
+ },
+ "open_design_values": {
+  "note": "mọi giá trị dưới đây là định nghĩa thiết kế, không có căn cứ paper; đổi chỉ qua addendum",
+  "values": [
+   "max_codes_per_sentence=3",
+   "target_words=450",
+   "max_rounds_per_unit=2",
+   "thang S0-S3",
+   "REQUIRED set",
+   "câu cờ độ tin cậy cố định",
+   "board_text_policy",
+   "rule_priority",
+   "N rule (uncited chặt hơn v5.1)",
+   "mechanism patterns"
+  ]
+ },
+ "supersedes": "reporter_spec_v6_draft1.json (e4ce9d07), giữ nguyên, không xoá",
+ "prompt": {
+  "principle": "Mọi chữ của prompt gửi LLM nằm trong mục này. Mỗi dòng mệnh lệnh có `covers` = danh sách rule id mà dòng đó ngăn LLM vi phạm. Kiểm tự động bắt buộc: (1) mọi rule có owner=llm phải được >=1 dòng `covers`; (2) mọi dòng mệnh lệnh phải có `covers` không rỗng hoặc `covers_note`; (3) prompt do hàm render(spec, pack, board) sinh, không có chuỗi prompt viết tay ngoài spec.",
+  "board_text_policy": {
+   "include": [
+    "integrated_rationale",
+    "intervention_suggestions",
+    "uncertainty_note",
+    "recommendation"
+   ],
+   "exclude": [
+    "converging_evidence",
+    "conflicting_evidence"
+   ],
+   "reason": "đặt mục do mã quyết định theo points_to; không bảo LLM 'diễn đạt lại từng mục Board theo thứ tự' (mâu thuẫn NN1 với V11/V12). Phần giới hạn Board nêu qua câu cờ độ tin cậy do mã dựng và uncertainty_note",
+   "basis": "design",
+   "risk": "mất nội dung 'limitations' của Board trong hai danh sách bị loại; đo bằng ablation S1a vs B1 (không có paper)"
+  },
+  "system": "You write ADHD screening-support notes for CLINICIANS. You do NOT diagnose and you must NOT change the conclusion. Use only the evidence pack. Write plain, natural English in short sentences. Return JSON only.",
+  "task_description": "TASK string của v5.1 (Sternberg visuospatial working-memory task), chép nguyên văn từ reporter.py v5.1 dòng 69-73; thay đổi chỉ qua addendum",
+  "pack_table": {
+   "columns": [
+    "code",
+    "area",
+    "what it measures",
+    "finding in plain words",
+    "child value",
+    "control typical",
+    "rank",
+    "group direction (points_to)",
+    "strength",
+    "reliability flag",
+    "scale note"
+   ],
+   "source": "evidence_pack v5.1; không đổi dữ liệu, chỉ liệt kê cột"
+  },
+  "fixed_conclusion_line": "FIXED CONCLUSION (copy, do not argue): {LEVEL}; system confidence {conf}; agreement {agreement}.",
+  "lines": [
+   {
+    "id": "L1",
+    "text": "Write ONE text for each CLAIM UNIT listed below, 1-2 short sentences, describing what the child did using the FINDING column. Do not add details the FINDING does not state.",
+    "covers": [
+     "F3",
+     "Fa2"
+    ]
+   },
+   {
+    "id": "L2",
+    "text": "Cite the unit's codes inside its text, like [E3][E5]. Use only codes of that unit.",
+    "covers": [
+     "F1"
+    ]
+   },
+   {
+    "id": "L3",
+    "text": "Write numbers only through slots such as {E3.child} {E3.typical} {E3.rank}; never type any other number.",
+    "covers": [
+     "F2"
+    ]
+   },
+   {
+    "id": "L4",
+    "text": "Set direction to higher, lower or none exactly as the unit's group direction table says, and word the sentence the same way (more/less than control children).",
+    "covers": [
+     "F3"
+    ]
+   },
+   {
+    "id": "L5",
+    "text": "Do not describe how the scoring system works and do not mention models, scores, or statistics; the system adds those sentences.",
+    "covers": [
+     "Fa2",
+     "P3"
+    ]
+   },
+   {
+    "id": "L6",
+    "text": "English only. No variable names, no z-scores, percentiles, AUC, SHAP, DFA, MSD, alpha, gamma, 'feature'.",
+    "covers": [
+     "F4",
+     "P3"
+    ]
+   },
+   {
+    "id": "L7",
+    "text": "integrated_rationale: 3-5 sentences saying WHY the conclusion was reached, citing codes, no numbers except the confidence.",
+    "covers": [
+     "F2",
+     "F1",
+     "G2",
+     "G3"
+    ]
+   },
+   {
+    "id": "L8",
+    "text": "uncertainty_note: 1-2 sentences; recommendation: 1 sentence; no numbers other than the confidence and task facts.",
+    "covers": [
+     "F2",
+     "G3"
+    ]
+   },
+   {
+    "id": "L9",
+    "text": "intervention_suggestions: keep the board's suggestions and priorities in plain words; each reason cites codes.",
+    "covers": [
+     "F1",
+     "F5"
+    ]
+   },
+   {
+    "id": "L10",
+    "text": "Do not diagnose: use 'suggests', 'is consistent with', 'needs further assessment'.",
+    "covers": [
+     "Fa4"
+    ]
+   },
+   {
+    "id": "L11",
+    "text": "Return JSON with exactly the keys of the contract below.",
+    "covers": [
+     "F5"
+    ]
+   }
+  ],
+  "covers_note": {
+   "Fa1": "invariant do mã, LLM không thể vi phạm",
+   "Fa3": "invariant do mã",
+   "Cv1": "mã tự chèn",
+   "P1": "đo, không phải mệnh lệnh",
+   "P2": "tidy tất định",
+   "P4": "mã gom"
+  },
+  "example_json": "ví dụ tối thiểu với mã giả, sinh từ cùng hàm render; ví dụ KHÔNG được chứa số thật của ca nào"
+ },
+ "rule_priority": {
+  "order_highest_first": [
+   "F (factuality)",
+   "Fa (placement/faithfulness, owner=code)",
+   "Cv (mọi mục bắt buộc có mặt đúng một mục)",
+   "P-group-purity (không trộn nhóm trong một câu)",
+   "P-codes-per-sentence (<=3)",
+   "P-conflicting-cap (<=5 mục)",
+   "P-length"
+  ],
+  "yield_rule": "luật thấp nhường luật cao; khi nhường, ghi lỗi P tương ứng vào warnings của báo cáo (không chặn, không retry)",
+  "conflicting_cap_procedure": "xếp claim conflicting theo (group, points_to); nếu số mục >5 thì gộp mục nhỏ nhất vào mục kề cùng points_to (trộn group, ghi nhường group-purity); nếu vẫn >5 thì cho phép >5 và ghi nhường cap; không bao giờ xoá claim",
+  "evidence": "reviewer G1 S-2: 7/50 gói (2 dev, 5 held-out ở split v1) có 6 tổ hợp (group,points_to); 15/50 khi áp <=3 mã/câu → luật cũ vô nghiệm; dưới thứ tự này luôn có nghiệm vì chỉ luật P nhường",
+  "satisfiability_test": "AC1(b) chạy renderer trên MỌI gói dev + gói tổng hợp cực đoan; KHÔNG chạy trên held-out trước khi đóng băng (K-4)"
+ },
+ "semantics": {
+  "tokenization": "số: regex \\d+(?:[.,]\\d+)?, bỏ [E#] trước khi tách, ',' -> '.'; so khớp bằng chuỗi chuẩn hoá HOẶC bằng nhau về giá trị float (dung sai 1e-9)",
+  "sentence_split": "(?<=[.!?])\\s+(?=[A-Z])",
+  "number_rule_N": {
+   "cited_text": "chữ số của mọi mã được dẫn trong chính text (child/typical/comparison/n_trials/model_reliance) + chữ số scale_note của đặc trưng đó + TASK_NUMBERS + độ tin cậy Board",
+   "uncited_text": "chỉ TASK_NUMBERS + COHORT_NUMBERS + độ tin cậy Board (chặt hơn v5.1, vốn cho mọi số trong gói)",
+   "integrated_rationale": "chỉ độ tin cậy Board",
+   "typed_digits_vs_slots": "gõ tay số ĐÚNG tập cho phép là hợp lệ (F2 không bắt); cảnh báo P (không dùng ô giữ chỗ) để G-5 nhúng chuỗi lịch sử được"
+  },
+  "direction_check_F3": {
+   "lexicon": "UP/DOWN của reporter.py v5.1 dòng 588-589",
+   "strip_before_matching": [
+    "RANK phrases",
+    "cụm mức rủi ro: (higher|lower) (risk|probability|likelihood)",
+    "đoạn trong ngoặc (child vs typical)"
+   ],
+   "clearly_opposite": "sau khi lọc, câu chứa >=1 từ của một cực, 0 từ cực kia, không có phủ định (not|no|n't|never|without), và field direction != none; VÀ cực đó ngược field direction → lỗi F chặn",
+   "ambiguous": "cả hai cực, hoặc có phủ định → cảnh báo, không chặn",
+   "field_equals_pack": "direction LLM != direction của gói (kể cả none vs higher/lower) → lỗi F chặn"
+  },
+  "mechanism_Fa2": {
+   "blocking_patterns": [
+    "\\b(the|our|this|scoring|AI|statistical|machine[- ]learning) model\\b",
+    "neural network",
+    "classifier",
+    "\\bmodel(?:'s)? (?:relied|weights?|contributions?)\\b"
+   ],
+   "warning_patterns": [
+    "\\bmodels?\\b (bare)"
+   ],
+   "note": "'model' trần chỉ là cảnh báo vì FP đã biết (V21); câu do mã dựng được miễn"
+  },
+  "diagnosis_Fa4": {
+   "patterns": [
+    "\\b(has|have|diagnosed with|suffers from) ADHD\\b"
+   ],
+   "blocking": false,
+   "action": "cảnh báo + đưa vào mẫu kiểm"
+  },
+  "required_set": "REQUIRED = mục có feature bắt đầu bằng VISIBLE (gaze_levy_, gaze_off_grid_rate, gaze_dist_center_mean) hoặc pupil_ hoặc choiphase_, hoặc strength=='rõ' và points_to==phía kết luận, hoặc có model_reliance. Mã lập claim cho MỌI mục không-added của gói (không chỉ REQUIRED); mục added → other_observations. Hệ quả: coverage Gate 2/3 trên v6 gần hằng theo gói",
+  "L3_rule_ids": {
+   "L3a": "tập mã văn bản cuối = tập mã kế hoạch (Cv, owner=code)",
+   "L3b": "số render có trong văn bản cuối (owner=code)",
+   "L3c": "claim đúng mục (Fa1, owner=code)",
+   "L3d": "phân cực (F3)",
+   "L3e": "không câu lạ ngoài claim/boilerplate (owner=code)"
+  }
+ },
+ "analysis_labels": {
+  "V": "false positive của validator: nhãn phân tích OFFLINE (không nhận biết được lúc chạy); không phải lớp định tuyến",
+  "basis": "design"
+ },
+ "routing": {
+  "owner_code_violation": "vi phạm rule owner=code ở L3 là LỖI MÃ: dừng ca, ghi code_error vào run record, KHÔNG retry/fallback LLM",
+  "owner_llm_violation": "định tuyến theo taxonomy (retry theo unit → claim fallback)"
+ },
+ "trace_old_rules": {
+  "V01": "giữ (F5)",
+  "V02": "giữ (F5)",
+  "V03": "đổi: mã luôn lập claim → không còn; schema vẫn kiểm (F5)",
+  "V04": "thay bằng G2 (mã gắn mã nếu thiếu)",
+  "V05": "giữ (F5)",
+  "V06": "giữ: domain do mã gán (owner=code)",
+  "V07": "giữ (F1)",
+  "V08": "chuyển mã: mỗi claim luôn có mã",
+  "V09": "giữ + sửa FP: N rule với neo SCALE (F2)",
+  "V10": "giữ + sửa FP: F3 với lọc RISK, clearly_opposite",
+  "V11": "chuyển mã: đặt mục theo points_to (Fa1)",
+  "V12": "chuyển mã: cờ độ tin cậy do mã dựng (Fa3); Fa1 đặt mục",
+  "V13": "chuyển mã: mọi claim ủng hộ được lập (G4)",
+  "V14": "hạ: P2 cảnh báo; mã không lặp mã giữa mục",
+  "V15": "chuyển mã: ô giữ chỗ số + chèn tất định",
+  "V16": "thay bằng G3",
+  "V17": "chuyển mã: Cv1 (REQUIRED + mọi mục không-added)",
+  "V18": "chuyển mã: câu mạng do mã dựng",
+  "V19": "chuyển mã: other_observations do mã gom",
+  "V20": "hạ: P1 đo, không chặn (không có căn cứ paper cho 562)",
+  "V21": "thu hẹp: Fa2 chặn mẫu cụ thể; 'model' trần = cảnh báo",
+  "V22": "giữ (F4)",
+  "V23": "hạ: P2 (FP đã biết 'that that')",
+  "V24": "hạ: P3 cảnh báo (+ mở rộng danh sách)",
+  "V25": "hạ: P cap nhường theo rule_priority",
+  "V26": "chuyển mã: Fa3 câu cờ cố định",
+  "V27": "thay bằng G4 (cấu trúc); mất kiểm 'only-weak' dạng chặn — ghi nhận",
+  "V28": "giữ (cảnh báo)",
+  "P01": "giữ",
+  "P02": "giữ (dedup) ở mức mã",
+  "P03": "đổi: chạy TRƯỚC validator, từng bước ghi log",
+  "P04": "gộp vào mã dựng câu mạng",
+  "P05": "BỎ (xoá nội dung): gộp/chuyển thay vì xoá",
+  "P06": "giữ như tidy tất định, ghi log",
+  "P07": "giữ như tidy",
+  "P08": "đổi: kiểm cuối chặn lỗi owner=code",
+  "T01": "đổi: 2 vòng/unit thiết kế",
+  "T02": "đổi: chỉ gửi unit lỗi + lời cũ + lỗi + 'chỉ sửa lỗi'",
+  "T03": "đổi: best_so_far",
+  "T04": "đổi: dừng khi trùng băm/không co",
+  "T05": "đổi: ghi lỗi MỚI, khôi phục bản tốt nhất",
+  "T06": "đổi: khoá cache có run_salt; LoopDetected",
+  "T07": "đổi: tách lớp, chỉ F/Fa ép LLM",
+  "F1": "đổi: fallback cấp claim",
+  "F2": "đổi: template qua cùng validator",
+  "F3": "đổi: run record ghi mọi tầng"
+ },
+ "trace_note": "bảng truy vết V01-V28 (audit dev1 8cb0f298), P01-P08, T01-T07, F1-F3; mục hạ/bỏ cần tính acceptance 'nếu P vẫn chặn' (khai trước M-A2)",
+ "sentence_provenance": {
+  "values": [
+   "llm",
+   "code",
+   "template"
+  ],
+  "rule": "mỗi câu của báo cáo cuối có source; ghi vào run record final.per_sentence_source; baseline: mọi câu = llm nếu source=llm, template nếu source=template"
+ }
+}

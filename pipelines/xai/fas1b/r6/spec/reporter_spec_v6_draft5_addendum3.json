@@ -1,0 +1,8 @@
+{"addendum": 3, "to": "reporter_spec_v6_draft5.json (khoá) + addendum1 (6a4f776e) + addendum2", "written_at": "2026-12-01 17:23:21 (date)",
+ "written_after": "phát hiện của dev2 (R6-P6): nguon_1b import agents.reporter từ pipelines/pipeline1b_choi_only (tệp đổi 30/11 ~03:20) làm doc_1b.link_class không nhận chữ LINK → link fact thành UK; cham_1b nguyên bản trên 25b56f1a 0,9291 → 0,8894 (74 link S→UK). Không đổi metric/ngưỡng; sửa điều kiện chạy evaluator (kỹ thuật)",
+ "evaluator_pin": {"rule": "MỌI lượt Gate 1/2/3 cho MỌI arm (B0,B1,B2,S1a,S1,S2,S3, R0a/R0b) dùng gói C và hàm evidence_pack/fmt_value/meaning_of/DIRECTION từ bản ĐÓNG BĂNG của reporter có sha c67e7e1f (harness dev2 gate1_harness.py, bytecheck 2298/2298); evaluator KHÔNG được import mã reporter đang sửa được (pipelines/pipeline1b_choi_only/agents/reporter.py, macadhd/agents/reporter.py, reporter_v6/*)",
+  "applies_to_modules": ["nguon_1b (Gate 1; import evidence_pack, DIRECTION, fmt_value, meaning_of)", "eraser_1b (Gate 2; import nguon_1b và agents.specialist)", "gate3_ec/ec_score.py, gate3_iw/iw_cov.py, gate3_iw/map_check.py (Gate 3; import doc_1b, eraser_1b, nguon_1b)"],
+  "specialist": "agents.specialist (pipeline1b_choi_only, be42c512, 11/11) cũng được ghim theo sha trong manifest; Specialist là bất biến của R6",
+  "mismatch_report": "kê khai là phụ thuộc evaluator↔reporter (khai trước §7, A-4): với mỗi arm báo tỉ lệ fact link ở trạng thái UK và bảng khác biệt giữa gói C ghim (c67e7e1f) và gói v5.1 mà Reporter v6 nhận (chữ LINK, mục lọc theo model_input_columns, choiphase_) để thấy trôi",
+  "tests": ["gói C ghim tái hiện Gate 1 25b56f1a = 0,9291 (đã tái hiện 2298/2298 theo dev2)", "gate2/gate3 bytecheck trên 25b56f1a (dev2)"]},
+ "technical": true}

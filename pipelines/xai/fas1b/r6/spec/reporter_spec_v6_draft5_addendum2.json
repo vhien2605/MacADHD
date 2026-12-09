@@ -1,0 +1,5 @@
+{"addendum": 2, "to": "reporter_spec_v6_draft5.json (67fb02e4, khoá) + addendum1 (6a4f776e)", "written_at": "2026-12-01 17:18:13 (date)",
+ "written_after": "kết quả bộ câu F3 niêm phong của dev2 (a8b315ca, 775e81c6); KHÔNG đổi luật F3, không đổi metric/ngưỡng",
+ "null_vs_absent": {"decision": "stage KHÔNG gọi LLM (post, fallback, final, strip...) vẫn có đủ khoá cached, tokens_prompt, tokens_completion, latency_s, finish_reason, prompt_sha1, prompt_blob, response_sha1, response_blob, cache_key, max_tokens với giá trị null (khoá hiện diện, giá trị null)", "reason": "schema ổn định cho replay và harness; vắng khoá gây phân nhánh đọc", "technical": true},
+ "F3_status": "F3 giữ NGUYÊN như khoá (r6_f3.f3_block); kết quả bộ câu niêm phong là phép đo mô tả của F3 vận hành, xem R6_P3_F3_addendum2_researcher",
+ "p4_additional_measures": ["số unit bị F3 chặn, theo một mã / nhiều mã", "tỉ lệ unit F3-chặn được retry sửa; tỉ lệ rơi về câu khuôn mẫu do F3 (tách khỏi lỗi khác)", "số F3 block chứa cụm risk-phrase (addendum1)", "tỉ lệ câu LLM dùng cụm khoá của FINDING chiều mình (mô tả: LLM có chép từ FINDING không)"]}
