@@ -110,14 +110,16 @@ Các bài khác fold / giao thức, nên bảng này chỉ để đối chiếu,
 
 Mã đánh giá đóng băng; không đặt ngưỡng PASS / FAIL.
 
-### Kết quả: run Nemotron 120B trên 3 trẻ Rojas (#3, #18, #30)
+### Kết quả: run Nemotron 120B trên 3 trẻ Rojas (#3, #23, #30)
+
+Ba trẻ chọn trong các ca hệ đoán đúng ở seed 40 (minh hoạ, không đại diện). #23 thay #18 (ca đoán sai): trẻ ADHD đoán đúng có điểm nguy cơ ở trung vị (0,725; hoà với #24, lấy mã nhỏ hơn). Board và báo cáo của #3, #30 giữ nguyên bản 06/12.
 
 | Gate | Phép đo | Kết quả |
 |---|---|---|
-| 1 · Fact | Factuality | 49 S · 1 NS · 3 UK → 0,925 |
-| 2 · Faith | Comprehensiveness ↑ | 0,208 (ngẫu nhiên 0,100), Wilcoxon p = 0,25 |
-| | Sufficiency ↓ | 0,063 (ngẫu nhiên 0,122), Wilcoxon p = 0,25 |
-| 3 · Cover | Pupil (21 mục) / Gaze (12 mục) / Hành vi (11 mục) | A 1,000 · X 1,000 / A 1,000 · X 1,000 / A 1,000 · X 0,933 |
+| 1 · Fact | Factuality | 63 S · 1 NS · 9 UK → 0,863 |
+| 2 · Faith | Comprehensiveness ↑ | 0,221 (ngẫu nhiên 0,099), Wilcoxon p = 0,25 |
+| | Sufficiency ↓ | 0,084 (ngẫu nhiên 0,163), Wilcoxon p = 0,25 |
+| 3 · Cover | Pupil (22 mục) / Gaze (13 mục) / Hành vi (12 mục) | A 1,000 · X 0,917 / A 1,000 · X 1,000 / A 1,000 · X 0,933 |
 
 Với n = 3, p không thể nhỏ hơn 0,25; đây là số phát triển, không có ý nghĩa thống kê.
 
@@ -128,7 +130,7 @@ Mỗi câu về mắt / đồng tử trong báo cáo (nguyên văn, mã `[E#]`) 
 | Trẻ | Hệ kết luận | Nhãn thật | Mắt | Đồng tử |
 |---|---|---|---|---|
 | #3 | High risk | ADHD (đúng) | 8/8 khớp | 8/8 khớp |
-| #18 | Low risk | ADHD (sai) | 8/8 khớp | 6/6 khớp |
+| #23 | High risk | ADHD (đúng) | 5/9 khớp (E9, E10 ngược với bảng) | 8/8 khớp |
 | #30 | Low risk | Đối chứng (đúng) | 9/9 khớp | 9/9 khớp |
 
 ## 6. Giới hạn và việc tiếp theo
@@ -177,6 +179,10 @@ macadhd/.venv/bin/python -m macadhd.scripts.run_oneb_full_v7_derived \
 
 # Ba Gate trên run đó
 macadhd/.venv/bin/python -B macadhd/scripts/gates_oneb_full_v7.py gate1   # gate2, gate3 tương tự
+
+# Bộ trẻ trên slide (#3, #23, #30): run 10/12, cùng script, chọn bộ trẻ bằng biến môi trường
+ONEB_RUN=macadhd/outputs/oneb_full_v7_20261210 ONEB_GATES_OUT=reports/ONEB_full_v7_20261210/gates ONEB_SUBJECTS=03,23,30 \
+    macadhd/.venv/bin/python -B macadhd/scripts/gates_oneb_full_v7.py gate1   # gate2, gate3 tương tự
 ```
 
 Bộ chấm Gate còn ghim phiên bản Python và đường dẫn tuyệt đối của các gói trong `macadhd/.venv` (`dependency_pins_A7_macadhd.json`), nên trên máy khác phải dựng lại môi trường và manifest ghim. Mạng Choi của Pupil agent huấn luyện trên Kaggle GPU, xem [`macadhd/kaggle/README.md`](../macadhd/kaggle/README.md).
