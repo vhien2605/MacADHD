@@ -242,30 +242,6 @@ def _agreement(reports: List[SpecialistReport]) -> str:
     return "low" if spread > 0.4 else "medium"
 
 
-# PIPELINE 1b (12/11/2026): MỘT ngưỡng duy nhất cho nhãn — Youden's J ước lượng trên trẻ train (fit_threshold).
-# Trước đây Board chốt nhãn ở 0,5 còn evaluate_system dùng Youden riêng -> nhãn báo cáo bác sĩ có thể khác nhãn đánh giá.
-# Gọi set_decision_threshold(fit_threshold(...)) sau khi fit agent của mỗi tập train; mặc định 0,5 nếu chưa đặt.
-DECISION_THRESHOLD = 0.5
-
-
-def set_decision_threshold(t: float) -> None:
-    global DECISION_THRESHOLD
-    DECISION_THRESHOLD = float(t)
-
-
-def fit_threshold(df_tr, y_tr, agents: dict, norms) -> float:
-    """Youden's J (max sensitivity + specificity − 1) trên điểm sum rule của chính các trẻ train."""
-    from sklearn.metrics import roc_curve
-    from .specialist import run_specialist
-    risks = []
-    for pos in df_tr.index:
-        row = df_tr.loc[pos]
-        reports = [run_specialist(agents[n], row, norms) for n in ("Pupillometry", "Oculomotor", "Behavioral")]
-        risks.append(_weighted_risk(reports)[0])
-    fpr, tpr, thr = roc_curve(np.asarray(y_tr), np.asarray(risks))
-    return float(thr[int(np.argmax(tpr - fpr))])
-
-
 def rule_based_baseline(reports: List[SpecialistReport]) -> dict:
     """Mọi con số của Board đều sinh ở đây. LLM không được đụng vào."""
     weighted, weights = _weighted_risk(reports)
@@ -278,8 +254,7 @@ def rule_based_baseline(reports: List[SpecialistReport]) -> dict:
     confidence *= 0.5 + 0.5 * mean_quality  # dữ liệu kém thì không được tự tin
 
     return {
-        "final_risk_level": "high_risk" if weighted >= DECISION_THRESHOLD else "low_risk",
-        "decision_threshold": round(DECISION_THRESHOLD, 4),
+        "final_risk_level": "high_risk" if weighted >= 0.5 else "low_risk",
         "overall_confidence": round(float(np.clip(confidence, 0.0, 1.0)), 4),
         "agreement_level": agreement,
         "weighted_risk": round(weighted, 4),

@@ -63,11 +63,6 @@ GAZE_DERIVED = ("_sd", "_cv", "_skew", "_iqr")
 # Behavioral giữ k đặc trưng ANOVA tốt nhất, chọn trên TRAIN. Cùng hiệu chỉnh tuổi Gaze: acc +0,021 / +0,025
 # trên seed 40-59 / 60-79.
 BEHAV_TOPK = 10
-# PIPELINE 1b (11/11/2026): Pupillometry chỉ dùng điểm mạng chuỗi Choi, bỏ trung bình với RF. Căn cứ
-# pipelines/pipeline1_validation/pupil_rf_vs_choi.py (cùng fold, 8 seed): hệ chỉ Choi 0,920 vs RF + Choi 0,917,
-# hiệu −0,004 [−0,029; 0,020]; SHAP RF chỉ ổn định ~30 % ca. RF vẫn được fit để giữ bằng chứng mô tả (tạm thời),
-# KHÔNG còn góp vào điểm nguy cơ / phân vị / nhãn. Thiếu điểm Choi -> quay về RF và cảnh báo như cũ.
-PUPIL_CHOI_ONLY = True
 # Pupillometry + mạng chuỗi đồng tử của Choi et al. (2023) (core/pupil_seq.py): risk = trung bình xác suất RF và
 # Choi. scripts/exp_paper_pupil.py: AUC riêng kênh 0,781 -> 0,893, thắng 7/7 seed (40-43, 60-62). Mạng cần GPU nên
 # điểm được tính sẵn theo TẬP TRẺ TRAIN (scripts/choi_jobs.py) và tra lại ở đây: trẻ ngoài tập train nhận điểm
@@ -436,8 +431,7 @@ def fit_agent(df: pd.DataFrame, y: np.ndarray, agent: AgentName,
         oof[held] = model.predict_proba(X[held])[:, 1]
         if seq:
             i = len(per_fold) - 1
-            s_ = seq[i].loc[subjects[held]].to_numpy()
-            oof[held] = s_ if PUPIL_CHOI_ONLY else (oof[held] + s_) / 2
+            oof[held] = (oof[held] + seq[i].loc[subjects[held]].to_numpy()) / 2
         seen[held] = True
 
     model = make_model(agent)
@@ -707,7 +701,7 @@ def run_specialist(agent_fit: FittedAgent, row: pd.Series, norms: pd.DataFrame,
     seq = None
     if agent_fit.seq_scores is not None and row.subject in agent_fit.seq_scores.index:
         seq = float(agent_fit.seq_scores.loc[row.subject])
-        risk = seq if PUPIL_CHOI_ONLY else (rf_risk + seq) / 2
+        risk = (rf_risk + seq) / 2
     contributions = _shap_contributions(agent_fit.model, X)[0]
     explained, phases = seq_phase_findings(agent_fit.seq_job, row.subject) if seq is not None else (None, [])
 

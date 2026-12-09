@@ -47,6 +47,12 @@ MAX_TOKENS = int(os.environ.get("MASADHD_REPORTER_MAX_TOKENS", "12000"))
 # bỏ sót), kể cả chỉ số mô tả không nằm trong mô hình (vị trí mắt). Các mục này vào mục riêng "other observations"
 # và ghi rõ không dùng để ra kết luận. Lời mô tả α/γ Lévy sửa cho đúng mức (bước dịch < 1 px/ms, không phải "nhảy").
 FULL_COVERAGE = os.environ.get("MASADHD_FULL_COVERAGE", "0") == "1"
+# số vòng sửa tối đa của LLM; không đặt = hành vi cũ (3 nếu FULL_COVERAGE, ngược lại 1)
+REPAIR_TAG = os.environ.get("MASADHD_REPORTER_REPAIR_TAG", "0") == "1"   # c5: thêm dòng "[repair round k of N]" vào lời nhắc sửa; mặc định tắt ≡ cũ
+C6 = os.environ.get("MASADHD_REPORTER_C6", "0") == "1"   # c6 (phương án C): sửa thiết kế Reporter; mặc định tắt ≡ cũ
+# (1) câu converging dẫn mục ỦNG HỘ có cờ độ tin cậy phải nêu cờ bằng từ cảnh báo (regex KHOÁ trước khi thấy kết quả)
+CAUTION = re.compile(r"\b(not stable|unstable|not (?:very )?reliable|unreliable|only \d+ turns|few turns|few trials|less (?:certain|reliable)|tentative|cautious|caution|limited)\b", re.I)
+REPAIR_ROUNDS = int(os.environ["MASADHD_REPORTER_FIX_ROUNDS"]) if os.environ.get("MASADHD_REPORTER_FIX_ROUNDS") else None
 ADD_STRONG_Z, ADD_ANY_Z, ADD_AUC, MAX_ADDED = 1.0, 1.4, 0.1, 10
 # Báo cáo phải GỌN cho bác sĩ: chỉ bắt buộc phủ đủ phần ánh nhìn THẤY ĐƯỢC trên product (đường đi của mắt trên bảng ô chấm
 # lúc chấm hiện) — các số mũ Lévy, ra ngoài lưới, xa giữa lưới. Kênh khác giữ quy tắc cũ (nêu đủ bằng chứng mạnh).
@@ -457,6 +463,14 @@ def _add(pack, seen, agent, items, row, norms):
     return pack
 
 
+def _net_opposes_numbers(e: EvidenceRef) -> bool:
+    """Mục mạng chuỗi: nhãn points_to (chiều đóng góp của mạng) ngược chiều của CHÍNH số in ra (trẻ cao/thấp hơn Ctrl × dấu AUC train)."""
+    if not e.model_reliance or e.points_to not in ("higher_risk", "lower_risk") or e.adhd_auc is None or e.comparison in ("—", None):
+        return False
+    by_numbers = "higher_risk" if e.comparison.startswith("higher") == (e.adhd_auc > .5) else "lower_risk"
+    return by_numbers != e.points_to
+
+
 def pack_table(pack: List[EvidenceRef]) -> str:
     rows = []
     for e in pack:
@@ -466,6 +480,8 @@ def pack_table(pack: List[EvidenceRef]) -> str:
         rows.append(f"[{e.id}] {e.domain} | {e.meaning} | FINDING: {e.finding} | {val} | {e.comparison} | {e.link} | "
                     f"strength: {STRENGTH_EN[e.strength]} | reliability: {e.reliability}"
                     + (f" | PUPIL-PATTERN MODEL: {e.model_reliance}" if e.model_reliance else "")
+                    + (" | NOTE: the child's own value lies on the opposite side of control children from what this group direction suggests; say that plainly"
+                       if C6 and _net_opposes_numbers(e) else "")
                     + (" | OTHER OBSERVATION (not weighed by the board" + ("" if e.in_model else "; not a model input")
                        + ")" if e.added else ""))
     return "\n".join(rows)
@@ -497,6 +513,19 @@ def board_text(board: BoardReport) -> str:
             f"Recommendation: {board.recommendation}")
 
 
+def _c6_lim() -> str:
+    return ("other limitations the board listed. An item whose group direction supports the conclusion stays in converging_evidence even when its reliability is low: say so in the same sentence (e.g. \"... but the system is not stable on this measure\")"
+            if C6 else "limitations the board listed (unstable measures, few turns)")
+
+
+def _c6_notes() -> str:
+    if not C6:
+        return ""
+    return ("\n- The board text above is background. If it lists an item under conflicting evidence but the pack's group direction says that item supports the conclusion, follow the pack."
+            "\n- When the pack has a moderate or strong item supporting the conclusion, do not let weak items be the only support you cite in converging_evidence."
+            "\n- Keep three situations apart, in plain words, and never mix them: (a) a measure that points the OPPOSITE way to the conclusion (say it points the other way); (b) a measure with NO CLEAR group direction (say the reference data did not show a clear direction, so it is not evidence either way); (c) a measure the system is LESS RELIABLE on (say it is not stable or rests on few turns). A flagged measure is still judged by its direction; an unclear measure is not an opposite one.")
+
+
 def build_prompt(board: BoardReport, pack: List[EvidenceRef], wisc_context: str = "") -> str:
     level = {"high_risk": "HIGH RISK", "low_risk": "LOW RISK"}.get(board.final_risk_level, board.final_risk_level)
     return f"""{TASK}
@@ -521,10 +550,10 @@ HOW TO MAP EACH SECTION
   1-2 sentences, grouping items of the same area and meaning.
 - conflicting_evidence -> "conflicting_evidence": signs that do NOT support the conclusion (items that look like
   typically developing children when the conclusion is high risk, or like ADHD when low risk, or items with no clear
-  link), plus limitations the board listed (unstable measures, few turns). At most 5 items.
+  link), plus {_c6_lim()}. At most 5 items.
 - intervention_suggestions -> "intervention_suggestions": keep the same suggestions and priorities, rewritten in plain
   words; the reason cites codes.
-- uncertainty_note -> "uncertainty_note"; recommendation -> "recommendation".
+- uncertainty_note -> "uncertainty_note"; recommendation -> "recommendation".{_c6_notes()}
 {_other_rule(pack)}
 WRITING RULES
 - Describe behaviour in the test using the FINDING and "what it measures" columns. Do NOT add details they do not
@@ -792,13 +821,16 @@ def direction_errors(text: str, P: Dict[str, EvidenceRef]) -> List[str]:
     return out
 
 
-def check_report(rep: Dict[str, Any], pack: List[EvidenceRef], level: str = "", extra: frozenset = frozenset(),
+def _check_report_strict(rep: Dict[str, Any], pack: List[EvidenceRef], level: str = "", extra: frozenset = frozenset(),
                  lenient: bool = False) -> List[str]:
     """Lỗi về ĐỘ ĐÚNG của bản báo cáo so với gói bằng chứng (tiếng Anh để gửi lại LLM). Rỗng = đạt."""
     P = {e.id: e for e in pack}
     errs = []
     obs = [o for o in rep.get("converging_evidence", []) if isinstance(o, dict)]
     ivs = [i for i in rep.get("intervention_suggestions", []) if isinstance(i, dict)]
+    for i in rep.get("intervention_suggestions", []) or []:   # c6 (P10): phần tử không phải đối tượng bị lọc im lặng ở trên
+        if not isinstance(i, dict):
+            errs.append(f"intervention_suggestions: not an object: “{str(i)[:60]}”")
     texts = [("integrated_rationale", rep.get("integrated_rationale", ""))]
     texts += [("converging_evidence", o.get("text", "")) for o in obs]
     texts += [("conflicting_evidence", t) for t in rep.get("conflicting_evidence", [])]
@@ -891,6 +923,17 @@ def check_report(rep: Dict[str, Any], pack: List[EvidenceRef], level: str = "", 
         bad = [i for i in CITE.findall(t if isinstance(t, str) else "") if i in P and P[i].points_to == same]
         if bad:
             errs.append(f"conflicting_evidence: {bad} SUPPORT the conclusion, they are not conflicting evidence")
+    if C6:
+        for o in obs:   # (1) mục ủng hộ có cờ ở converging: nêu cờ bằng lời
+            ids_o = [i for i in CITE.findall(o.get("text", "")) if i in P]
+            flagged = [i for i in ids_o if P[i].points_to == same and not P[i].added and P[i].reliability != "normal"]
+            if flagged and not CAUTION.search(CITE.sub("", o.get("text", ""))):
+                errs.append(f"converging_evidence: {flagged} are flagged ({P[flagged[0]].reliability}) — say so in the same sentence "
+                            f"(e.g. 'but the system is not stable on this measure'): “{o.get('text', '')[:80]}”")
+        # (5) mục nhẹ không là bằng chứng ủng hộ duy nhất — chỉ khi pack CÓ mục ủng hộ không nhẹ
+        cs = {i for o in obs for i in CITE.findall(o.get("text", "")) if i in P and P[i].points_to == same and not P[i].added}
+        if same and cs and all(P[i].strength == "nhẹ" for i in cs) and any(e.points_to == same and not e.added and e.strength != "nhẹ" for e in pack):
+            errs.append("converging_evidence: only weak items support the conclusion; also cite a moderate or strong supporting item")
     doms = set(DOMAIN.values())
     for o in obs:
         if o.get("domain") not in doms:
@@ -924,6 +967,47 @@ def check_report(rep: Dict[str, Any], pack: List[EvidenceRef], level: str = "", 
         if bad:
             errs.append(f"{part}: numbers not found in the cited evidence {sorted(bad)} in “{t[:80]}”")
     return errs
+
+
+# --- c5 (khai trước e968c4a2 §2): nới các họ lỗi HÌNH THỨC có tham số; mặc định rỗng ≡ cũ ---------------------------------
+# MASADHD_CHECK_RELAX="LEN,DUP,NUMREQ,COV,STYLE,SUPPORTFLAG" (tập con). Nhóm đúng/trung thành và lược đồ KHÔNG nới được, trừ SUPPORTFLAG:
+# SUPPORTFLAG = lỗi "conflicting_evidence … SUPPORT the conclusion" được bỏ NẾU mọi mục bị nêu đều mang cờ độ tin cậy (reliability != "normal":
+# "not stable"/"only N turns") — khớp lời dặn của prompt "limitations (unstable measures, few turns) → conflicting".
+_FAMILIES = [
+    ("LEN", r"^length:"),
+    ("DUP", r"^duplicate:|each OTHER OBSERVATION item must be described ONCE"),
+    ("NUMREQ", r": no numbers for "),
+    ("COV", r"^coverage:|every OTHER OBSERVATION item must appear|converging_evidence: strong evidence not mentioned"),
+    ("STYLE", r": repeated word |integrated_rationale: words only|conflicting_evidence: at most 5 items"),
+]
+RELAX = frozenset(f for f in os.environ.get("MASADHD_CHECK_RELAX", "").replace(" ", "").split(",") if f)
+_VALID = {f for f, _ in _FAMILIES} | {"SUPPORTFLAG"}
+assert RELAX <= _VALID, f"MASADHD_CHECK_RELAX: họ không hợp lệ {sorted(RELAX - _VALID)}"
+
+
+def error_family(e: str) -> str:
+    for f, rx in _FAMILIES:
+        if re.search(rx, e):
+            return f
+    return ""   # nhóm giữ nguyên (đúng/trung thành, lược đồ)
+
+
+def check_report(rep: Dict[str, Any], pack: List[EvidenceRef], level: str = "", extra: frozenset = frozenset(),
+                 lenient: bool = False) -> List[str]:
+    errs = _check_report_strict(rep, pack, level, extra, lenient)
+    if not RELAX:
+        return errs
+    P = {e.id: e for e in pack}
+
+    def keep(e: str) -> bool:
+        if error_family(e) in RELAX:
+            return False
+        if "SUPPORTFLAG" in RELAX and " SUPPORT the conclusion" in e:
+            ids = re.findall(r"E\d+", e.split(" SUPPORT the conclusion")[0])
+            if ids and all(i in P and P[i].reliability != "normal" for i in ids):
+                return False
+        return True
+    return [e for e in errs if keep(e)]
 
 
 def _say(e: EvidenceRef) -> str:
@@ -983,6 +1067,8 @@ def fix_structure(rep: Dict[str, Any], pack: List[EvidenceRef], level: str) -> T
     rep["converging_evidence"] = conv
     conf = []
     # tách câu: một mục "conflicting" hay gộp nhiều câu, có câu ủng hộ kết luận lẫn vào (trẻ 30, Nemotron-3.5)
+    rep["conflicting_evidence"] = [t if isinstance(t, str) else (str(t.get("text", "")) if isinstance(t, dict) else str(t))
+                                   for t in rep["conflicting_evidence"]]   # c6 (7): phần tử không phải chuỗi gây TypeError ở " ".join
     pieces = [x for t in rep["conflicting_evidence"]
               for x in (re.split(r"(?<=[.!?])\s+(?=[A-Z])", t) if isinstance(t, str) and len(set(CITE.findall(t))) > 1 else [t])]
     for t in pieces:
@@ -1113,26 +1199,53 @@ def template_report(board: BoardReport, pack: List[EvidenceRef]) -> Dict[str, An
     }
 
 
+def _dedup(rep: Dict[str, Any], pack: List[EvidenceRef]) -> Tuple[Dict[str, Any], int]:
+    """c6 (6): bỏ câu/mục lặp tất định TRƯỚC check_report. Giữ lần xuất hiện đầu (converging trước conflicting); chỉ bỏ khi MỌI mã của
+    câu đã xuất hiện ở chỗ trước (nên không bao giờ xoá mã duy nhất của một mục). Không đụng câu không có mã."""
+    P = {e.id for e in pack}
+    seen, n = set(), 0
+    conv = []
+    for o in rep.get("converging_evidence", []) or []:
+        ids = {i for i in CITE.findall(o.get("text", "")) if i in P} if isinstance(o, dict) else set()
+        if ids and ids <= seen:
+            n += 1; continue
+        seen |= ids; conv.append(o)
+    conf = []
+    for t in rep.get("conflicting_evidence", []) or []:
+        ids = {i for i in CITE.findall(t) if i in P} if isinstance(t, str) else set()
+        if ids and ids <= seen:
+            n += 1; continue
+        seen |= ids; conf.append(t)
+    return ({**rep, "converging_evidence": conv, "conflicting_evidence": conf} if n else rep), n
+
+
 def run_reporter(board: BoardReport, reports: List[SpecialistReport], row, norms, llm=None,
                  wisc_context: str = "", train=None) -> ClinicalReport:
     pack = evidence_pack(reports, row, norms, train)
     conf = frozenset({num(board.overall_confidence, 2)})   # số được chép từ Board
+    n_dedup = 0
     rep, source, rounds, errs = None, "template", 0, []   # errs: lỗi của bản LLM cuối cùng
     if llm is not None and getattr(llm, "available", False):
         user = build_prompt(board, pack, wisc_context)
         rep = normalize_keys(llm.complete_json(SYSTEM, user, max_tokens=MAX_TOKENS))
+        if C6 and rep:
+            rep, nd = _dedup(rep, pack); n_dedup += nd
         source = "llm"
         errs = check_report(rep, pack, board.final_risk_level, conf) if rep else ["LLM returned no JSON"]
         # độ bao phủ đầy đủ là ràng buộc khó hơn: cho thêm vòng sửa (mỗi vòng sửa trên bản MỚI NHẤT)
-        for _ in range(3 if FULL_COVERAGE else 1):
+        for _ in range(REPAIR_ROUNDS if REPAIR_ROUNDS is not None else (3 if FULL_COVERAGE else 1)):
             if not (errs and rep):
                 break
             rounds += 1
             fix = (user + "\n\nYOUR PREVIOUS ANSWER:\n" + str(rep) + "\n\nIT BREAKS THESE RULES. FIX ALL OF THEM AND "
                    "RETURN THE FULL JSON AGAIN:\n- " + "\n- ".join(errs[:15]))
+            if REPAIR_TAG:   # c5 §4: dòng cố định trung tính làm khoá cache mỗi vòng khác nhau
+                fix += f"\n\n[repair round {rounds} of {REPAIR_ROUNDS if REPAIR_ROUNDS is not None else (3 if FULL_COVERAGE else 1)}]"
             rep2 = normalize_keys(llm.complete_json(SYSTEM, fix, max_tokens=MAX_TOKENS))
             if not rep2:
                 break
+            if C6:
+                rep2, nd = _dedup(rep2, pack); n_dedup += nd
             rep, errs = rep2, check_report(rep2, pack, board.final_risk_level, conf)
     fixed_notes = []
     if FULL_COVERAGE and rep and errs:
@@ -1188,4 +1301,5 @@ def run_reporter(board: BoardReport, reports: List[SpecialistReport], row, norms
         uncertainty=str(rep.get("uncertainty_note", "")), recommendation=str(rep.get("recommendation", "")),
         model=(getattr(llm, "model", "") if source == "llm" else "template"),
         evidence=pack, source=source, repair_rounds=rounds, check_errors=errs, llm_errors=llm_errors,
-        style_warnings=style_warnings(rep, pack) + [f"structure fixed: {n}" for n in fixed_notes])
+        style_warnings=style_warnings(rep, pack) + [f"structure fixed: {n}" for n in fixed_notes]
+                        + ([f"c6 dedup: {n_dedup}"] if n_dedup else []))

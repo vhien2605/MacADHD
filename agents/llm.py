@@ -181,6 +181,7 @@ class LLMClient:
         self.n_cached = 0
         self.n_failed = 0
         self.n_key_switch = 0
+        self._tl = threading.local()   # siêu dữ liệu từng lời gọi theo luồng (không ảnh hưởng cache/khoá/prompt)
         self.clients = [OpenAI(api_key=k, base_url=self.base_url, timeout=REQUEST_TIMEOUT, max_retries=0) for k in keys]
         self._key_idx = 0
         self._key_lock = threading.Lock()
@@ -220,6 +221,18 @@ class LLMClient:
             # chỉ thêm vào khoá khi có tham số riêng -> khoá cache của các lượt cũ giữ nguyên
             f"{chr(10) + json.dumps(EXTRA_BODY, sort_keys=True) if EXTRA_BODY else ''}".encode()).hexdigest()[:24]
         return CACHE_DIR / f"{digest}.json"
+
+    def begin_meta(self) -> None:
+        """Xoá nhật ký lời gọi của luồng hiện tại (gọi trước mỗi ca)."""
+        self._tl.calls = []
+
+    def take_meta(self) -> list:
+        return list(getattr(self._tl, "calls", []))
+
+    def _log_meta(self, **kw) -> None:
+        if not hasattr(self._tl, "calls"):
+            self._tl.calls = []
+        self._tl.calls.append(kw)
 
     @staticmethod
     def _retry_after(exc: Exception) -> float:
@@ -316,6 +329,7 @@ class LLMClient:
         cache_file = self._cache_path(system, user)
         if self.use_cache and cache_file.exists():
             self.n_cached += 1
+            self._log_meta(cache=cache_file.stem, cached=True)
             return json.loads(cache_file.read_text(encoding="utf8"))
 
         tried = {self._key_idx}
@@ -349,6 +363,14 @@ class LLMClient:
                 if HEARTBEAT:
                     print(f"  [LLM] {time.strftime('%H:%M:%S')} nhận phản hồi sau {time.time() - t_req:.0f}s", flush=True)
                 self._note_budget(raw.headers, response)
+                _u = getattr(response, "usage", None)
+                _d = getattr(_u, "completion_tokens_details", None)
+                self._log_meta(cache=cache_file.stem, cached=False, attempt=attempt, max_tokens=max_tokens,
+                               finish_reason=response.choices[0].finish_reason,
+                               prompt_tokens=getattr(_u, "prompt_tokens", None),
+                               completion_tokens=getattr(_u, "completion_tokens", None),
+                               reasoning_tokens=getattr(_d, "reasoning_tokens", None),
+                               seconds=round(time.time() - t_req, 1))
                 parsed = extract_json_object(response.choices[0].message.content)
                 if parsed is None:
                     if os.getenv("LLM_DUMP_DIR"):   # gỡ lỗi: giữ phản hồi thô không rút được JSON
