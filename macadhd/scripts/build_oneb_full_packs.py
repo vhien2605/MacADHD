@@ -40,9 +40,11 @@ def main():
             specialists = [SpecialistReport(**r) for r in case["specialist_reports"]]
             pack = [e.model_dump() for e in evidence_pack(specialists, df.loc[pos], norms, train)]
             assert any(e.get("adhd_auc") is not None for e in pack), "ADHD_DIRECTION must be enabled"
-            assert any(e.get("added") for e in pack), "FULL_COVERAGE must be enabled"
             packs[sid] = {"board": case["board_final"], "pack": pack, "bucket": bucket}
     assert set(packs) == set(cases)
+    # cờ kiểm ở mức cả run: một trẻ có thể không cần mục bổ sung nào (vd #16, #24) dù FULL_COVERAGE bật
+    assert os.environ.get("MASADHD_FULL_COVERAGE") == "1", "FULL_COVERAGE must be enabled"
+    assert len(packs) < 3 or any(e.get("added") for v in packs.values() for e in v["pack"]), "FULL_COVERAGE must be enabled"
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(packs, ensure_ascii=False, indent=1))
     print("new Choi-only packs", {k: len(v["pack"]) for k, v in sorted(packs.items())})
