@@ -90,7 +90,7 @@ Các bài khác fold / giao thức, nên bảng này chỉ để đối chiếu,
 
 | Phương pháp | Acc | F1 | AUC [KTC 95%] |
 |---|---|---|---|
-| Logistic Regression phẳng | 0,604 | 0,574 | 0,645 [0,508; 0,767] |
+| Logistic Regression phẳng | 0,619 | 0,538 | 0,640 [0,510; 0,770] |
 | Random Forest phẳng | 0,552 | 0,521 | 0,543 [0,421; 0,659] |
 | SVM–RBF phẳng | 0,585 | 0,480 | 0,547 [0,410; 0,679] |
 | Histogram Gradient Boosting | 0,563 | 0,531 | 0,589 [0,476; 0,702] |
