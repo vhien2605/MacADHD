@@ -127,15 +127,15 @@ Một run, seed 40, chấm trên Board và báo cáo của chính run đó (50 t
 
 ### Virtual Product
 
-Mỗi câu về mắt / đồng tử trong báo cáo (nguyên văn, mã `[E#]`) được ánh xạ tới một số đo cố định và một chỗ trên hình vẽ lại từ dữ liệu gốc (bảng ô chấm + đường đi mắt 1 kHz, đồ thị đồng tử), đặt cạnh một trẻ đối chứng gần trung vị. Trial minh hoạ chọn trước theo quy tắc "điển hình", không đọc báo cáo.
+Mỗi câu về mắt / đồng tử trong báo cáo (nguyên văn, mã `[E#]`) được ánh xạ tới một số đo cố định và một chỗ trên hình vẽ lại từ dữ liệu gốc (bảng ô chấm + đường đi mắt 1 kHz, đồ thị đồng tử), đặt cạnh một trẻ đối chứng gần trung vị. Trial minh hoạ chọn trước theo quy tắc "điển hình", không đọc báo cáo. Chỉ đếm câu LLM viết: câu cố định do code Reporter v7 chèn (cờ độ tin cậy "The system is not stable on this measure", câu mô tả mạng đồng tử) không tính.
 
 Ba trẻ chọn trong các ca hệ đoán đúng ở seed 40 (minh hoạ, không đại diện). #16 thay #18 (ca đoán sai): trong 5 ứng viên ADHD đoán đúng có điểm nguy cơ gần trung vị, #16 là ca duy nhất không có câu ngược bảng và không có câu chưa đối chiếu được. Vì #16 chọn sau khi xem Virtual Product của các ứng viên, ba ca này không phải kiểm định.
 
 | Trẻ | Hệ kết luận | Nhãn thật | Mắt | Đồng tử |
 |---|---|---|---|---|
-| #3 | High risk | ADHD (đúng) | 8/8 khớp | 8/8 khớp |
-| #16 | High risk | ADHD (đúng) | 6/6 khớp | 9/9 khớp |
-| #30 | Low risk | Đối chứng (đúng) | 9/9 khớp | 9/9 khớp |
+| #3 | High risk | ADHD (đúng) | 6/6 khớp | 6/6 khớp |
+| #16 | High risk | ADHD (đúng) | 3/3 khớp | 6/6 khớp |
+| #30 | Low risk | Đối chứng (đúng) | 6/6 khớp | 5/5 khớp |
 
 ## 6. Giới hạn và việc tiếp theo
 
