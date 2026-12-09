@@ -1,21 +1,12 @@
-# Huấn luyện Choi (core/pupil_seq.py) trên Kaggle GPU
+# Kaggle — pipeline 2 (HBN): train Choi theo tập trẻ train
 
-`dataset/` = bộ dữ liệu Kaggle (riêng tư) cần upload, ~183 MB:
-  core/pupil_seq.py, scripts/exp_pupil_seq.py   chép nguyên từ macadhd
-  data/choi_trials.npz                          trial đồng tử đã cắt (build_trials)
-  data/labels.csv                               subject, label — cùng thứ tự features_v2_nowisc.csv (để chia fold giống hệt)
-  outputs/exp_paper_pupil/choi_scores_e20.csv   các (seed, bucket) đã xong ở máy, script tự bỏ qua
+(Bản Kaggle của pipeline 1 nằm ở ../pipelines/pipeline1_rojas_auc092/kaggle.)
 
-Upload: `kaggle datasets create -p dataset` (sửa `id` trong dataset/dataset-metadata.json), hoặc kéo thả trên web.
+dataset/ -> vg45hien/macadhd-choi-pupil (riêng tư): core/pupil_seq.py, scripts/exp_pupil_seq.py, external_hbn/choi_jobs_hbn.py,
+            data/external/hbn/{choi_trials_hbn.npz, labels_hbn.csv (subject, label)}, outputs/choi_jobs_hbn/jobs.json
+kernel/  -> vg45hien/macadhd-choi-train, run_choi_hbn.py (2×T4, mỗi GPU một worker, tự dừng sau 10,8 h)
 
-Notebook (Accelerator: GPU T4/P100), một cell:
-
-    !cp -r /kaggle/input/<ten-dataset>/* /kaggle/working/ && cd /kaggle/working && \
-     python scripts/exp_pupil_seq.py --features data/labels.csv --trials data/choi_trials.npz --seeds 44-44 --epochs 20 && \
-     python scripts/exp_pupil_seq.py --features data/labels.csv --trials data/choi_trials.npz --seeds 60-62 --epochs 20
-
-Kết quả: /kaggle/working/outputs/exp_paper_pupil/choi_scores_e20.csv → chép về
-macadhd/outputs/exp_paper_pupil/ rồi chạy ở máy (chỉ CPU, nhẹ):
-
-    .venv/bin/python scripts/exp_paper_pupil.py --seeds 40-44
-    .venv/bin/python scripts/exp_paper_pupil.py --seeds 60-62
+    cd kaggle/dataset && kaggle datasets version -p . -m "..." -r zip
+    (chờ `kaggle datasets files vg45hien/macadhd-choi-pupil` thấy file mới) rồi
+    cd ../kernel && kaggle kernels push -p . --accelerator NvidiaTeslaT4
+Kết quả: chép outputs/choi_jobs_hbn/scores/*.csv + full_model.pt về macadhd/outputs/choi_jobs_hbn/.

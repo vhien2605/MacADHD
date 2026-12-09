@@ -1,4 +1,4 @@
-{"id": "vg45hien/macadhd-choi-train", "title": "macadhd choi train", "code_file": "run_choi.py",
+{"id": "vg45hien/macadhd-choi-train", "title": "macadhd choi train", "code_file": "run_choi_hbn.py",
  "language": "python", "kernel_type": "script", "is_private": true, "enable_gpu": true,
  "enable_internet": false, "dataset_sources": ["vg45hien/macadhd-choi-pupil"],
  "competition_sources": [], "kernel_sources": []}
