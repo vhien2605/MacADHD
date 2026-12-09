@@ -34,6 +34,10 @@ from scripts.slide_case_replay import TAG, vn  # noqa: E402
 DECK = Path("outputs/slide_gaze_cases.html")   # file riêng, tách khỏi deck chính bao_cao_slide.html
 DATA = Path("outputs/case_replay")
 GREEN, AMBER, RED, GREY = "#2E9E5B", "#D9822B", "#C0392B", "#8A949A"
+# Câu cố định do MÃ Reporter v7 chèn (release_v7.json · reliability_sentences, model_sentences), không phải lời LLM:
+# không dựng thẻ, không đếm vào tỉ lệ khớp.
+CODE_SENT = re.compile(r"^(The system is (?:not stable|less certain) (?:on|about) this measure|This rests on only \d+ turns?"
+                       r"|The pupil-pattern model relied on this part of the turn|The pupil curve in this part of the turn differed)\b", re.I)
 HOR, VER, PATH, CTRL = "#C0392B", "#7B4FA0", "#2E6F6B", "#2F6690"
 
 HALF = .3                        # đoạn 20 ms được tô khi ≥ 30% bước 1 ms trong đó là bước dài
@@ -288,7 +292,7 @@ def cards(G, crep, index, pre="gz"):
     TO = {"spread": "spe", "horiz": "h", "vert": "v", "long": "l", "off": "off"}
     for sent, other in [(x, o) for t, o in sents for x in re.split(r"(?<=[.!?])\s+(?=[A-Z])", t)]:
         ids = list(dict.fromkeys(i for i in re.findall(r"\[(E\d+)\]", sent) if i in ev and ev[i]["feature"] in GLOSS))
-        if not ids:
+        if not ids or CODE_SENT.match(sent.strip()):
             continue
         q = "“" + re.sub(r"\s*\[(E\d+)\]", r"”&nbsp;<span class='gz-e'>\1</span>", html.escape(sent.strip()).rstrip("."), count=1)
         q = re.sub(r"\s*\[(E\d+)\]", r"<span class='gz-e'>\1</span>", q)

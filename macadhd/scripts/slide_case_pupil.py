@@ -28,7 +28,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from scripts.make_slides_audit import renumber  # noqa: E402
-from scripts.slide_case_gaze import AMBER, GREEN, GREY, RED  # noqa: E402
+from scripts.slide_case_gaze import AMBER, CODE_SENT, GREEN, GREY, RED  # noqa: E402
 from scripts.slide_case_replay import TAG, vn  # noqa: E402
 
 DECK = Path("outputs/slide_gaze_cases.html")
@@ -304,7 +304,7 @@ def build(index, marker):
     cards = []
     for sent, other in [(x, o_) for t, o_ in sents for x in re.split(r"(?<=\])\.?\s+(?=[A-Z])", t)]:
         ids = list(dict.fromkeys(i for i in re.findall(r"\[(E\d+)\]", sent) if i in ev and ev[i]["feature"] in FEAT))
-        if not ids:
+        if not ids or CODE_SENT.match(sent.strip()):
             continue
         q = "“" + re.sub(r"\s*\[(E\d+)\]", r"”&nbsp;<span class='gz-e'>\1</span>", html.escape(sent.strip()).rstrip("."), count=1)
         q = re.sub(r"\s*\[(E\d+)\]", r"<span class='gz-e'>\1</span>", q)
