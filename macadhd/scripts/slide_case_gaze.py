@@ -133,6 +133,10 @@ def panel(x0, y0, d, w, dots, spread, pid, used):
         far = max(arr, key=lambda p: max(abs(p[0]), abs(p[1])))
         if max(abs(far[0]), abs(far[1])) > 100:
             target(f"{pid}{w}_off", *P(far[0], far[1]), AMBER)
+        else:   # nhận định "ít ra ngoài lưới": điểm mắt xa tâm nhất của mảng vẫn nằm trong lưới
+            target(f"{pid}{w}_in", *P(far[0], far[1]), AMBER)
+        # nhận định "gần giữa lưới": vị trí mắt trung bình lúc chấm hiện
+        target(f"{pid}{w}_ctr", *P(float(np.mean([p[0] for p in arr])), float(np.mean([p[1] for p in arr]))), AMBER)
     return "".join(o)
 
 
@@ -315,8 +319,10 @@ def cards(G, crep, index, pre="gz"):
                 ok = ok or compare(key, want)[1]
             if LOC_V2 and f == "gaze_off_grid_rate" and want <= 0 and ok and not any((p["off"] or 0) > 0 for p in G["child"]["trial"]):
                 # nhận định "ÍT ra ngoài lưới hơn": kiểm trên trial bằng chính điều nó khẳng định — không có mẫu nào ra ngoài lưới ở cả 3 mảng
-                rows.append(dict(id=i, c=GREEN, v="Khớp với bảng", vi=vi_of(e), to="", lab=GLOSS[f][1],
-                                 see="Trên bảng: mắt nằm trong lưới ở cả 3 mảng (không có mẫu nào ra ngoài lưới). " + cmp_))
+                w0 = best_panel(G, "spread")   # mảng nhiều mẫu hợp lệ nhất (quy tắc cố định, không chọn mảng đẹp)
+                rows.append(dict(id=i, c=GREEN, v="Khớp với bảng", vi=vi_of(e), to=f"{pre}_c{w0}_in", lab="chỗ xa tâm nhất, vẫn trong lưới",
+                                 see=f"Trên bảng: chỗ khoanh lúc chấm {w0 + 1} hiện — điểm mắt xa tâm nhất vẫn nằm trong lưới; "
+                                     "cả 3 mảng không có mẫu nào ra ngoài lưới. " + cmp_))
                 continue
             if LOC_V2 and f == "gaze_dist_center_mean" and want <= 0 and ok:
                 # nhận định "GẦN giữa lưới hơn": kiểm trên đúng đại lượng của nó — khoảng cách TB tới tâm lúc chấm hiện,
@@ -325,8 +331,10 @@ def cards(G, crep, index, pre="gz"):
                                                 for q in d["full"][a:b] if q and q[4].startswith("a")]))
                 dc, dk = dist(G["child"]), dist(G["ctrl_pick"])
                 if dc < dk:
-                    rows.append(dict(id=i, c=GREEN, v="Khớp với bảng", vi=vi_of(e), to="", lab=GLOSS[f][1],
-                                     see=f"Trên bảng: lúc chấm hiện, mắt trẻ cách tâm lưới TB <b>{round(dc)} px</b>, "
+                    w0 = best_panel(G, "spread")
+                    rows.append(dict(id=i, c=GREEN, v="Khớp với bảng", vi=vi_of(e), to=f"{pre}_c{w0}_ctr", lab="vị trí mắt TB",
+                                     see=f"Trên bảng: chỗ khoanh lúc chấm {w0 + 1} hiện = vị trí mắt trung bình. "
+                                         f"Lúc chấm hiện, mắt trẻ cách tâm lưới TB <b>{round(dc)} px</b>, "
                                          f"Ctrl #{cp['subject']} (cùng trial, cùng vị trí chấm) <b>{round(dk)} px</b> → gần hơn. " + cmp_))
                     continue
             rows.append(dict(id=i, c=GREEN if ok else RED, v="Khớp với bảng" if ok else "Không thấy", vi=vi_of(e),
