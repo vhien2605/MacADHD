@@ -2,7 +2,7 @@
 
 **Multi-Agent Collaboration Framework for ADHD Diagnosis**: hỗ trợ chẩn đoán ADHD từ dữ liệu eye-tracking.
 
-Nội dung README tóm tắt từ slide tổng hợp của dự án (22 slide). Lịch sử pipeline trước đây (27/10/2026) ở [`docs/README_pipeline_2710.md`](docs/README_pipeline_2710.md).
+Nội dung README tóm tắt từ slide tổng hợp của dự án (22 slide). Lịch sử pipeline trước đây (27/10/2026) ở [`macadhd/docs/README_pipeline_2710.md`](../macadhd/docs/README_pipeline_2710.md).
 
 ## 1. Bài toán
 
@@ -139,28 +139,44 @@ Mỗi câu về mắt / đồng tử trong báo cáo (nguyên văn, mã `[E#]`) 
 - Việc tiếp: reviewer độc lập cho Gate 1 v2; Gate 2 với độ nhạy năm chính sách và can thiệp theo pha Choi; Importance-weighted Coverage ngoài kênh Behavioral; dữ liệu ngoài phù hợp.
 - Không dùng các số phát triển này như bằng chứng triển khai chẩn đoán độc lập.
 
-## 7. Cấu trúc mã
+## 7. Cấu trúc repo
+
+Repo giữ nguyên cây thư mục của dự án: bộ chấm Gate và Reporter v7 ghim mã băm theo đường dẫn tương đối từ gốc này (`macadhd/agents`, `pipelines/...`), nên không gộp vào một thư mục.
 
 ```
-core/       đọc Pupil_dataset.mat (MATLAB v7.3 + MCOS), mốc trial, tiền xử lý đồng tử / gaze,
-            đặc trưng cấp trial và cấp phiên, đặc trưng Lévy (lit_features.py), chuỗi đồng tử cho Choi
-agents/     schemas (Pydantic), llm (client + cache), specialist, board, critic, reporter,
-            claim_check, decision_check, workflow (LangGraph)
-scripts/    trích đặc trưng, đánh giá, chạy Reporter v7 và Gate 1–3 (*_oneb_full_v7*),
-            Virtual Product (build_case_*, slide_case_*), các thí nghiệm exp_*
-tests/      test cho báo cáo hình và gaze của Full MAS
-external_hbn/, kaggle/   thí nghiệm HBN và huấn luyện mạng Choi trên Kaggle GPU
-docs/       tài liệu pipeline cũ
+pipelines/pipeline1b_choi_only/   Full MAS chính thức: 3 Specialist, Board (luật + Youden), Reporter v5.1 / gói bằng chứng,
+                                  benchmark 8 seed (bảng chẩn đoán Rojas). Xem PIPELINE1B.md
+pipelines/xai/fas1b/              Reporter v7 (r6/reporter_v7_repair) và bộ chấm Gate 1–3 đóng băng
+                                  (doc_1b, nguon_1b, cham_1b, eraser_1b, r6/evalharness_g2fix), spec ghim (r6/spec)
+macadhd/                          bản làm việc: agents/, core/, scripts/ (chạy v7, chấm Gate, Virtual Product, exp_*),
+                                  tests/, external_hbn/, kaggle/, outputs/ (model và điểm Choi đã tính)
+coord/, reports/                  tài liệu ghim mà Reporter v7 kiểm hash, và split dev/held-out
+pipelines/pipeline1c/agents/reporter.py, pipelines/xai/fas1b/gate3_*/
+                                  chỉ để khớp manifest ghim của bộ chấm Gate
 ```
+
+Không có trong repo: dữ liệu (`macadhd/data/`, `pipelines/pipeline1b_choi_only/data/`), khoá API (`.env`), kết quả chạy mới.
 
 ## 8. Cài đặt và chạy
 
-```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+Chạy từ gốc repo. Môi trường Python đặt ở `macadhd/.venv`.
 
-.venv/bin/python scripts/extract_features.py --mat ../dataset/Pupil_dataset.mat
-.venv/bin/python scripts/evaluate_system.py --no-llm    # toàn hệ, không gọi LLM
-.venv/bin/python scripts/run_assessment.py --limit 3    # sinh báo cáo đầy đủ (cần khoá LLM trong .env)
+```bash
+python3 -m venv macadhd/.venv && macadhd/.venv/bin/pip install -r macadhd/requirements.txt
+
+# Chẩn đoán Rojas (8 seed = seed 40–44 + 60–62), không gọi LLM
+cd pipelines/pipeline1b_choi_only
+../../macadhd/.venv/bin/python scripts/evaluate_system.py --features data/processed/features_v2_nowisc.csv \
+    --no-llm --buckets 5 --seeds 5 --seed-start 40 --out outputs/verify_seed40-44
+cd ../..
+
+# Reporter v7 trên gói bằng chứng đã dựng (cần khoá LLM)
+macadhd/.venv/bin/python -m macadhd.scripts.run_oneb_full_v7_derived \
+    --packs macadhd/outputs/oneb_full_v7_20261206/packs_nemotron35.json \
+    --out macadhd/outputs/oneb_full_v7_20261206/v7_nemotron35
+
+# Ba Gate trên run đó
+macadhd/.venv/bin/python -B macadhd/scripts/gates_oneb_full_v7.py gate1   # gate2, gate3 tương tự
 ```
 
-Mạng Choi của Pupil agent huấn luyện trên Kaggle GPU, xem [`kaggle/README.md`](kaggle/README.md). Khoá API đặt trong `.env` (không commit).
+Bộ chấm Gate còn ghim phiên bản Python và đường dẫn tuyệt đối của các gói trong `macadhd/.venv` (`dependency_pins_A7_macadhd.json`), nên trên máy khác phải dựng lại môi trường và manifest ghim. Mạng Choi của Pupil agent huấn luyện trên Kaggle GPU, xem [`macadhd/kaggle/README.md`](../macadhd/kaggle/README.md).
